@@ -71,20 +71,22 @@ namespace wxl
 
     namespace detail
     {
-        /// Runs a handler; a std::exception leaving it is logged, then rethrown to the core's guard.
+        /// Runs a handler; a std::exception leaving it is logged, then goes on to the core's guard.
         template <class F>
         void Call(const char* where, F&& f)
         {
 #if defined(__cpp_exceptions) || defined(_CPPUNWIND)
-            try
-            {
-                f();
-            }
-            catch (const std::exception& e)
-            {
-                Log::Error("{} threw: {}", where, e.what());
-                throw;
-            }
+            Boundary([&] {
+                try
+                {
+                    f();
+                }
+                catch (const std::exception& e)
+                {
+                    Log::Error("{} threw: {}", where, e.what());
+                    throw;
+                }
+            });
 #else
             f();
 #endif
@@ -127,7 +129,9 @@ namespace wxl
                 return;
             }
             P p{};
-            switch (slot->source(raw, p))
+            Deliver deliver = Deliver::Skip;
+            Call(slot->name, [&] { deliver = slot->source(raw, p); });
+            switch (deliver)
             {
             case wxl::Deliver::Yes: slot->Hand(p); return;
             case wxl::Deliver::Skip: return;

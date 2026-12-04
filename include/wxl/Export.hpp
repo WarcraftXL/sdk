@@ -45,7 +45,7 @@ namespace wxl
                 Log::Error("{}: one Export per DLL; this one has {}", id.name, g_exported.exports);
                 return 0;
             }
-            g_exported.start(g_exported.extension);
+            Boundary([] { g_exported.start(g_exported.extension); });
             g_exported.started = true;
             return 1;
         }

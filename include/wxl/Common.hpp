@@ -18,6 +18,10 @@ namespace wxl::seh
     /// What a guard catches: every exception, or an access violation only (anything else keeps searching).
     enum class Catch : int { Any = 0, AccessViolation = 1 };
 
+    /// The code of a C++ exception seen as a structured exception: MSVC's own, and the one
+    /// detail::Boundary raises for other compilers.
+    constexpr DWORD kCppException = 0xE06D7363;
+
     inline bool Accepts(Catch what, DWORD code) noexcept
     {
         return what == Catch::Any || code == EXCEPTION_ACCESS_VIOLATION;

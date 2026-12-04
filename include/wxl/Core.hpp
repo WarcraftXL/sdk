@@ -35,6 +35,29 @@ namespace wxl
             return api->structSize >= end && api->*member != nullptr;
         }
 
+        /// Runs code the core calls into. With MSVC a C++ exception leaving it is a structured exception,
+        /// which the core's guard catches. Other compilers unwind C++ exceptions outside the structured
+        /// chain: the exception ends here and seh::kCppException is raised in its place, for the same
+        /// guard. Nothing between the guard and here is unwound.
+        template <class F>
+        void Boundary(F&& f)
+        {
+#if !WXL_COMPILER_MSVC && defined(__cpp_exceptions)
+            bool escaped = false;
+            try
+            {
+                f();
+            }
+            catch (...)
+            {
+                escaped = true;
+            }
+            if (escaped) RaiseException(seh::kCppException, EXCEPTION_NONCONTINUABLE, 0, nullptr);
+#else
+            f();
+#endif
+        }
+
         /// WXL_LOG_LEVEL as the core reads it: a digit or a name's first letter; -1 when unreadable.
         inline int LevelOf(const char* text)
         {
@@ -132,7 +155,7 @@ namespace wxl
             return true;
         }
         using Fn = std::remove_reference_t<F>;
-        return Api()->Run(detail::g_link.self, [](void* p) { (*static_cast<Fn*>(p))(); },
+        return Api()->Run(detail::g_link.self, [](void* p) { detail::Boundary(*static_cast<Fn*>(p)); },
                           const_cast<void*>(static_cast<const void*>(&f))) == WXL_OK;
     }
 }

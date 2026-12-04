@@ -96,12 +96,28 @@ namespace
     };
     class Derived final : public Base {};
 
+    const ev::WorldLeaveArgs kLeave{ 1 };
+
     class Thrower final : public Extension
     {
         void OnWorldLeave(MapId) override { throw std::runtime_error("boom"); }
     };
 
     class Nothing final : public Extension {};
+
+    /// Raises OnWorldLeave under the core's guard and answers the code that reached it, 0 for none.
+    __declspec(noinline) DWORD GuardedLeave()
+    {
+        WXL_SEH_TRY(seh::Catch::Any)
+        {
+            fake::Emit(uint32_t(ev::Event::OnWorldLeave), &kLeave);
+            return 0;
+        }
+        WXL_SEH_EXCEPT
+        {
+            return WXL_SEH_CODE();
+        }
+    }
 
     static_assert(detail::Overrides<Both>::Update && detail::Overrides<Both>::EndScene && detail::Overrides<Both>::Input);
     static_assert(!detail::Overrides<Both>::WorldEnter && !detail::Overrides<Both>::Frame);
@@ -146,12 +162,11 @@ int main()
     detail::Lifecycle<Nothing>::Start(nothing);
     CHECK(nothing.Connected() == 0);
 
-    // A std::exception leaving an override is logged with its message, then left to the core's guard.
+    // A std::exception leaving an override is logged with its message, then reaches the core's guard as a
+    // C++ exception, whatever the compiler.
     Thrower thrower;
     detail::Lifecycle<Thrower>::Start(thrower);
-    bool threw = false;
-    try { Raise<ev::Event::OnWorldLeave>({ 1 }); } catch (const std::runtime_error&) { threw = true; }
-    CHECK(threw && fake::Logged("check: OnWorldLeave threw: boom"));
+    CHECK(GuardedLeave() == seh::kCppException && fake::Logged("check: OnWorldLeave threw: boom"));
     fake::g_walking = 0;
 
     // Log: std::format syntax, under the extension's name; long lines are cut, not allocated.
