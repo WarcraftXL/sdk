@@ -8,12 +8,15 @@
 namespace wxl::offsets::CSimpleTexture
 {
     inline constexpr uintptr_t SetTexture = 0x00481520;
+    using SetTextureFn = int(__fastcall*)(void* object, void* edx, void* texture);
     inline constexpr uintptr_t SetTexture_481590 = 0x00481590;
+    using SetTexture_481590Fn = int(__fastcall*)(void* object, void* edx, const void* color);
     inline constexpr uintptr_t GetTexture = 0x004815E0;
     inline constexpr uintptr_t SetBlendMode = 0x00481620;
     inline constexpr uintptr_t SetTexCoord = 0x00481640;
     using SetTexCoordFn = void(__fastcall*)(void* object, void* edx, const float* corners);
     inline constexpr uintptr_t GetTexCoord = 0x004816A0;
+    using GetTexCoordFn = void(__fastcall*)(void* object, void* edx, float* corners);
     inline constexpr uintptr_t SetShader = 0x00481700;
     inline constexpr uintptr_t GetGxTex = 0x00481720;
     inline constexpr uintptr_t AddAnimTranslation = 0x00481740;
@@ -47,6 +50,7 @@ namespace wxl::offsets::CSimpleTexture
     inline constexpr uintptr_t LoadXML = 0x00485F40;
     using LoadXMLFn = void(__fastcall*)(void* region, void* edx, void* node, void* status);
     inline constexpr uintptr_t RegisterScriptMethods = 0x0048BC20;
+    using RegisterScriptMethodsFn = void(__cdecl*)(void* state);
     inline constexpr uintptr_t DestroyScriptMetaTable = 0x0048BC40;
     inline constexpr uintptr_t CreateScriptMetaTable = 0x0048CD00;
     inline constexpr uintptr_t s_objectTypeName = 0x00AC0EF4;
@@ -57,4 +61,12 @@ namespace wxl::offsets::CSimpleTexture
     inline constexpr uintptr_t s_imageModePixelShaders = 0x00B47934;
     inline constexpr uintptr_t s_objectType = 0x00B4793C;
     inline constexpr uintptr_t s_allocator = 0x00B4794C;
+}
+
+namespace wxl::offsets::CSimpleTexture::fields
+{
+    inline constexpr size_t kSize = 0x164;
+    inline constexpr size_t m_texture = 0xD4;
+    inline constexpr size_t m_texCoords = 0x140;
+    inline constexpr size_t m_textureFlags = 0x160;
 }

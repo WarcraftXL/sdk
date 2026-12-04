@@ -21,6 +21,7 @@ namespace wxl::offsets::CSimpleRegion
     inline constexpr uintptr_t HideThis = 0x00487BF0;
     inline constexpr uintptr_t ShowThis = 0x00487C40;
     inline constexpr uintptr_t OnRegionChanged = 0x00487CA0;
+    using OnRegionChangedFn = void(__fastcall*)(void* region, void* edx);
     inline constexpr uintptr_t NotifyDelayedLoad = 0x00487CC0;
     inline constexpr uintptr_t AddAnimAlpha = 0x00487CE0;
     inline constexpr uintptr_t OnColorChanged = 0x00487D70;

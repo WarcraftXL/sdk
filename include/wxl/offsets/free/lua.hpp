@@ -63,6 +63,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t lua_pushvfstring = 0x0084E3A0;
     inline constexpr uintptr_t lua_pushfstring = 0x0084E3D0;
     inline constexpr uintptr_t lua_pushcclosure = 0x0084E400;
+    using lua_pushcclosureFn = void(__cdecl*)(void* state, void* fn, int upvalues);
     inline constexpr uintptr_t lua_pushboolean = 0x0084E4D0;
     using lua_pushbooleanFn = void(__cdecl*)(void* state, int value);
     inline constexpr uintptr_t lua_pushlightuserdata = 0x0084E500;

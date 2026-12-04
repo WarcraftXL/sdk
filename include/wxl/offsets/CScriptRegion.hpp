@@ -8,6 +8,7 @@
 namespace wxl::offsets::CScriptRegion
 {
     inline constexpr uintptr_t GetScriptObjectParent = 0x00482B40;
+    using GetScriptObjectParentFn = void*(__fastcall*)(void* object, void* edx);
     inline constexpr uintptr_t IsA = 0x00482B50;
     inline constexpr uintptr_t IsA_482B80 = 0x00482B80;
     inline constexpr uintptr_t GetObjectTypeName = 0x004881C0;
