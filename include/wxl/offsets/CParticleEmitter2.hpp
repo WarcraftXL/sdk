@@ -78,6 +78,7 @@ namespace wxl::offsets::CParticleEmitter2
     using GetParticleModelInternalFn = void*(__fastcall*)(void* self, void* edx, void* arg1);
     inline constexpr uintptr_t GetNumBatches = 0x0097BAE0;
     inline constexpr uintptr_t GetNumPrimitives = 0x0097BB30;
+    using GetNumPrimitivesFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t dtor = 0x0097BCC0;
     inline constexpr uintptr_t SetEmissionRate = 0x0097BD80;
     inline constexpr uintptr_t MoveParticle_97BDB0 = 0x0097BDB0;

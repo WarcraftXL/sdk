@@ -74,7 +74,7 @@ namespace wxl::offsets::CMapRenderChunk
     inline constexpr uintptr_t AllocShadowTexture = 0x007B9EE0;
     using AllocShadowTextureFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t AllocShaderTexture = 0x007B9F90;
-    using AllocShaderTextureFn = void(__fastcall*)(void* self, uint32_t arg1);
+    using AllocShaderTextureFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t AllocLayerTextures = 0x007BA050;
     using AllocLayerTexturesFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t Initialize = 0x007BA340;

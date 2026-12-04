@@ -35,6 +35,7 @@ namespace wxl::offsets::CRibbonEmitter
     using ChangeFrameOfReferenceFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1);
     inline constexpr uintptr_t GetNumBatches = 0x0097FE40;
     inline constexpr uintptr_t GetNumPrimitives = 0x0097FE50;
+    using GetNumPrimitivesFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t InterpEdge = 0x0097FEF0;
     inline constexpr uintptr_t Update = 0x00980090;
     using UpdateFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1, uint32_t arg2);

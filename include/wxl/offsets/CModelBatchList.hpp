@@ -8,5 +8,6 @@
 namespace wxl::offsets::CModelBatchList
 {
     inline constexpr uintptr_t Add = 0x00823D50;
+    using AddFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2);
     inline constexpr uintptr_t Optimize = 0x00832DD0;
 }

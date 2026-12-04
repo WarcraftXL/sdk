@@ -7,5 +7,6 @@
 
 namespace wxl::offsets::CRndSeed
 {
-    inline constexpr uintptr_t SetSeed = 0x004C1510; // regparm (edx, ecx)
+    inline constexpr uintptr_t SetSeed = 0x004C1510;
+    using SetSeedFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1);
 }

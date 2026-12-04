@@ -138,7 +138,9 @@ namespace wxl::offsets::CM2Model
     inline constexpr uintptr_t GetNumGeometryBatches = 0x00827A90;
     using GetNumGeometryBatchesFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t GetNumCombinableDoodadBatches = 0x00827E30;
+    using GetNumCombinableDoodadBatchesFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t GetNumPrimitives = 0x00827F70;
+    using GetNumPrimitivesFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t FindKey = 0x008284D0;
     using FindKeyFn = uint32_t(__fastcall*)(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
     inline constexpr uintptr_t AnimateST = 0x00828A00;
@@ -249,6 +251,7 @@ namespace wxl::offsets::CM2Model
     using AttachToSceneFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1);
     inline constexpr uintptr_t AttachToSceneRecursive = 0x00834630;
     inline constexpr uintptr_t GatherModelBatchesShadowMap = 0x00834660;
+    using GatherModelBatchesShadowMapFn = void(__fastcall*)(void* self, void* edx, void* arg1, void* arg2);
     inline constexpr uintptr_t Initialize = 0x00834810;
     using InitializeFn = uint32_t(__fastcall*)(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
     inline constexpr uintptr_t s_ribbonTextureTypes_atexit = 0x009DD270;
