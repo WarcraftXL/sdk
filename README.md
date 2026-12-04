@@ -136,6 +136,10 @@ An extension then finds the SDK with `find_package(WarcraftXL 1.2)` and `-DCMAKE
 | `include/wxl/offsets/` | the stock client's addresses, signatures and layouts, one header per class, classes named alike but for case sharing the first's (generated) |
 | `include/wxl/game/`, `include/wxl/objects/` | typed bindings over the client's functions and state, and the object handles |
 | `include/wxl/formats/` | file records as the client reads them |
+| `include/wxl/formats/Chunks.hpp` | bounds-checked walk over the tagged chunks of a file (both tag orders), no allocation |
+| `include/wxl/formats/FileDataIds.hpp` | FileDataID to path: an index built once from a pack's listfile, read in place |
+| `include/wxl/mem/Accounts.hpp` | accounts of the bytes an extension reads, keeps and frees, per kind of asset |
+| `include/wxl/corpus/Corpus.hpp` | for tests only: a folder of real files walked once, chunk tags counted per kind, budgets |
 | `tools/` | `offsets/` (the generator), `abi/` (the ABI lock), `settings/` (the settings tool), `docgen/`, `fake-host/` |
 
 Every directory under `include/wxl/` is named after its namespace. The SDK is headers only; the three
