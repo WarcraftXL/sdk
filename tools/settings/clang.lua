@@ -46,7 +46,22 @@ CXString clang_Cursor_getRawCommentText(CXCursor cursor);
 CXType clang_getCursorType(CXCursor cursor);
 CXType clang_getCanonicalType(CXType type);
 CXCursor clang_getTypeDeclaration(CXType type);
+
+CXString clang_getClangVersion(void);
 ]]
+
+-- The file a loaded library comes from: dladdr on POSIX systems, the module of an address on Windows.
+if ffi.os == "Windows" then
+  ffi.cdef [[
+  int GetModuleHandleExA(unsigned long flags, const void* address, void** module);
+  unsigned long GetModuleFileNameA(void* module, char* name, unsigned long size);
+  ]]
+else
+  ffi.cdef [[
+  typedef struct { const char* dli_fname; void* dli_fbase; const char* dli_sname; void* dli_saddr; } wxl_dl_info;
+  int dladdr(const void* address, wxl_dl_info* info);
+  ]]
+end
 
 local M = {}
 
@@ -78,16 +93,75 @@ local SKIP_FUNCTION_BODIES = 0x200    -- CXTranslationUnit_SkipFunctionBodies: d
 
 local lib
 
---- Loads libclang. `path` overrides the default, Debian's clang 19.
+-- The libclang versions the tool looks for by name, newest first.
+local NEWEST_VERSION, OLDEST_VERSION = 23, 17
+
+-- The names the dynamic loader resolves libclang by when no path is given: the unversioned name, then
+-- the versioned names of LLVM's own builds and of the distributions.
+local function default_names()
+  if ffi.os == "Windows" then return { "libclang.dll", "clang.dll" } end
+  if ffi.os == "OSX" then return { "libclang.dylib" } end
+  local names = { "libclang.so" }
+  for v = NEWEST_VERSION, OLDEST_VERSION, -1 do
+    names[#names + 1] = ("libclang.so.%d"):format(v)
+    names[#names + 1] = ("libclang.so.%d.1"):format(v)
+    names[#names + 1] = ("libclang-%d.so.%d"):format(v, v)
+    names[#names + 1] = ("libclang-%d.so.1"):format(v)
+  end
+  return names
+end
+
+-- The path of the file the loaded libclang comes from, or nil when the system does not tell.
+local function loaded_path()
+  local address = ffi.cast("const void*", lib.clang_getClangVersion)
+  if ffi.os == "Windows" then
+    local module = ffi.new("void*[1]")
+    -- GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS (4) | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT (2)
+    if ffi.C.GetModuleHandleExA(6, address, module) == 0 then return nil end
+    local name = ffi.new("char[1024]")
+    local n = ffi.C.GetModuleFileNameA(module[0], name, 1024)
+    return n > 0 and n < 1024 and ffi.string(name, n) or nil
+  end
+  local ok, dladdr = pcall(function() return ffi.C.dladdr end)
+  if not ok then ok, dladdr = pcall(function() return ffi.load("libdl.so.2").dladdr end) end
+  if not ok then return nil end
+  local info = ffi.new("wxl_dl_info")
+  if dladdr(address, info) == 0 or info.dli_fname == nil then return nil end
+  return ffi.string(info.dli_fname)
+end
+
+--- Loads libclang: `path`, else WXL_LIBCLANG, else the first of the default names the dynamic loader
+--- finds. Sets M.path, the file loaded when the system tells it, and M.version, libclang's version text.
 function M.load(path)
-  path = path or os.getenv("WXL_LIBCLANG") or "/usr/lib/llvm-19/lib/libclang-19.so.1"
-  local ok, loaded = pcall(ffi.load, path)
-  if not ok then
-    error(("cannot load libclang from %s (%s); pass --libclang <path> or set WXL_LIBCLANG"):format(path, loaded), 0)
+  path = path or os.getenv("WXL_LIBCLANG")
+  if path == "" then path = nil end
+  local ok, loaded
+  if path then
+    ok, loaded = pcall(ffi.load, path)
+    if not ok then
+      error(("cannot load libclang from %s (%s); pass --libclang <path> or set WXL_LIBCLANG"):format(path, loaded), 0)
+    end
+  else
+    local names = default_names()
+    for _, name in ipairs(names) do
+      ok, loaded = pcall(ffi.load, name)
+      if ok then break end
+    end
+    if not ok then
+      error(("no libclang %d to %d found by the dynamic loader (tried %s); pass --libclang <path> or set "
+        .. "WXL_LIBCLANG"):format(OLDEST_VERSION, NEWEST_VERSION, table.concat(names, ", ")), 0)
+    end
   end
   lib = loaded
   M.lib = lib
+  M.path = loaded_path() or path
+  M.version = M.string(lib.clang_getClangVersion())
   return M
+end
+
+--- libclang's major version, from its version text ("clang version 19.1.7 ..."); nil when it has none.
+function M.major()
+  return tonumber(M.version and M.version:match("version (%d+)%."))
 end
 
 --- A CXString's text; disposes of the CXString.

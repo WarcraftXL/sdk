@@ -47,15 +47,23 @@ wxl_add_check(seh-check SehCheck.cpp wxl_sdk)
 wxl_add_check(settings-check SettingsCheck.cpp wxl_game)
 target_include_directories(wxl-settings-check PRIVATE "${PROJECT_SOURCE_DIR}/examples/settings/src")
 
-# The settings tool: the committed header is what it writes, and a broken header is refused.
+# The settings tool: the committed header is what it writes, for the host and for the build's target, and
+# a broken header is refused.
 find_program(WXL_LUAJIT NAMES luajit luajit-2.1)
-if(WXL_LUAJIT AND EXISTS "/usr/lib/llvm-19/lib/libclang-19.so.1")
+_wxl_find_libclang(wxl_libclang)
+if(WXL_LUAJIT AND wxl_libclang)
+    _wxl_settings_target_args(wxl_settings_target_args)
     add_test(NAME settings-tool
              COMMAND "${WXL_LUAJIT}" "${PROJECT_SOURCE_DIR}/tools/settings/settings.lua" --check -q
+                     --libclang "${wxl_libclang}"
+                     "${PROJECT_SOURCE_DIR}/examples/settings/src/GreeterSettings.hpp")
+    add_test(NAME settings-tool-target
+             COMMAND "${WXL_LUAJIT}" "${PROJECT_SOURCE_DIR}/tools/settings/settings.lua" --check -q
+                     --libclang "${wxl_libclang}" ${wxl_settings_target_args}
                      "${PROJECT_SOURCE_DIR}/examples/settings/src/GreeterSettings.hpp")
     add_test(NAME settings-tool-refuses
              COMMAND "${WXL_LUAJIT}" "${PROJECT_SOURCE_DIR}/tools/settings/settings.lua" --check -q
-                     "${CMAKE_CURRENT_SOURCE_DIR}/settings/Broken.hpp")
+                     --libclang "${wxl_libclang}" "${CMAKE_CURRENT_SOURCE_DIR}/settings/Broken.hpp")
     set_tests_properties(settings-tool-refuses PROPERTIES WILL_FAIL TRUE)
 endif()
 
