@@ -193,7 +193,7 @@ with the reason in `Logs\wxl-core.log`.
 
 | Field | What |
 |---|---|
-| `extension.load` | `"engine"` (the default) or `"before-archives"`, for an extension that must load before the client mounts its archives |
+| `extension.load` | `"engine"` (the default); `"before-archives"`, for an extension that must load before the client mounts its archives; or `"startup"`, for one that must load before the client opens any archive (at the start of its global initialisation) |
 | `"permissions": { "low_level": true }` | grants raw hooks and patches |
 
 A minor version only adds (events, hook points, services, members at the end of a table);

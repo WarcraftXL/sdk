@@ -183,7 +183,7 @@ int main(int argc, char** argv)
     const std::string id      = StringMember(manifest, "id");
     const std::string version = StringMember(manifest, "version");
     const std::string load = StringMember(manifest, "load");
-    CHECK(load.empty() || load == "engine" || load == "before-archives");
+    CHECK(load.empty() || load == "engine" || load == "before-archives" || load == "startup");
     fake::g_lowLevel = TrueMember(manifest, "low_level");
     KnownHookPoints();
 

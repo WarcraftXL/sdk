@@ -17,6 +17,7 @@ WXL_HOOK_POINT_NAME("CameraGetLineSegment")
 WXL_HOOK_POINT_NAME("CGCamera::CheckUnderwater")
 WXL_HOOK_POINT_NAME("CGCamera::SetView")
 WXL_HOOK_POINT_NAME("CGCamera::UpdateCallback")
+WXL_HOOK_POINT_NAME("InitializeGlobal")
 
 // Archive and file I/O
 WXL_HOOK_POINT_NAME("SFile::OpenEx")
@@ -361,6 +362,8 @@ WXL_HOOK_POINT_NAME("UnitCombatLogSpellDamage")
 WXL_HOOK_POINT_NAME("UnitCombatLogSplitDamage")
 WXL_HOOK_POINT_NAME("UnitCombatLogDamageShield")
 WXL_HOOK_POINT_NAME("CGChat::RecordChat")
+WXL_HOOK_POINT_NAME("CGUnit_C::PlaySpellVisualKit_PlayAnims")
+WXL_HOOK_POINT_NAME("CGObject_C::PlaySpellVisualKit")
 
 // Client data tables
 WXL_HOOK_POINT_NAME("WowClientDB_Common_MapRec::Load")
