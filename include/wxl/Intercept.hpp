@@ -150,9 +150,12 @@ namespace wxl
         using CallT = typename Sig::Call;
 
     public:
+        /// Built on first use and never destroyed. An extension's Export'ed object is built before its first
+        /// use of an interceptor, so a static here would end before it, and the Interceptions it ends as its
+        /// DLL unloads would remove their handlers from a freed list. The handlers go with the last Interception.
         static Interceptor& Get()
         {
-            static Interceptor instance;
+            static Interceptor& instance = *new Interceptor;
             return instance;
         }
 
@@ -233,15 +236,58 @@ namespace wxl
                                           reinterpret_cast<void**>(&m_next)) != 0 && m_next;
         }
 
-        /// A handler, under the guard: false when it faulted.
+        /// The stack address of the handler code now running for this function on this thread; 0 outside one.
+        /// Only handler code raises it, never the client's function: a longjmp out of the client's function
+        /// (a script error) skips every destructor and leaves nothing raised.
+        static uintptr_t& HandlerFrame()
+        {
+            static thread_local uintptr_t frame = 0;
+            return frame;
+        }
+
+        /// Whether a handler of this function runs above `here` (deeper stacks are lower addresses). A mark
+        /// left by handler code that a longjmp skipped lies below every frame that runs later above it:
+        /// those are not taken as inside a handler.
+        static bool InHandler(uintptr_t here)
+        {
+            const uintptr_t frame = HandlerFrame();
+            return frame != 0 && here < frame;
+        }
+
+        /// Sets the mark for its scope and restores the previous one when it ends. A longjmp or a fault
+        /// handled by the guard skips the destructor: Run restores the mark once the guard returned.
+        class Mark
+        {
+        public:
+            explicit Mark(uintptr_t value) : m_frame(HandlerFrame()), m_saved(m_frame) { m_frame = value; }
+            ~Mark() { m_frame = m_saved; }
+            Mark(const Mark&)            = delete;
+            Mark& operator=(const Mark&) = delete;
+
+        private:
+            uintptr_t& m_frame;
+            uintptr_t  m_saved;
+        };
+
+        /// A handler, under the guard: false when it faulted. The mark is raised for the handler only. The
+        /// guard returns here after a fault, a C++ exception (raised as a structured one where the compiler
+        /// does not make it one, detail::Boundary) or a handler that stopped: the destructor restores it.
         template <class F>
         static bool Run(F&& f)
         {
+            const char mark = 0;
+            const Mark raised(reinterpret_cast<uintptr_t>(&mark));
             return Guarded([&] { detail::Call("an interceptor", f); });
         }
 
+        /// The client's function is not handler code: the mark is down while it runs, so a longjmp out of it
+        /// (called from a Replace handler) leaves it down.
         template <class... A>
-        static R Forward(A... a) { return Get().m_next(a...); }
+        static R Forward(A... a)
+        {
+            const Mark lowered(0);
+            return Get().m_next(a...);
+        }
 
         /// The Before handlers until one returns; a faulting one's changes are undone.
         static void RunBefore(const Handlers& handlers, CallT& call)
@@ -289,10 +335,9 @@ namespace wxl
         template <class... A>
         R Dispatch(A... args)
         {
-            static thread_local int depth = 0; // a call from inside a handler passes straight through
-            if (!m_handlers || depth > 0) return m_next(args...);
-            ++depth;
-            struct Leave { int& d; ~Leave() { --d; } } leave{ depth };
+            // A call from inside a handler passes straight through; the client's own call is not counted.
+            const char here = 0;
+            if (!m_handlers || InHandler(reinterpret_cast<uintptr_t>(&here))) return m_next(args...);
 
             // A handler may add or remove handlers: this call keeps the list it started with.
             const std::shared_ptr<const Handlers> handlers = m_handlers;

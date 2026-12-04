@@ -33,11 +33,68 @@ namespace
     }
     using LerpFn = float(__fastcall*)(void*, void*, float);
 
+    // A client function that leaves through a script error: a jump to an earlier frame that unwinds nothing, as
+    // the client's own CRT longjmp does (a library one would run destructors, which is not what is checked).
+    struct RawJmp { void *ebx, *esi, *edi, *ebp, *esp, *eip, *seh; };
+    RawJmp g_escape;
+    bool   g_leave = false;
+
+    // The two jumps are asm only, as a naked function must be. RawSet returns twice, which clang is told.
+#if defined(__clang__)
+#define RAW_RETURNS_TWICE __attribute__((returns_twice))
+#else
+#define RAW_RETURNS_TWICE
+#endif
+    /// Saves the registers, the stack pointer, the return address and the SEH chain head of its caller.
+    __declspec(naked) RAW_RETURNS_TWICE int __cdecl RawSet(RawJmp*)
+    {
+        __asm
+        {
+            mov eax, [esp + 4]
+            mov [eax], ebx
+            mov [eax + 4], esi
+            mov [eax + 8], edi
+            mov [eax + 12], ebp
+            lea ecx, [esp + 4]
+            mov [eax + 16], ecx
+            mov ecx, [esp]
+            mov [eax + 20], ecx
+            mov ecx, fs:[0]
+            mov [eax + 24], ecx
+            xor eax, eax
+            ret
+        }
+    }
+    /// Restores what RawSet saved and resumes after it with 1 in EAX.
+    __declspec(naked) void __cdecl RawJump(RawJmp*)
+    {
+        __asm
+        {
+            mov edx, [esp + 4]
+            mov ebx, [edx]
+            mov esi, [edx + 4]
+            mov edi, [edx + 8]
+            mov ebp, [edx + 12]
+            mov ecx, [edx + 24]
+            mov fs:[0], ecx
+            mov esp, [edx + 16]
+            mov eax, 1
+            jmp dword ptr [edx + 20]
+        }
+    }
+    __declspec(noinline) int __cdecl Mul(int a, int b)
+    {
+        if (g_leave) RawJump(&g_escape);
+        return a * b;
+    }
+    using MulFn = int(__cdecl*)(int, int);
+
     // What the fake core's attach saw: the detour the client would now call.
-    void* g_detour[4] = {};
+    void* g_detour[5] = {};
     int __cdecl FakeInterceptAttach(const char*, uintptr_t target, void* detour, void** original)
     {
-        const int slot = target == uintptr_t(&Add) ? 0 : target == uintptr_t(&Scale) ? 1 : target == uintptr_t(&Lerp) ? 3 : 2;
+        const int slot = target == uintptr_t(&Mul) ? 4 : target == uintptr_t(&Add) ? 0 : target == uintptr_t(&Scale) ? 1
+                       : target == uintptr_t(&Lerp) ? 3 : 2;
         g_detour[slot] = detour;
         *original      = reinterpret_cast<void*>(target); // the next link: the function itself
         return 1;
@@ -57,6 +114,14 @@ namespace
             g_disabled = true;
             return WXL_E_EXPIRED;
         }
+    }
+
+    /// The detour of Mul, called while Mul leaves by RawJump back into this frame.
+    __declspec(noinline) void CallMulThatLeaves()
+    {
+        g_leave = true;
+        if (RawSet(&g_escape) == 0) reinterpret_cast<MulFn>(g_detour[4])(2, 3);
+        g_leave = false;
     }
 
     int CallAdd(int a, int b) { return reinterpret_cast<AddFn>(g_detour[0])(a, b); }
@@ -158,6 +223,35 @@ int main()
         CHECK(CallAdd(1, 2) == 3); // what it changed before faulting is undone; nothing else of it runs
         CHECK(g_disabled);
         CHECK(CallAdd(1, 2) == 3);
+    }
+
+    // The client's function leaves by longjmp: the next calls still run every handler.
+    g_disabled = false; // the fault above disabled the fake extension
+    {
+        auto& mul      = wxl::Intercept<MulFn, &Mul>();
+        int   before   = 0, replaced = 0, after = 0;
+        auto  onBefore = mul.Before([&](auto&) { ++before; });
+        auto  onAfter  = mul.After([&](auto&) { ++after; });
+        auto  onMul    = mul.Replace([&](auto& call) { ++replaced; return call.Original(); });
+        auto  callMul  = [](int x, int y) { return reinterpret_cast<MulFn>(g_detour[4])(x, y); };
+        for (int round = 0; round < 3; ++round) CallMulThatLeaves();
+        CHECK(before == 3 && replaced == 3 && after == 0); // each left through the Replace's Original()
+        CHECK(callMul(2, 3) == 6 && before == 4 && replaced == 4 && after == 1);
+    }
+
+    // Nested interceptors: one function's handler calls another intercepted function, each runs its own handlers,
+    // and a handler calling its own function passes through.
+    {
+        auto& scale = wxl::Intercept<ScaleFn, &Scale>();
+        int   addSeen = 0, scaleSeen = 0, selfReentry = 0;
+        auto  onAdd = add.After([&](auto& call) {
+            ++addSeen;
+            selfReentry += CallAdd(1, 1);          // its own function: through
+            call.Result() += CallScale(10, 1.0f);  // another interceptor: its handlers run
+        });
+        auto onScale = scale.After([&](auto& call) { ++scaleSeen; call.Result() += 1; });
+        CHECK(CallAdd(1, 2) == 3 + 11 && addSeen == 1 && scaleSeen == 1 && selfReentry == 2);
+        CHECK(CallAdd(1, 2) == 14 && addSeen == 2 && scaleSeen == 2);
     }
 
     std::printf("%d failure(s)\n", g_failures);
