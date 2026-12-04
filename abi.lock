@@ -9,11 +9,17 @@ define WXL_API_VERSION 2
 define WXL_APPEARANCE_API_NAME "wxl.appearance"
 define WXL_APPEARANCE_API_VERSION 1
 define WXL_ARCH_X86 1
+define WXL_BONE_POSE_API_NAME "wxl.m2.bone-pose"
+define WXL_BONE_POSE_API_VERSION 1
+define WXL_CHARACTER_LOOK_API_NAME "wxl.character-look"
+define WXL_CHARACTER_LOOK_API_VERSION 1
 define WXL_CLIENT_BUILD 12340
 define WXL_COMPILER_CLANG 0
 define WXL_COMPILER_GCC 0
 define WXL_COMPILER_MSVC 1
 define WXL_COMPILER_NAME "gcc"
+define WXL_CREATION_OUTFIT_API_NAME "wxl.creation-outfit"
+define WXL_CREATION_OUTFIT_API_VERSION 1
 define WXL_DB2_ANIMATION_DATA_API_VERSION 1
 define WXL_DB2_ANIM_KIT_BONE_SET_API_VERSION 1
 define WXL_DB2_ANIM_KIT_CONFIG_BONE_SET_API_VERSION 1
@@ -159,6 +165,18 @@ define WXL_FDID_API_NAME "wxl.fdid"
 define WXL_FDID_API_VERSION 1
 define WXL_GRAPHICS_DEVICE_API_NAME "wxl.graphics.device"
 define WXL_GRAPHICS_DEVICE_API_VERSION 2
+define WXL_GX_NATIVE_API_MIN_VERSION 1
+define WXL_GX_NATIVE_API_NAME "wxl.gxnative"
+define WXL_GX_NATIVE_API_VERSION 4
+define WXL_GX_NATIVE_INPUT_SHARED_VOLUME 4u
+define WXL_GX_NATIVE_INPUT_VOLUME 3u
+define WXL_GX_NATIVE_MAX_INPUTS 8u
+define WXL_GX_NATIVE_MAX_STRING_BYTES 127u
+define WXL_GX_NATIVE_SAMPLER_LINEAR_CLAMP 0u
+define WXL_GX_NATIVE_SAMPLER_LINEAR_WRAP 2u
+define WXL_GX_NATIVE_SAMPLER_POINT_CLAMP 1u
+define WXL_GX_NATIVE_SAMPLER_POINT_WRAP 3u
+define WXL_GX_NATIVE_SAMPLER_STORAGE 4u
 define WXL_HOOK_DEFAULT_PRIORITY 0
 define WXL_HOOK_RESIDENT 1
 define WXL_HOST_MESSAGE_FIRST 520
@@ -172,6 +190,8 @@ define WXL_LOG_ERROR 4
 define WXL_LOG_INFO 2
 define WXL_LOG_TRACE 0
 define WXL_LOG_WARN 3
+define WXL_LOOK_MAX_CHOICES 64
+define WXL_LOOK_SUBJECT_CREATION 0ull
 define WXL_LUA_API_NAME "wxl.lua"
 define WXL_LUA_API_VERSION 1
 define WXL_MINGW 0
@@ -180,6 +200,8 @@ define WXL_MODEL_DATA_API_VERSION 1
 define WXL_MSVC_FRONTEND 0
 define WXL_NET_API_NAME "wxl.net"
 define WXL_NET_API_VERSION 1
+define WXL_NEW_CHAR_GEAR_PREVIEW 1
+define WXL_NEW_CHAR_GEAR_START 0
 define WXL_OBJECTS_API_NAME "wxl.objects"
 define WXL_OBJECTS_API_VERSION 1
 define WXL_OCCLUSION_CHANNELS 4u
@@ -295,6 +317,24 @@ struct WXL_AppearanceApi size=124 align=4
 struct WXL_AttachedModel size=8 align=4
   0 | uint32_t fileDataId
   4 | uint32_t geoset
+struct WXL_BonePoseApi size=12 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(WXL_BonePoseRequest *) __attribute__((cdecl)) Pose
+struct WXL_BonePoseEntry size=52 align=4
+  0 | uint16_t bone
+  2 | uint16_t flags
+  4 | float[9] m
+  40 | float[3] d
+struct WXL_BonePoseRequest size=32 align=4
+  0 | uint32_t structSize
+  4 | uint32_t boneCount
+  8 | const void * model
+  12 | uint32_t time
+  16 | uint32_t entrySize
+  20 | WXL_BonePoseEntry * entries
+  24 | uint32_t capacity
+  28 | uint32_t count
 struct WXL_BoneSet size=12 align=4
   0 | uint32_t boneFileDataId
   4 | uint32_t modelFileDataId
@@ -302,6 +342,17 @@ struct WXL_BoneSet size=12 align=4
 struct WXL_ByteSink size=8 align=4
   0 | void * ctx
   4 | void (*)(void *, const void *, unsigned int) __attribute__((cdecl)) Write
+struct WXL_CharacterLookApi size=40 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(uint64_t, const WXL_LookChoice *, uint32_t, const char *) __attribute__((cdecl)) Set
+  12 | uint32_t (*)(uint64_t, const char *) __attribute__((cdecl)) Clear
+  16 | uint32_t (*)(const char *) __attribute__((cdecl)) ClearAll
+  20 | uint32_t (*)(uint64_t, WXL_LookEntry *, uint32_t) __attribute__((cdecl)) GetSet
+  24 | uint32_t (*)(uint64_t, WXL_LookChoice *, uint32_t) __attribute__((cdecl)) GetShown
+  28 | int (*)(uint64_t, WXL_LookState *, uint32_t) __attribute__((cdecl)) GetState
+  32 | uint32_t (*)(WXL_LookShownFn, void *) __attribute__((cdecl)) Listen
+  36 | void (*)(uint32_t) __attribute__((cdecl)) Unlisten
 struct WXL_ChrChoice size=20 align=4
   0 | uint32_t id
   4 | uint32_t orderIndex
@@ -337,6 +388,11 @@ struct WXL_ChrOptionInfo size=48 align=4
   36 | uint32_t chrCustomizationId
   40 | uint32_t addedInPatch
   44 | uint32_t barberShopCostModifier
+struct WXL_CreationOutfitApi size=16 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | int (*)(uint32_t) __attribute__((cdecl)) SetPreviewGearType
+  12 | uint32_t (*)(void) __attribute__((cdecl)) GetPreviewGearType
 struct WXL_Db2AnimKitBoneSetApi size=28 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
@@ -2606,6 +2662,61 @@ struct WXL_GraphicsDeviceApi size=24 align=4
   12 | void (*)(WXL_DeviceCreateFn) __attribute__((cdecl)) UnregisterFactory
   16 | void (*)(void *) __attribute__((cdecl)) InitBaseDevice
   20 | const void *const *(*)(void) __attribute__((cdecl)) GetBaseVTable
+struct WXL_GxNativeApi size=32 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(void) __attribute__((cdecl)) Available
+  12 | uint32_t (*)(const WXL_GxNativePass *) __attribute__((cdecl)) Pass
+  16 | uint32_t (*)(WXL_GxNativeFrame *) __attribute__((cdecl)) GetFrame
+  20 | const char *(*)(void) __attribute__((cdecl)) LastError
+  24 | uint32_t (*)(WXL_GxNativeScene *) __attribute__((cdecl)) GetScene
+  28 | uint32_t (*)(const WXL_GxNativeLight *, uint32_t) __attribute__((cdecl)) SetSceneLights
+struct WXL_GxNativeFrame size=32 align=4
+  0 | uint32_t structSize
+  4 | uint32_t available
+  8 | uint32_t inFrame
+  12 | uint32_t width
+  16 | uint32_t height
+  20 | uint32_t frame
+  24 | uint32_t passes
+  28 | uint32_t abi
+struct WXL_GxNativeInput size=16 align=4
+  0 | uint32_t kind
+  4 | uint32_t sampler
+  8 | const void * texture
+  12 | uint32_t reserved
+struct WXL_GxNativeLight size=48 align=4
+  0 | float[3] position
+  12 | float radius
+  16 | float[3] color
+  28 | float intensity
+  32 | uint32_t flags
+  36 | uint32_t[3] pad
+struct WXL_GxNativePass size=48 align=4
+  0 | uint32_t structSize
+  4 | uint32_t flags
+  8 | const char * name
+  12 | const void * params
+  16 | uint32_t paramBytes
+  20 | uint32_t inputCount
+  24 | const WXL_GxNativeInput * inputs
+  28 | int32_t[4] rect
+  44 | const void * target
+struct WXL_GxNativeScene size=208 align=8
+  0 | uint32_t structSize
+  4 | uint32_t world
+  8 | uint32_t clientFrame
+  12 | uint32_t worldsBegun
+  16 | double seconds
+  24 | float deltaSeconds
+  28 | float nearPlane
+  32 | float[16] view
+  96 | float[16] projection
+  160 | float[6] viewport
+  184 | float[3] camera
+  196 | float reserved0
+  200 | uint32_t width
+  204 | uint32_t height
 struct WXL_Handle size=8 align=4
   0 | uint32_t index
   4 | uint32_t generation
@@ -2823,6 +2934,14 @@ struct WXL_LightState size=492 align=4
   480 | uint32_t skyboxFdid
   484 | uint32_t celestialSkyboxFdid
   488 | uint32_t skyboxFlags
+struct WXL_LookChoice size=8 align=4
+  0 | uint32_t optionId
+  4 | uint32_t choiceId
+struct WXL_LookEntry size=16 align=4
+  0 | uint32_t optionId
+  4 | uint32_t choiceId
+  8 | uint32_t fate
+  12 | uint32_t shownChoice
 struct WXL_LookExtras size=72 align=4
   0 | uint32_t[11] elements
   44 | uint32_t missingRows
@@ -2832,6 +2951,16 @@ struct WXL_LookExtras size=72 align=4
   60 | uint32_t itemGeoModifyCount
   64 | uint32_t condModelCreatureModelDataId
   68 | uint32_t condModelFileDataId
+struct WXL_LookState size=36 align=4
+  0 | uint32_t revision
+  4 | uint32_t shownRevision
+  8 | uint32_t flags
+  12 | uint32_t setCount
+  16 | uint32_t keptCount
+  20 | uint32_t chrModel
+  24 | uint32_t race
+  28 | uint32_t sex
+  32 | uint32_t classId
 struct WXL_LuaApi size=72 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion

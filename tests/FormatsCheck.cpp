@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // wxl-formats-check.exe: the chunk walk, the map object format, the FileDataID index, the memory accounts and the corpus
-// harness on made-up bytes.
+// harness on made-up bytes; the model and terrain formats and the model extension's shared constants are checked in
+// FormatsCheckModels.cpp.
 
 #include "wxl/formats/Chunks.hpp"
 #include "wxl/corpus/Corpus.hpp"
@@ -20,6 +21,9 @@
 
 // FormatsCheckUnit.cpp: a second translation unit that includes Accounts.hpp and registers an account of its own.
 int AccountsSeenByTheOtherUnit();
+
+// FormatsCheckModels.cpp: the model and terrain format tables, the draw tag and the skin-sheet recipe; the failures.
+int ModelAndTerrainFormats();
 
 namespace
 {
@@ -382,6 +386,7 @@ int main()
     WmoNames();
     WmoSniff();
     WmoGroupIndex();
+    g_failures += ModelAndTerrainFormats();
     FileDataIds();
     Memory();
 
