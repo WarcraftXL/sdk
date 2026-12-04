@@ -8,10 +8,12 @@
 namespace wxl::offsets::CTextureAtlas
 {
     inline constexpr uintptr_t Update = 0x004B50D0;
+    using UpdateFn = void(__fastcall*)(void* self, void* edx, void* texture);
     inline constexpr uintptr_t Reload = 0x004B63B0;
     inline constexpr uintptr_t ctor = 0x004B6700;
     inline constexpr uintptr_t Alloc = 0x004B6E90;
     inline constexpr uintptr_t dtor = 0x004B76E0;
     inline constexpr uintptr_t Get = 0x004B7770;
+    using GetFn = void*(__cdecl*)(void* texture);
     inline constexpr uintptr_t Free = 0x004B8720;
 }

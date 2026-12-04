@@ -9,6 +9,7 @@ namespace wxl::offsets::CBLPFile
 {
     inline constexpr uintptr_t ctor = 0x004B58D0;
     inline constexpr uintptr_t Close = 0x006AE8B0;
+    using CloseFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t ValidateHeader = 0x006AE8E0;
     inline constexpr uintptr_t Source = 0x006AE900;
     using SourceFn = int32_t(__fastcall*)(void* self, void* edx, const void* data);
@@ -30,6 +31,7 @@ namespace wxl::offsets::CBLPFile
     inline constexpr uintptr_t Open = 0x006AFF10;
     using OpenFn = int32_t(__fastcall*)(void* self, void* edx, const char* file_name, int32_t flags);
     inline constexpr uintptr_t LockChain2 = 0x006AFFD0;
+    using LockChain2Fn = int32_t(__fastcall*)(void* self, void* edx, const char* file_name, uint32_t format, void** images, uint32_t mip_level, int32_t in_place);
     inline constexpr uintptr_t s_eightBitAlphaLookup = 0x00AD90B0;
     inline constexpr uintptr_t s_oneBitAlphaLookup = 0x00AD90C0;
 }

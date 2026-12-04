@@ -39,7 +39,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t per_scan_setup = 0x004B2FC0;
     inline constexpr uintptr_t prepare_for_pass = 0x004B31B0;
     inline constexpr uintptr_t pass_startup = 0x004B3430;
-    inline constexpr uintptr_t PumpBlpTextureAsync = 0x004B7BD0;
+    inline constexpr uintptr_t PumpBlpTextureAsync = 0x004B7BD0; // regparm (eax)
     inline constexpr uintptr_t ProfileClose = 0x004BBD40;
     inline constexpr uintptr_t ProfileCreate = 0x004BD150;
     inline constexpr uintptr_t ProfileGetValue = 0x004BD320;

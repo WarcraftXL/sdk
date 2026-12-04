@@ -40,6 +40,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t TextureIsBlob = 0x004B5800;
     inline constexpr uintptr_t TextureLoadBlpMips = 0x004B5C30;
     inline constexpr uintptr_t TextureGetTextureFormats = 0x004B5FE0;
+    using TextureGetTextureFormatsFn = void(__cdecl*)(uint32_t* pixel_format, uint32_t* gx_tex_format, uint32_t preferred_format, uint32_t alpha_bits);
     inline constexpr uintptr_t TextureCacheGetMaxSize = 0x004B6180;
     inline constexpr uintptr_t TextureSetFilterMode = 0x004B61C0;
     inline constexpr uintptr_t TextureSetMaxAnisotropy = 0x004B6230;
@@ -51,6 +52,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t TextureNotifyGxRestart = 0x004B65E0;
     inline constexpr uintptr_t TextureGetDimensions = 0x004B6610;
     inline constexpr uintptr_t TextureAllocGxTex = 0x004B6760;
+    using TextureAllocGxTexFn = void*(__cdecl*)(uint32_t target, uint32_t width, uint32_t height, uint32_t depth, uint32_t format, uint32_t flags, void* user_arg, void* user_func, uint32_t data_format, const char* name);
     inline constexpr uintptr_t TextureCacheUpdate = 0x004B6AE0;
     using TextureCacheUpdateFn = void(__cdecl*)();
     inline constexpr uintptr_t TextureIncreasePriority = 0x004B6C50;
@@ -60,6 +62,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t TextureCacheGetTexture_4B6FA0 = 0x004B6FA0;
     inline constexpr uintptr_t TextureCacheGetTexture_4B7020 = 0x004B7020;
     inline constexpr uintptr_t TextureFreeGxTex = 0x004B70A0;
+    using TextureFreeGxTexFn = void(__cdecl*)(void* gx_tex, const char* name);
     inline constexpr uintptr_t TextureUpdate = 0x004B7200;
     inline constexpr uintptr_t TextureAllocMippedImg = 0x004B7220;
     using TextureAllocMippedImgFn = uint32_t(__cdecl*)(uint32_t arg1, uint32_t arg2, uint32_t arg3);

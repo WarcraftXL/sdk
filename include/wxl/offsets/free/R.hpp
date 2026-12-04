@@ -24,7 +24,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t rgb_gray_convert = 0x004B2490;
     inline constexpr uintptr_t ResolveMipLevel_ = 0x004B5930;
     using ResolveMipLevel_Fn = void(__cdecl*)(uint32_t cmd, uint32_t width, uint32_t height, uint32_t depth, uint32_t mip_level, void* user_arg, uint32_t* texel_stride, const void** texels);
-    inline constexpr uintptr_t RequestImageDimensions = 0x004B5BB0;
+    inline constexpr uintptr_t RequestImageDimensions = 0x004B5BB0; // regparm (ebx)
     inline constexpr uintptr_t RandomListenerOffset = 0x004C5F00;
     inline constexpr uintptr_t RandomBetween = 0x004C9D90;
     inline constexpr uintptr_t ReleaseObjAllocGlobals = 0x004D2B20;
