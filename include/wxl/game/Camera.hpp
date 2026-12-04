@@ -8,6 +8,8 @@
 #include "wxl/offsets/CGWorldFrame.hpp"
 #include "wxl/offsets/CSimpleCamera.hpp"
 #include "wxl/offsets/CWorldScene.hpp"
+#include "wxl/offsets/free/C.hpp"
+#include "wxl/offsets/free/D.hpp"
 
 /// The world view, projection and camera position. Matrices are row-major float[16], D3D row-vector,
 /// left-handed; the returned pointers alias engine globals.
@@ -76,6 +78,29 @@ namespace wxl::game::camera
     inline void SetFov(void* camera, float fovRad)
     {
         if (camera) At<float>(camera, off::CSimpleCamera::fields::m_fov) = fovRad;
+    }
+
+    // A camera keeps its position and the point it looks at in managed coordinate slots, read and
+    // written through the engine rather than as fields. During a cinematic the M2's camera spline
+    // drives both; a slot in manual mode (a camera on a model attachment, such as a vehicle seat)
+    // takes a write. Neither call reports success: read the slot back to know.
+
+    /// The slot of the camera's position.
+    constexpr uint32_t kCoordPosition = 7;
+    /// The slot of the point the camera looks at.
+    constexpr uint32_t kCoordTarget = 8;
+
+    /// Reads a slot of camera (GetActiveCamera) into out; out is left as is when the slot holds no vector.
+    inline void GetCoord(void* camera, uint32_t index, float out[3])
+    {
+        using GetCoordFn = void(__cdecl*)(void* object, uint32_t index, float* out);
+        if (camera) Native<GetCoordFn>(off::DataMgrGetCoord)(camera, index, out);
+    }
+
+    /// Writes a slot of camera; only a slot in manual mode takes it.
+    inline void SetCoord(void* camera, uint32_t index, const float vec[3])
+    {
+        if (camera) Native<off::CameraSetCoordFn>(off::CameraSetCoord)(camera, index, const_cast<float*>(vec), 0);
     }
 
     /// A camera the world renderer accepts; Aim points it at the engine's own method table.

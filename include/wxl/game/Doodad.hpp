@@ -24,7 +24,6 @@ namespace wxl::game::doodad
     namespace detail
     {
         constexpr uintptr_t kUserLow           = 0x10000;    ///< below: never a heap pointer
-        constexpr uintptr_t kUserHigh          = 0x7FFF0000; ///< the end of the 32-bit user range
         constexpr float     kMapExtent         = 64000.0f;   ///< |coordinate| bound of any map
         constexpr ptrdiff_t kMaxPathLength     = 512;
         constexpr uint32_t  kMaxLinkOffset     = 0x400;      ///< a real link offset is small
@@ -36,11 +35,18 @@ namespace wxl::game::doodad
         constexpr float     kMinModelSpan      = 1e-4f;      ///< below: a degenerate point
         constexpr int       kTranslationRow    = 12;         ///< m[12..14] of a row-major matrix
 
-        /// Coarse check that p lies in the 32-bit user address range.
+        /// Coarse check that p lies in the process's user address range. Its end is the process's own:
+        /// 2 GB, or up to 4 GB for the large-address-aware client the patcher makes, whose heaps grow
+        /// past 0x80000000.
         inline bool Plausible(const void* p)
         {
+            static const uintptr_t userHigh = [] {
+                SYSTEM_INFO info{};
+                GetSystemInfo(&info);
+                return reinterpret_cast<uintptr_t>(info.lpMaximumApplicationAddress);
+            }();
             const uintptr_t a = reinterpret_cast<uintptr_t>(p);
-            return a > kUserLow && a < kUserHigh;
+            return a > kUserLow && a < userHigh;
         }
 
         /// Per-thread cache of the last few VirtualQuery regions; entries live for one GetTickCount64 millisecond.
