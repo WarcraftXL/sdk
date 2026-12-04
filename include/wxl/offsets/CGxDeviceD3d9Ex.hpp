@@ -194,6 +194,7 @@ namespace wxl::offsets::CGxDeviceD3d9Ex
     inline constexpr uintptr_t ctor = 0x006A1A90;
     using ctorFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t dtor_6A1C30 = 0x006A1C30;
+    using dtor_6A1C30Fn = void*(__fastcall*)(void* self, void* edx, uint32_t flags);
     inline constexpr uintptr_t IReleaseD3dPools = 0x006A1C60;
     inline constexpr uintptr_t IReleaseD3dResources = 0x006A1CE0;
     inline constexpr uintptr_t DeviceWM = 0x006A1DC0;

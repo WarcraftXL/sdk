@@ -16,4 +16,53 @@ namespace wxl::offsets::CGxTexFlags
 namespace wxl::offsets::CGxTexFlags::fields
 {
     inline constexpr size_t kSize = 0x4;
+    inline constexpr size_t m_filter = 0x0; // u32 bits 0-2
+    inline constexpr uint32_t m_filter_shift = 0;
+    inline constexpr uint32_t m_filter_width = 3;
+    inline constexpr size_t m_wrapU = 0x0; // u32 bits 3-3
+    inline constexpr uint32_t m_wrapU_shift = 3;
+    inline constexpr uint32_t m_wrapU_width = 1;
+    inline constexpr size_t m_wrapV = 0x0; // u32 bits 4-4
+    inline constexpr uint32_t m_wrapV_shift = 4;
+    inline constexpr uint32_t m_wrapV_width = 1;
+    inline constexpr size_t m_forceMipTracking = 0x0; // u32 bits 5-5
+    inline constexpr uint32_t m_forceMipTracking_shift = 5;
+    inline constexpr uint32_t m_forceMipTracking_width = 1;
+    inline constexpr size_t m_generateMipMaps = 0x0; // u32 bits 6-6
+    inline constexpr uint32_t m_generateMipMaps_shift = 6;
+    inline constexpr uint32_t m_generateMipMaps_width = 1;
+    inline constexpr size_t m_renderTarget = 0x0; // u32 bits 7-7
+    inline constexpr uint32_t m_renderTarget_shift = 7;
+    inline constexpr uint32_t m_renderTarget_width = 1;
+    inline constexpr size_t m_bit8 = 0x0; // u32 bits 8-8
+    inline constexpr uint32_t m_bit8_shift = 8;
+    inline constexpr uint32_t m_bit8_width = 1;
+    inline constexpr size_t m_maxAnisotropy = 0x0; // u32 bits 9-13
+    inline constexpr uint32_t m_maxAnisotropy_shift = 9;
+    inline constexpr uint32_t m_maxAnisotropy_width = 5;
+    inline constexpr size_t m_bit14 = 0x0; // u32 bits 14-14
+    inline constexpr uint32_t m_bit14_shift = 14;
+    inline constexpr uint32_t m_bit14_width = 1;
+    inline constexpr size_t m_bit15 = 0x0; // u32 bits 15-15
+    inline constexpr uint32_t m_bit15_shift = 15;
+    inline constexpr uint32_t m_bit15_width = 1;
+}
+
+namespace wxl::offsets::layout
+{
+    struct CGxTexFlags
+    {
+        uint32_t m_filter : 3;
+        uint32_t m_wrapU : 1;
+        uint32_t m_wrapV : 1;
+        uint32_t m_forceMipTracking : 1;
+        uint32_t m_generateMipMaps : 1;
+        uint32_t m_renderTarget : 1;
+        uint32_t m_bit8 : 1;
+        uint32_t m_maxAnisotropy : 5;
+        uint32_t m_bit14 : 1;
+        uint32_t m_bit15 : 1;
+        uint32_t : 16;
+    };
+    static_assert(sizeof(CGxTexFlags) == 0x4);
 }

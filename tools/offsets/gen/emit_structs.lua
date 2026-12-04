@@ -24,7 +24,16 @@ local function emit_fields(file, si)
     if seen[id] then id = id .. string.format("_%X", f.off) end
     seen[id] = true
     local note = f.type and (" // " .. f.type) or ""
-    scope.items[#scope.items + 1] = { at = f.off, order = 1, text = string.format("inline constexpr size_t %s = 0x%X;%s", id, f.off, note) }
+    local text = string.format("inline constexpr size_t %s = 0x%X;%s", id, f.off, note)
+    if f.bits then
+      -- A bit field: its unit's offset, then its first bit and width, in bit order.
+      scope.items[#scope.items + 1] = { at = f.off, order = 1 + (f.bits[1] + 1) / 1000, text = text, block = {
+        string.format("inline constexpr size_t %s = 0x%X; // %s bits %d-%d", id, f.off, f.type, f.bits[1], f.bits[1] + f.bits[2] - 1),
+        string.format("inline constexpr uint32_t %s_shift = %d;", id, f.bits[1]),
+        string.format("inline constexpr uint32_t %s_width = %d;", id, f.bits[2]) } }
+    else
+      scope.items[#scope.items + 1] = { at = f.off, order = 1, text = text }
+    end
   end
 end
 
@@ -32,17 +41,39 @@ end
 -- field is typed.
 local function layout_members(s)
   local members, at, any = {}, 0, false
+  local unit = nil -- the storage unit the bit fields before this one fill: off, size, next bit
   for _, f in ipairs(s.fields or {}) do
     local base, count = (f.type or ""):match("^(.-)%[(%d+)%]$")
     base = base or f.type
     local c = base and PRIM[base]
-    if c and f.off >= at and not f.name:find("[%.%[]") and f.size then
+    if c and f.bits and f.size and not count then
+      local same = unit and unit.off == f.off and unit.size == f.size
+      if same or f.off >= at then
+        if not same then
+          if unit then unit.close() end
+          if f.off > at then members[#members + 1] = { text = string.format("uint8_t _pad%X[0x%X];", at, f.off - at) } end
+          local u = { off = f.off, size = f.size, c = c, bit = 0 }
+          u.close = function()
+            if u.bit < u.size * 8 then members[#members + 1] = { text = string.format("%s : %d;", u.c, u.size * 8 - u.bit) } end
+            unit = nil
+          end
+          unit = u
+          at = f.off + f.size
+        end
+        if f.bits[1] > unit.bit then members[#members + 1] = { text = string.format("%s : %d;", c, f.bits[1] - unit.bit) } end
+        members[#members + 1] = { text = string.format("%s %s : %d;", c, names.ident(f.name), f.bits[2]) }
+        unit.bit = f.bits[1] + f.bits[2]
+        any = true
+      end
+    elseif c and f.off >= at and not f.name:find("[%.%[]") and f.size then
+      if unit then unit.close() end
       if f.off > at then members[#members + 1] = { text = string.format("uint8_t _pad%X[0x%X];", at, f.off - at) } end
       members[#members + 1] = { text = string.format("%s %s%s;", c, names.ident(f.name), count and ("[" .. count .. "]") or ""), field = f }
       at = f.off + f.size
       any = true
     end
   end
+  if unit then unit.close() end
   if not any then return nil end
   if s.size > at then members[#members + 1] = { text = string.format("uint8_t _pad%X[0x%X];", at, s.size - at) } end
   return members
