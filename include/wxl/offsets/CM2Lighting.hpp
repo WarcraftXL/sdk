@@ -16,6 +16,7 @@ namespace wxl::offsets::CM2Lighting
     inline constexpr uintptr_t SetFog_834990 = 0x00834990;
     using SetFog_834990Fn = void(__fastcall*)(void* self, void* edx, const void* color, float start, float end, float density);
     inline constexpr uintptr_t GetPointLight = 0x008349E0;
+    using GetPointLightFn = int32_t(__fastcall*)(void* self, void* edx, uint32_t arg1, void* arg2, void* arg3, void* arg4);
     inline constexpr uintptr_t AddAmbient = 0x00834D90;
     using AddAmbientFn = void(__fastcall*)(void* self, void* edx, const void* color);
     inline constexpr uintptr_t AddDiffuse = 0x00834DC0;

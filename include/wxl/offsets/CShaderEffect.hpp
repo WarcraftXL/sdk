@@ -10,6 +10,7 @@ namespace wxl::offsets::CShaderEffect
     inline constexpr uintptr_t InitFixedFuncPass = 0x008728C0;
     using InitFixedFuncPassFn = void(__fastcall*)(void* self, void* edx, void* arg1, void* arg2, uint32_t arg3);
     inline constexpr uintptr_t ComputeLocalLights = 0x00872900;
+    using ComputeLocalLightsFn = void(__cdecl*)(void* arg1, uint32_t arg2, void* arg3, void* arg4);
     inline constexpr uintptr_t SetUsePcfFiltering = 0x00872AD0;
     inline constexpr uintptr_t UpdateWorldViewMatrix = 0x00872B00;
     using UpdateWorldViewMatrixFn = void(__cdecl*)();
@@ -43,6 +44,7 @@ namespace wxl::offsets::CShaderEffect
     using SetAlphaRefFn = void(__cdecl*)(float ref);
     inline constexpr uintptr_t dtor = 0x00873C20;
     inline constexpr uintptr_t SetLocalLighting = 0x00873CA0;
+    using SetLocalLightingFn = void(__cdecl*)(void* arg1, int32_t arg2, void* arg3);
     inline constexpr uintptr_t SetAlphaRefDefault = 0x00873EE0;
     using SetAlphaRefDefaultFn = void(__cdecl*)();
     inline constexpr uintptr_t ctor = 0x00873F30;

@@ -8,4 +8,5 @@
 namespace wxl::offsets::LocalLights
 {
     inline constexpr uintptr_t ctor = 0x007A8A60;
+    using ctorFn = void*(__fastcall*)(void* self, void* edx);
 }

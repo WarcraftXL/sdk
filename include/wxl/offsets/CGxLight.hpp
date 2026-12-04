@@ -8,4 +8,5 @@
 namespace wxl::offsets::CGxLight
 {
     inline constexpr uintptr_t ctor = 0x00683FB0;
+    using ctorFn = void*(__fastcall*)(void* self, void* edx);
 }

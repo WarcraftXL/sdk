@@ -59,6 +59,7 @@ namespace wxl::offsets::CGxDevice
     using PrimTexCoordFn = void(__fastcall*)(void* self, void* edx, uint32_t a0, const void* a1);
     inline constexpr uintptr_t Light = 0x00682FD0;
     inline constexpr uintptr_t LightEnable = 0x00683080;
+    using LightEnableFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1, int32_t arg2);
     inline constexpr uintptr_t NeedsUpdate = 0x006830B0;
     inline constexpr uintptr_t MasterEnable = 0x00683100;
     inline constexpr uintptr_t BufData = 0x00683130;
@@ -136,6 +137,7 @@ namespace wxl::offsets::CGxDevice
     inline constexpr uintptr_t PrimDrawElements = 0x006845B0;
     using PrimDrawElementsFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t LightSet = 0x006847D0;
+    using LightSetFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1, void* arg2, void* arg3);
     inline constexpr uintptr_t BufStream = 0x00684850;
     using BufStreamFn = void*(__fastcall*)(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3);
     inline constexpr uintptr_t TexMarkForUpdate = 0x006848A0;

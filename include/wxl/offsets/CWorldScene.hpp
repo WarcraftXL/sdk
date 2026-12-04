@@ -114,6 +114,7 @@ namespace wxl::offsets::CWorldScene
     inline constexpr uintptr_t ClipVerts = 0x007A72A0;
     inline constexpr uintptr_t SetWorldProjection = 0x007A8320;
     inline constexpr uintptr_t SetupLighting = 0x007A9160;
+    using SetupLightingFn = void(__cdecl*)(void* arg1, void* arg2);
     inline constexpr uintptr_t IsBeyondFadeDistance = 0x007BABC0;
     inline constexpr uintptr_t BuildViewMatrices = 0x007BB670;
     inline constexpr uintptr_t AddMapChunk = 0x007C3E70;
