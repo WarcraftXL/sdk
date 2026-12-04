@@ -143,6 +143,7 @@ namespace wxl::offsets::CGPlayer_C
     inline constexpr uintptr_t GetDefaultLanguage = 0x006D5E70;
     inline constexpr uintptr_t PreAnimate = 0x006D5EB0;
     inline constexpr uintptr_t MeleeModeLeave = 0x006D5F70;
+    using MeleeModeLeaveFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t OnTaxiNodeStatus = 0x006D5FC0;
     inline constexpr uintptr_t ShowTaxiNodes = 0x006D6050;
     inline constexpr uintptr_t EnableTaxiNode = 0x006D62A0;
@@ -279,15 +280,18 @@ namespace wxl::offsets::CGPlayer_C
     inline constexpr uintptr_t RemoveEquipBypassSkill = 0x006E22C0;
     inline constexpr uintptr_t ToggleSheathe = 0x006E23A0;
     inline constexpr uintptr_t MeleeModeEnter = 0x006E2610;
+    using MeleeModeEnterFn = void(__fastcall*)(void* self, void* edx, const void* target);
     inline constexpr uintptr_t ToggleFarSight = 0x006E2880;
     inline constexpr uintptr_t ClearFarSight = 0x006E2B00;
     inline constexpr uintptr_t SetClientStandState = 0x006E2B30;
     inline constexpr uintptr_t AutoCombatModeEventHandler = 0x006E2BE0;
+    using AutoCombatModeEventHandlerFn = int(__cdecl*)();
     inline constexpr uintptr_t DanceMoveAnimComplete = 0x006E2E10;
     inline constexpr uintptr_t Initialize = 0x006E45D0;
     inline constexpr uintptr_t Shutdown = 0x006E4780;
     inline constexpr uintptr_t SetFarSightFocus = 0x006E4940;
     inline constexpr uintptr_t CombatModeEnter = 0x006E4950;
+    using CombatModeEnterFn = void(__fastcall*)(void* self, void* edx, const void* target, int queue_ranged, int silent);
     inline constexpr uintptr_t DestructActivePlayer = 0x006E5090;
     inline constexpr uintptr_t SetActiveMirrorHandlers = 0x006E5180;
     inline constexpr uintptr_t UnsetActiveMirrorHandlers = 0x006E5960;

@@ -16,7 +16,9 @@ namespace wxl::offsets::SpellRec
     inline constexpr uintptr_t GetCastTime = 0x007FF180;
     inline constexpr uintptr_t IsMeleeRange = 0x007FF380;
     inline constexpr uintptr_t IsMinimumRange = 0x007FF3C0;
+    using IsMinimumRangeFn = bool(__cdecl*)(const void* spell);
     inline constexpr uintptr_t GetMinRange = 0x007FF400;
+    using GetMinRangeFn = void(__cdecl*)(const void* spell, float* range);
     inline constexpr uintptr_t HasModifier = 0x00800770;
     inline constexpr uintptr_t GetFilename = 0x008A65D0;
     using GetFilenameFn = uint32_t(__cdecl*)();
@@ -27,8 +29,35 @@ namespace wxl::offsets::SpellRec
 namespace wxl::offsets::SpellRec::fields
 {
     inline constexpr size_t kSize = 0x2A8;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_attributes = 0x10; // u32
+    inline constexpr size_t m_rangeIndex = 0xB8; // i32
+    inline constexpr size_t m_equippedItemClass = 0x110; // i32
+    inline constexpr size_t m_equippedItemSubclass = 0x114; // i32
     inline constexpr size_t m_name = 0x220;
     inline constexpr size_t m_nameSubtext = 0x224;
     inline constexpr size_t m_description = 0x228;
     inline constexpr size_t m_auraDescription = 0x22C;
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellRec
+    {
+        int32_t m_id;
+        uint8_t _pad4[0xC];
+        uint32_t m_attributes;
+        uint8_t _pad14[0xA4];
+        int32_t m_rangeIndex;
+        uint8_t _padBC[0x54];
+        int32_t m_equippedItemClass;
+        int32_t m_equippedItemSubclass;
+        uint8_t _pad118[0x190];
+    };
+    static_assert(sizeof(SpellRec) == 0x2A8);
+    static_assert(offsetof(SpellRec, m_id) == 0x0);
+    static_assert(offsetof(SpellRec, m_attributes) == 0x10);
+    static_assert(offsetof(SpellRec, m_rangeIndex) == 0xB8);
+    static_assert(offsetof(SpellRec, m_equippedItemClass) == 0x110);
+    static_assert(offsetof(SpellRec, m_equippedItemSubclass) == 0x114);
 }

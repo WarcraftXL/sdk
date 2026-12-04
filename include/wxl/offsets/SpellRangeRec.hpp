@@ -10,3 +10,34 @@ namespace wxl::offsets::SpellRangeRec
     inline constexpr uintptr_t GetFilename = 0x008B8600;
     inline constexpr uintptr_t Read = 0x008B8610;
 }
+
+namespace wxl::offsets::SpellRangeRec::fields
+{
+    inline constexpr size_t kSize = 0x20;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_rangeMin = 0x4; // f32[2]
+    inline constexpr size_t m_rangeMax = 0xC; // f32[2]
+    inline constexpr size_t m_flags = 0x14; // i32
+    inline constexpr size_t m_displayName = 0x18; // ptr
+    inline constexpr size_t m_displayNameShort = 0x1C; // ptr
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellRangeRec
+    {
+        int32_t m_id;
+        float m_rangeMin[2];
+        float m_rangeMax[2];
+        int32_t m_flags;
+        void* m_displayName;
+        void* m_displayNameShort;
+    };
+    static_assert(sizeof(SpellRangeRec) == 0x20);
+    static_assert(offsetof(SpellRangeRec, m_id) == 0x0);
+    static_assert(offsetof(SpellRangeRec, m_rangeMin) == 0x4);
+    static_assert(offsetof(SpellRangeRec, m_rangeMax) == 0xC);
+    static_assert(offsetof(SpellRangeRec, m_flags) == 0x14);
+    static_assert(offsetof(SpellRangeRec, m_displayName) == 0x18);
+    static_assert(offsetof(SpellRangeRec, m_displayNameShort) == 0x1C);
+}

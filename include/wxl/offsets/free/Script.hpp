@@ -731,6 +731,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t Script_CancelPendingEquip = 0x0051A5C0;
     using Script_CancelPendingEquipFn = int(__cdecl*)(void* script_state);
     inline constexpr uintptr_t Script_AttackTarget = 0x0051A650;
+    using Script_AttackTargetFn = int(__cdecl*)();
     inline constexpr uintptr_t Script_AutoEquipCursorItem = 0x0051A680;
     inline constexpr uintptr_t Script_ToggleSheath = 0x0051A6B0;
     inline constexpr uintptr_t Script_InviteUnit = 0x0051A6E0;
@@ -822,6 +823,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t Script_CancelAreaSpiritHeal = 0x00522FA0;
     inline constexpr uintptr_t Script_PickupItem = 0x00522FB0;
     inline constexpr uintptr_t Script_StartAttack = 0x00523090;
+    using Script_StartAttackFn = int(__cdecl*)(void* state);
     inline constexpr uintptr_t Script_GrantLevel = 0x00523160;
     inline constexpr uintptr_t Script_SummonFriend = 0x00523260;
     inline constexpr uintptr_t Script_AcceptLevelGrant = 0x00523360;

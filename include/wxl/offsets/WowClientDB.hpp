@@ -845,6 +845,18 @@ namespace wxl::offsets::WowClientDB_SkillLineAbilityRec
     inline constexpr uintptr_t dtor = 0x00666420;
 }
 
+namespace wxl::offsets::WowClientDB_SkillLineAbilityRec::fields
+{
+    inline constexpr size_t kSize = 0x24;
+    inline constexpr size_t m_loaded = 0x4;
+    inline constexpr size_t m_numRecords = 0x8;
+    inline constexpr size_t m_maxID = 0xC;
+    inline constexpr size_t m_minID = 0x10;
+    inline constexpr size_t m_strings = 0x14;
+    inline constexpr size_t m_records = 0x1C;
+    inline constexpr size_t m_recordsById = 0x20;
+}
+
 namespace wxl::offsets::WowClientDB_SkillLineCategoryRec
 {
     inline constexpr uintptr_t dtor = 0x006664C0;
@@ -1014,6 +1026,18 @@ namespace wxl::offsets::WowClientDB_SpellRangeRec
 {
     inline constexpr uintptr_t LoadRecords = 0x006607A0;
     inline constexpr uintptr_t dtor = 0x00666CE0;
+}
+
+namespace wxl::offsets::WowClientDB_SpellRangeRec::fields
+{
+    inline constexpr size_t kSize = 0x24;
+    inline constexpr size_t m_loaded = 0x4;
+    inline constexpr size_t m_numRecords = 0x8;
+    inline constexpr size_t m_maxID = 0xC;
+    inline constexpr size_t m_minID = 0x10;
+    inline constexpr size_t m_strings = 0x14;
+    inline constexpr size_t m_records = 0x1C;
+    inline constexpr size_t m_recordsById = 0x20;
 }
 
 namespace wxl::offsets::WowClientDB_SpellRec::fields

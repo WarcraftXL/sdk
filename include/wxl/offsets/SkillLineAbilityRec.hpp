@@ -10,3 +10,26 @@ namespace wxl::offsets::SkillLineAbilityRec
     inline constexpr uintptr_t GetFilename = 0x008B5CF0;
     inline constexpr uintptr_t Read = 0x008B5D00;
 }
+
+namespace wxl::offsets::SkillLineAbilityRec::fields
+{
+    inline constexpr size_t kSize = 0x38;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_skillLine = 0x4; // i32
+    inline constexpr size_t m_spell = 0x8; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SkillLineAbilityRec
+    {
+        int32_t m_id;
+        int32_t m_skillLine;
+        int32_t m_spell;
+        uint8_t _padC[0x2C];
+    };
+    static_assert(sizeof(SkillLineAbilityRec) == 0x38);
+    static_assert(offsetof(SkillLineAbilityRec, m_id) == 0x0);
+    static_assert(offsetof(SkillLineAbilityRec, m_skillLine) == 0x4);
+    static_assert(offsetof(SkillLineAbilityRec, m_spell) == 0x8);
+}

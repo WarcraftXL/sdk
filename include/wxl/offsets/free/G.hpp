@@ -356,6 +356,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t GetWeaponSubClassCount = 0x006D3010;
     inline constexpr uintptr_t GetDisplayIdFromRaceAndGender = 0x006D5C30;
     inline constexpr uintptr_t GetModalNextSpell = 0x006D71E0;
+    using GetModalNextSpellFn = int32_t(__cdecl*)();
     inline constexpr uintptr_t GetModelDataRec = 0x006DC810;
     inline constexpr uintptr_t GuildCharterTurnInCallback = 0x006DD360;
     inline constexpr uintptr_t GuildUpdateHandler = 0x006E1B40;

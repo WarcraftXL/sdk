@@ -55,6 +55,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t Spell_C_GetSpellLevel = 0x007FF070;
     inline constexpr uintptr_t Spell_C_GetPowerCostPerSecond = 0x007FF100;
     inline constexpr uintptr_t Spell_C_GetMinMaxRange = 0x007FF480;
+    using Spell_C_GetMinMaxRangeFn = void(__cdecl*)(void* caster, const void* spell, float* min_range, float* max_range, int friendly, void* target);
     inline constexpr uintptr_t Spell_C_GetMinMaxPoints = 0x007FF770;
     inline constexpr uintptr_t Spell_C_GetSpellReagentUses = 0x007FFA30;
     inline constexpr uintptr_t Spell_C_TargetImpliedTarget = 0x007FFC40;
@@ -149,6 +150,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t Spell_C_CastSpell = 0x0080CCE0;
     using Spell_C_CastSpellFn = uint8_t(__cdecl*)(void* caster, int32_t spell_id, const void* item, uint64_t target, void* cast, uint8_t confirmed);
     inline constexpr uintptr_t Spell_C_ClickSpell = 0x0080DA80;
+    using Spell_C_ClickSpellFn = void(__cdecl*)(int32_t spell_id, const void* item, uint64_t target);
     inline constexpr uintptr_t Spell_C_TargetUnitByGuid = 0x0080DBD0;
     inline constexpr uintptr_t Spell_C_HandleItemDrop = 0x0080DCF0;
     inline constexpr uintptr_t Spell_C_Idle = 0x0080DDD0;

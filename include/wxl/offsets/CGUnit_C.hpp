@@ -247,6 +247,7 @@ namespace wxl::offsets::CGUnit_C
     inline constexpr uintptr_t TrackingStopMove = 0x0071AEE0;
     inline constexpr uintptr_t GetShapeshiftForm = 0x0071AF70;
     inline constexpr uintptr_t IsInMelee = 0x0071AF90;
+    using IsInMeleeFn = bool(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t IsInCombat = 0x0071AFB0;
     inline constexpr uintptr_t UnRootEffects = 0x0071AFE0;
     inline constexpr uintptr_t AnimSuppressesMovement = 0x0071B000;
@@ -266,6 +267,7 @@ namespace wxl::offsets::CGUnit_C
     inline constexpr uintptr_t IsOutdoors = 0x0071B7F0;
     inline constexpr uintptr_t GetCanFly = 0x0071B810;
     inline constexpr uintptr_t IsInMeleeRange = 0x0071B820;
+    using IsInMeleeRangeFn = int(__fastcall*)(void* self, void* edx, void* target);
     inline constexpr uintptr_t GetHealthModifier = 0x0071B8D0;
     inline constexpr uintptr_t GetPowerModifier = 0x0071B960;
     inline constexpr uintptr_t GetManaRegenRateFromSpirit = 0x0071B9F0;
@@ -538,6 +540,7 @@ namespace wxl::offsets::CGUnit_C
     inline constexpr uintptr_t ShouldRender = 0x00730F30;
     inline constexpr uintptr_t SheatheHandItem = 0x007310A0;
     inline constexpr uintptr_t OnRightClick = 0x00731260;
+    using OnRightClickFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t TrackingSetTurn = 0x00731600;
     inline constexpr uintptr_t HandleTrackingFacing = 0x00731650;
     inline constexpr uintptr_t HandleTracking_ = 0x007317A0;
