@@ -192,6 +192,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t TruncateNewLines = 0x007E1640;
     inline constexpr uintptr_t TransformMapCoord = 0x007EAF60;
     inline constexpr uintptr_t TransformLights = 0x007EB010;
+    using TransformLightsFn = void(__cdecl*)(bool transform);
     inline constexpr uintptr_t tinsert = 0x008519E0;
     inline constexpr uintptr_t tremove = 0x00851A90;
     inline constexpr uintptr_t tremovemulti = 0x00851B20;

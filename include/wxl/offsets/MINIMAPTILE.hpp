@@ -11,3 +11,24 @@ namespace wxl::offsets::MINIMAPTILE
     inline constexpr uintptr_t Render = 0x0057E540;
     inline constexpr uintptr_t UpdateQuad = 0x0057E630;
 }
+
+namespace wxl::offsets::MINIMAPTILE::fields
+{
+    inline constexpr size_t kSize = 0xA4;
+    inline constexpr size_t m_texture = 0x90; // ptr
+    inline constexpr size_t m_flags = 0x94; // u32
+}
+
+namespace wxl::offsets::layout
+{
+    struct MINIMAPTILE
+    {
+        uint8_t _pad0[0x90];
+        void* m_texture;
+        uint32_t m_flags;
+        uint8_t _pad98[0xC];
+    };
+    static_assert(sizeof(MINIMAPTILE) == 0xA4);
+    static_assert(offsetof(MINIMAPTILE, m_texture) == 0x90);
+    static_assert(offsetof(MINIMAPTILE, m_flags) == 0x94);
+}

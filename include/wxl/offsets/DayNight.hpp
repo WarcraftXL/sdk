@@ -15,6 +15,7 @@ namespace wxl::offsets::DayNight
     inline constexpr uintptr_t LoadLightIntBand = 0x007EBF30;
     inline constexpr uintptr_t CalcIndividualColorFromDBRec = 0x007EBF90;
     inline constexpr uintptr_t LoadLightingBands = 0x007EBFF0;
+    using LoadLightingBandsFn = void(__cdecl*)(int32_t time, void* light, const void* params);
     inline constexpr uintptr_t BlendColors = 0x007EC220;
     inline constexpr uintptr_t LightLoad = 0x007ECB30;
     inline constexpr uintptr_t SetFogMode = 0x007ECC90;
@@ -81,6 +82,8 @@ namespace wxl::offsets::DayNight
     inline constexpr uintptr_t g_sunGlare = 0x00D38EA8;
     inline constexpr uintptr_t g_moonGlare = 0x00D38F58;
     inline constexpr uintptr_t g_areaLights = 0x00D39004;
+    inline constexpr uintptr_t g_areaLightCount = 0x00D39008;
+    inline constexpr uintptr_t g_areaLightData = 0x00D3900C;
 }
 
 namespace wxl::offsets::DayNight::CurrentLight
@@ -123,6 +126,7 @@ namespace wxl::offsets::DayNight::DNInfo
 {
     inline constexpr uintptr_t ClearZoneLights = 0x007ECCB0;
     inline constexpr uintptr_t AddZoneLight = 0x007ED150;
+    using AddZoneLightFn = void(__fastcall*)(void* self, void* edx, int32_t lightId, float blend);
     inline constexpr uintptr_t ctor = 0x007F0E70;
 }
 

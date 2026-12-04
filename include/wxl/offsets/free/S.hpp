@@ -2142,7 +2142,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t s_hoverParty = 0x00BEBA7C;
     inline constexpr uintptr_t s_hoverRaid = 0x00BEBA80;
     inline constexpr uintptr_t s_quads = 0x00BEBAB0;
-    inline constexpr uintptr_t s_tiles = 0x00BEBB10;
+    inline constexpr uintptr_t s_tiles = 0x00BEBB10; // 0xA400 bytes
     inline constexpr uintptr_t s_indoor = 0x00BF5F10;
     inline constexpr uintptr_t s_poiInfo = 0x00BF5FB8;
     inline constexpr uintptr_t s_poiArrowPositions = 0x00BF5FC8;

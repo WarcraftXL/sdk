@@ -121,3 +121,24 @@ namespace wxl::offsets::CSimpleFrame
     inline constexpr uintptr_t s_objectType = 0x00B49984;
     inline constexpr uintptr_t s_allocator = 0x00B49988;
 }
+
+namespace wxl::offsets::CSimpleFrame::fields
+{
+    inline constexpr size_t kSize = 0x29C;
+    inline constexpr size_t m_alpha = 0xBC; // u8
+    inline constexpr size_t m_parentAlpha = 0xBD; // u8
+}
+
+namespace wxl::offsets::layout
+{
+    struct CSimpleFrame
+    {
+        uint8_t _pad0[0xBC];
+        uint8_t m_alpha;
+        uint8_t m_parentAlpha;
+        uint8_t _padBE[0x1DE];
+    };
+    static_assert(sizeof(CSimpleFrame) == 0x29C);
+    static_assert(offsetof(CSimpleFrame, m_alpha) == 0xBC);
+    static_assert(offsetof(CSimpleFrame, m_parentAlpha) == 0xBD);
+}

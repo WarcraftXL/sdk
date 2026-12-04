@@ -93,6 +93,7 @@ namespace wxl::offsets::CWorldScene
     inline constexpr uintptr_t RenderChunks = 0x00798DA0;
     using RenderChunksFn = void(__cdecl*)();
     inline constexpr uintptr_t AddMapObjDefGroupToSortTable = 0x00799310;
+    using AddMapObjDefGroupToSortTableFn = void(__cdecl*)(uint32_t index, void* def);
     inline constexpr uintptr_t Initialize = 0x007997D0;
     using InitializeFn = void(__cdecl*)();
     inline constexpr uintptr_t AddDoodadDefs = 0x007998A0;
