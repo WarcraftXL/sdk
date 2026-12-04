@@ -194,6 +194,9 @@ define WXL_LOOK_MAX_CHOICES 64
 define WXL_LOOK_SUBJECT_CREATION 0ull
 define WXL_LUA_API_NAME "wxl.lua"
 define WXL_LUA_API_VERSION 1
+define WXL_MAP_LIGHT_API_NAME "wxl.maplight"
+define WXL_MAP_LIGHT_API_VERSION 1
+define WXL_MAP_LIGHT_SHARED_MAX 128u
 define WXL_MINGW 0
 define WXL_MODEL_DATA_API_NAME "wxl.modeldata"
 define WXL_MODEL_DATA_API_VERSION 1
@@ -2980,6 +2983,43 @@ struct WXL_LuaApi size=72 align=4
   60 | void (*)(void *, const char *, const char *) __attribute__((cdecl)) SetFieldString
   64 | void (*)(void *, const char *, int) __attribute__((cdecl)) SetFieldBoolean
   68 | void (*)(void *, const char *) __attribute__((cdecl)) Error
+struct WXL_MapLightApi size=44 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(const float *, const float *, WXL_MapLightRows *, uint32_t, uint32_t *) __attribute__((cdecl)) LightsInBox
+  12 | float (*)(void) __attribute__((cdecl)) ColourScale
+  16 | uint32_t (*)(void) __attribute__((cdecl)) Generation
+  20 | uint32_t (*)(void) __attribute__((cdecl)) ColourStamp
+  24 | uint32_t (*)(void) __attribute__((cdecl)) LightCount
+  28 | uint32_t (*)(const float *, const float *, WXL_MapLightRows *, uint32_t, uint32_t *) __attribute__((cdecl)) LightsInChunk
+  32 | uint32_t (*)(const float *, float, const float *, WXL_MapLightRows *, uint32_t, uint32_t *) __attribute__((cdecl)) LightsNear
+  36 | uint32_t (*)(WXL_MapLightRows *, uint32_t, uint32_t *) __attribute__((cdecl)) SharedLights
+  40 | uint32_t (*)(const float *, WXL_MapLightLamp *, uint32_t, uint32_t *) __attribute__((cdecl)) Lamps
+struct WXL_MapLightLamp size=80 align=4
+  0 | float[3] position
+  12 | float end
+  16 | float[3] colour
+  28 | float start
+  32 | float constant
+  36 | float linear
+  40 | float quadratic
+  44 | uint32_t flags
+  48 | float[3] direction
+  60 | float cosInner
+  64 | float cosOuter
+  68 | uint32_t id
+  72 | uint32_t[2] reserved
+struct WXL_MapLightRows size=64 align=4
+  0 | float[3] position
+  12 | float endWindow
+  16 | float[3] colour
+  28 | float cosInner
+  32 | float constant
+  36 | float linear
+  40 | float quadratic
+  44 | float reserved
+  48 | float[3] direction
+  60 | float cosOuter
 struct WXL_ModelDataApi size=32 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
