@@ -30,6 +30,8 @@ define WXL_HOST_MESSAGE_FIRST 520
 define WXL_HOST_MESSAGE_LAST 1023
 define WXL_HOST_TERMINAL_API_NAME "wxl.host"
 define WXL_HOST_TERMINAL_API_VERSION 1
+define WXL_LIGHT_API_NAME "wxl.light"
+define WXL_LIGHT_API_VERSION 1
 define WXL_LOG_DEBUG 1
 define WXL_LOG_ERROR 4
 define WXL_LOG_INFO 2
@@ -147,6 +149,188 @@ struct WXL_HostTerminalApi size=52 align=4
   40 | int (*)(const char *, const char *) __attribute__((cdecl)) UpdatePluginSettings
   44 | int (*)(const char *, const char *, uint64_t, WXL_HostSharedChannel *) __attribute__((cdecl)) OpenSharedChannel
   48 | void (*)(WXL_HostSharedChannel *) __attribute__((cdecl)) CloseSharedChannel
+struct WXL_LightApi size=76 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | int (*)(void) __attribute__((cdecl)) StatusLoaded
+  12 | int (*)(void) __attribute__((cdecl)) StatusFailed
+  16 | const char *(*)(void) __attribute__((cdecl)) StatusError
+  20 | void (*)(uint32_t *, uint32_t *, uint32_t *, uint32_t *) __attribute__((cdecl)) StatusCounts
+  24 | int (*)(int, const float *, float, WXL_LightState *) __attribute__((cdecl)) Evaluate
+  28 | int (*)(WXL_LightState *) __attribute__((cdecl)) Current
+  32 | void (*)(int) __attribute__((cdecl)) SetMapOverride
+  36 | int (*)(void) __attribute__((cdecl)) MapOverride
+  40 | void (*)(float) __attribute__((cdecl)) SetTimeOverride
+  44 | float (*)(void) __attribute__((cdecl)) TimeOverride
+  48 | float (*)(void) __attribute__((cdecl)) WorldTimeHalfMinutes
+  52 | int (*)(uint32_t, float, WXL_LightState *) __attribute__((cdecl)) EvaluateParams
+  56 | uint32_t (*)(int, const float *, float, WXL_ZoneLightHit *, uint32_t) __attribute__((cdecl)) ZoneLightsAt
+  60 | uint32_t (*)(int, uint32_t *, uint32_t) __attribute__((cdecl)) ZoneLightIds
+  64 | uint32_t (*)(WXL_LightRow *, uint32_t) __attribute__((cdecl)) LightRows
+  68 | uint32_t (*)(WXL_LightParamsRow *, uint32_t) __attribute__((cdecl)) ParamsRows
+  72 | uint32_t (*)(WXL_LightSkyboxRow *, uint32_t) __attribute__((cdecl)) SkyboxRows
+struct WXL_LightParamsRow size=40 align=4
+  0 | uint32_t id
+  4 | uint32_t highlightSky
+  8 | uint32_t lightSkyboxId
+  12 | uint32_t cloudTypeId
+  16 | uint32_t flags
+  20 | float glow
+  24 | float waterShallowAlpha
+  28 | float waterDeepAlpha
+  32 | float oceanShallowAlpha
+  36 | float oceanDeepAlpha
+struct WXL_LightRgb size=12 align=4
+  0 | float r
+  4 | float g
+  8 | float b
+struct WXL_LightRow size=60 align=4
+  0 | uint32_t id
+  4 | int32_t continentId
+  8 | float[3] gameCoords
+  20 | float falloffStart
+  24 | float falloffEnd
+  28 | uint32_t[8] paramsIds
+struct WXL_LightSkyboxRow size=20 align=4
+  0 | uint32_t id
+  4 | const char * name
+  8 | uint32_t flags
+  12 | uint32_t skyboxFdid
+  16 | uint32_t celestialSkyboxFdid
+struct WXL_LightState size=492 align=4
+  0 | int valid
+  4 | uint32_t lightId
+  8 | uint32_t paramsId
+  12 | struct WXL_LightRgb direct
+  12 |   float r
+  16 |   float g
+  20 |   float b
+  24 | struct WXL_LightRgb ambient
+  24 |   float r
+  28 |   float g
+  32 |   float b
+  36 | struct WXL_LightRgb skyTop
+  36 |   float r
+  40 |   float g
+  44 |   float b
+  48 | struct WXL_LightRgb skyMiddle
+  48 |   float r
+  52 |   float g
+  56 |   float b
+  60 | struct WXL_LightRgb skyBand1
+  60 |   float r
+  64 |   float g
+  68 |   float b
+  72 | struct WXL_LightRgb skyBand2
+  72 |   float r
+  76 |   float g
+  80 |   float b
+  84 | struct WXL_LightRgb skySmog
+  84 |   float r
+  88 |   float g
+  92 |   float b
+  96 | struct WXL_LightRgb skyFog
+  96 |   float r
+  100 |   float g
+  104 |   float b
+  108 | struct WXL_LightRgb sunColor
+  108 |   float r
+  112 |   float g
+  116 |   float b
+  120 | struct WXL_LightRgb cloudSunColor
+  120 |   float r
+  124 |   float g
+  128 |   float b
+  132 | struct WXL_LightRgb cloudEmissive
+  132 |   float r
+  136 |   float g
+  140 |   float b
+  144 | struct WXL_LightRgb cloudLayer1Ambient
+  144 |   float r
+  148 |   float g
+  152 |   float b
+  156 | struct WXL_LightRgb cloudLayer2Ambient
+  156 |   float r
+  160 |   float g
+  164 |   float b
+  168 | struct WXL_LightRgb oceanClose
+  168 |   float r
+  172 |   float g
+  176 |   float b
+  180 | struct WXL_LightRgb oceanFar
+  180 |   float r
+  184 |   float g
+  188 |   float b
+  192 | struct WXL_LightRgb riverClose
+  192 |   float r
+  196 |   float g
+  200 |   float b
+  204 | struct WXL_LightRgb riverFar
+  204 |   float r
+  208 |   float g
+  212 |   float b
+  216 | struct WXL_LightRgb horizonAmbient
+  216 |   float r
+  220 |   float g
+  224 |   float b
+  228 | struct WXL_LightRgb groundAmbient
+  228 |   float r
+  232 |   float g
+  236 |   float b
+  240 | struct WXL_LightRgb endFogColor
+  240 |   float r
+  244 |   float g
+  248 |   float b
+  252 | struct WXL_LightRgb sunFogColor
+  252 |   float r
+  256 |   float g
+  260 |   float b
+  264 | struct WXL_LightRgb fogHeightColor
+  264 |   float r
+  268 |   float g
+  272 |   float b
+  276 | struct WXL_LightRgb endFogHeightColor
+  276 |   float r
+  280 |   float g
+  284 |   float b
+  288 | float shadowOpacity
+  292 | float fogEnd
+  296 | float fogScaler
+  300 | float fogDensity
+  304 | float fogHeight
+  308 | float fogHeightScaler
+  312 | float fogHeightDensity
+  316 | float fogZScalar
+  320 | float mainFogStartDist
+  324 | float mainFogEndDist
+  328 | float sunFogAngle
+  332 | float sunFogStrength
+  336 | float cloudDensity
+  340 | float endFogColorDistance
+  344 | float fogStartOffset
+  348 | float[4] fogHeightCoefficients
+  364 | float[4] mainFogCoefficients
+  380 | float[4] heightDensityFogCoeff
+  396 | uint32_t colorGradingFdid
+  400 | uint32_t darkerColorGradingFdid
+  404 | uint32_t lightSkyboxId
+  408 | uint32_t cloudTypeId
+  412 | uint32_t paramsFlags
+  416 | float glow
+  420 | float highlightSky
+  424 | float waterShallowAlpha
+  428 | float waterDeepAlpha
+  432 | float oceanShallowAlpha
+  436 | float oceanDeepAlpha
+  440 | float sunPolar
+  444 | float sunAzimuth
+  448 | float sunAttenuationStart
+  452 | float sunAttenuationEnd
+  456 | float[3] overrideSunPosition
+  468 | float[3] overrideCelestialSphere
+  480 | uint32_t skyboxFdid
+  484 | uint32_t celestialSkyboxFdid
+  488 | uint32_t skyboxFlags
 struct WXL_LuaApi size=72 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
@@ -254,6 +438,11 @@ struct WXL_StorageApi size=20 align=4
   8 | void (*)(WXL_ProvideFn) __attribute__((cdecl)) RegisterClientProvider
   12 | void (*)(const char *, WXL_TransformFn) __attribute__((cdecl)) RegisterClientTransform
   16 | void (*)(WXL_RedirectFn) __attribute__((cdecl)) RegisterClientRedirect
+struct WXL_ZoneLightHit size=16 align=4
+  0 | uint32_t zoneId
+  4 | uint32_t lightId
+  8 | uint32_t paramsId
+  12 | float depth
 struct wxl::events::BlpLoadArgs size=8 align=4
   0 | const char * name
   4 | void * handle
