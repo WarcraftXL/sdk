@@ -29,10 +29,9 @@ namespace wxl
         {
             return m_api->TestBox(boxMin, boxMax, channel, key) != 0;
         }
-        bool Capture(const float view[16], const float projection[16], const float* exclude = nullptr, uint32_t count = 0) const
-        {
-            return m_api->Capture(view, projection, exclude, count) != 0;
-        }
+        /// `count` boxes (6 floats each: min, then max) this frame's snapshot leaves out: map objects that may move or are
+        /// seen through. Call it during the map object groups pass, before it ends.
+        void Exclude(const float* boxes, uint32_t count) const { m_api->Exclude(boxes, count); }
         uint32_t TakeMissed(uint32_t channel, uint32_t* keys, uint32_t capacity) const { return m_api->TakeMissed(channel, keys, capacity); }
         WXL_OcclusionStats Stats() const
         {

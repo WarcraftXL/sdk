@@ -2,7 +2,7 @@
 // The wxl.scene service: the world's depth and normals, readable as textures, every frame. The wxl-modern-scene extension
 // publishes it; the table grows by appending members, so a consumer reads a member only when structSize covers it. Every
 // function is __cdecl and is called on the render thread, from an event of the frame (OnLiquidRender, OnWorldSceneEnd,
-// OnWorldRenderEnd).
+// OnWorldRenderEnd), except SetHorizonBudget and GetHorizonBudget, which any thread may call at any time.
 
 #ifndef WXL_SCENE_API_H
 #define WXL_SCENE_API_H
@@ -15,6 +15,10 @@ extern "C" {
 
 #define WXL_SCENE_API_NAME    "wxl.scene"
 #define WXL_SCENE_API_VERSION 1
+
+/// The map object groups the client's own horizon draw holds in one frame: what GetHorizonBudget answers until an
+/// extension that draws the horizon list itself says otherwise (SetHorizonBudget).
+#define WXL_SCENE_HORIZON_CLIENT_GROUPS 256u
 
 /// How far the current frame's world has been drawn into the depth texture.
 #define WXL_SCENE_STAGE_NONE     0u ///< the world pass has not started: the texture is last frame's, or empty
@@ -94,6 +98,16 @@ typedef struct WXL_SceneApi
     /// The view-space position of the pixel at (u, v) (0..1, v down) holding the raw depth value, written to out[3].
     /// @return 0 when the frame is not valid (out is zeroed).
     uint32_t(__cdecl* ViewPosition)(float u, float v, float raw, float out[3]);
+
+    /// The extension that draws the client's horizon list (CWorldScene::RenderHorizon) itself says how many map object
+    /// groups that draw holds in one frame, summed over the map objects of the list (each counted by its root's group
+    /// count); 0: no bound. It calls this when it installs its draw. The last call wins; the value is kept until the
+    /// game ends.
+    void(__cdecl* SetHorizonBudget)(uint32_t maxGroups);
+
+    /// The groups the horizon draw holds in one frame, for a producer of the horizon list that must not list more:
+    /// WXL_SCENE_HORIZON_CLIENT_GROUPS until SetHorizonBudget is called; 0: no bound.
+    uint32_t(__cdecl* GetHorizonBudget)(void);
 } WXL_SceneApi;
 
 #ifdef __cplusplus

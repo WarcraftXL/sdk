@@ -208,6 +208,8 @@ define WXL_NEW_CHAR_GEAR_START 0
 define WXL_OBJECTS_API_NAME "wxl.objects"
 define WXL_OBJECTS_API_VERSION 1
 define WXL_OCCLUSION_CHANNELS 4u
+define WXL_OCCLUSION_DEMAND_FRAMES 8u
+define WXL_OCCLUSION_MAX_EXCLUDED 8192u
 define WXL_OK 0
 define WXL_PLATFORM_WINDOWS 1
 define WXL_PRIORITY_DEFAULT 0
@@ -223,6 +225,7 @@ define WXL_SCENE_API_NAME "wxl.scene"
 define WXL_SCENE_API_VERSION 1
 define WXL_SCENE_FOG_API_NAME "wxl.scene.fog"
 define WXL_SCENE_FOG_API_VERSION 1
+define WXL_SCENE_HORIZON_CLIENT_GROUPS 256u
 define WXL_SCENE_OCCLUSION_API_NAME "wxl.scene.occlusion"
 define WXL_SCENE_OCCLUSION_API_VERSION 1
 define WXL_SDK_VERSION_MAJOR 1
@@ -3130,7 +3133,7 @@ struct WXL_RuledChoice size=24 align=4
   12 |   uint32_t ofOption
   16 |   uint32_t requirementId
   20 |   uint32_t neededOptionId
-struct WXL_SceneApi size=32 align=4
+struct WXL_SceneApi size=40 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
   8 | uint32_t (*)(WXL_SceneFrame *) __attribute__((cdecl)) GetFrame
@@ -3139,6 +3142,8 @@ struct WXL_SceneApi size=32 align=4
   20 | uint32_t (*)(void) __attribute__((cdecl)) CaptureNormals
   24 | float (*)(float) __attribute__((cdecl)) LinearizeDepth
   28 | uint32_t (*)(float, float, float, float *) __attribute__((cdecl)) ViewPosition
+  32 | void (*)(uint32_t) __attribute__((cdecl)) SetHorizonBudget
+  36 | uint32_t (*)(void) __attribute__((cdecl)) GetHorizonBudget
 struct WXL_SceneFogApi size=12 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
@@ -3185,7 +3190,7 @@ struct WXL_SceneOcclusionApi size=40 align=4
   4 | uint32_t apiVersion
   8 | uint32_t (*)(const float *, const float *) __attribute__((cdecl)) BeginFrame
   12 | uint32_t (*)(const float *, const float *, uint32_t, uint32_t) __attribute__((cdecl)) TestBox
-  16 | uint32_t (*)(const float *, const float *, const float *, uint32_t) __attribute__((cdecl)) Capture
+  16 | void (*)(const float *, uint32_t) __attribute__((cdecl)) Exclude
   20 | uint32_t (*)(uint32_t, uint32_t *, uint32_t) __attribute__((cdecl)) TakeMissed
   24 | uint32_t (*)(WXL_OcclusionStats *, uint32_t) __attribute__((cdecl)) GetStats
   28 | void (*)(const float *, const float *, uint32_t) __attribute__((cdecl)) DebugBox

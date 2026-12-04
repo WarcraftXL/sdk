@@ -47,7 +47,27 @@ namespace wxl
         float LinearizeDepth(float raw) const { return m_api->LinearizeDepth(raw); }
         bool  ViewPosition(float u, float v, float raw, float out[3]) const { return m_api->ViewPosition(u, v, raw, out) != 0; }
 
+        /// The table has the horizon budget (SetHorizonBudget, GetHorizonBudget).
+        bool CanHorizonBudget() const
+        {
+            return Has(offsetof(WXL_SceneApi, SetHorizonBudget)) && Has(offsetof(WXL_SceneApi, GetHorizonBudget)) &&
+                   m_api->SetHorizonBudget && m_api->GetHorizonBudget;
+        }
+        /// For the extension that draws the horizon list: the map object groups that draw holds in one frame (0: no
+        /// bound). False, and nothing set, when the table has no horizon budget.
+        bool SetHorizonBudget(uint32_t maxGroups) const
+        {
+            if (!CanHorizonBudget()) return false;
+            m_api->SetHorizonBudget(maxGroups);
+            return true;
+        }
+        /// For a producer of the horizon list: the groups the draw holds in one frame (0: no bound);
+        /// WXL_SCENE_HORIZON_CLIENT_GROUPS until someone sets it, and when the table has no horizon budget.
+        uint32_t HorizonBudget() const { return CanHorizonBudget() ? m_api->GetHorizonBudget() : WXL_SCENE_HORIZON_CLIENT_GROUPS; }
+
     private:
+        bool Has(std::size_t member) const { return m_api && m_api->structSize >= member + sizeof(void*); }
+
         const WXL_SceneApi* m_api = nullptr;
     };
 }
