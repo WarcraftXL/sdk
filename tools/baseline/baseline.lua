@@ -29,12 +29,21 @@ local function write(path, text)
   f:close()
 end
 
---- The C++ sources under a folder, sorted, when the caller (CMake) does not list them (one POSIX `find` call).
+--- The C++ sources under a folder, sorted, when the caller (CMake) does not list them (one `dir` call on
+--- Windows, one POSIX `find` call elsewhere).
 local function sources(dir)
   local out = {}
-  local pipe = io.popen('find "' .. dir .. '" -type f \\( -name "*.cpp" -o -name "*.hpp" \\) | sort')
+  local command
+  if package.config:sub(1, 1) == "\\" then
+    local native = dir:gsub("/", "\\")
+    command = 'dir /s /b /a-d "' .. native .. '\\*.cpp" "' .. native .. '\\*.hpp" 2>nul'
+  else
+    command = 'find "' .. dir .. '" -type f \\( -name "*.cpp" -o -name "*.hpp" \\)'
+  end
+  local pipe = io.popen(command)
   for line in pipe:lines() do out[#out + 1] = line end
   pipe:close()
+  table.sort(out)
   return out
 end
 

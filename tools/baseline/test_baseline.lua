@@ -26,9 +26,17 @@ check(xxh64.hex("") == "ef46db3751d8e999", "XXH64 of nothing")
 check(xxh64.hex("abc") == "44bc2cf5ad770999", "XXH64 of a short input")
 check(xxh64.hex(string.rep("a", 100)) == "375041e8b1decfb3", "XXH64 past 32 bytes")
 
-local dir = os.tmpname()
-os.remove(dir)
-assert(os.execute('mkdir -p "' .. dir .. '/gen" "' .. dir .. '/native"'))
+-- A fresh folder with gen/ and native/, made and removed with the host's own commands.
+local windows = package.config:sub(1, 1) == "\\"
+local dir
+if windows then
+  dir = (os.getenv("TEMP") or ".") .. "\\wxl-baseline-" .. os.time() .. "-" .. math.random(1e6)
+  assert(os.execute('mkdir "' .. dir .. '\\gen" "' .. dir .. '\\native"'))
+else
+  dir = os.tmpname()
+  os.remove(dir)
+  assert(os.execute('mkdir -p "' .. dir .. '/gen" "' .. dir .. '/native"'))
+end
 put(dir .. "/gen/A.gen.cpp", "int a;\n")
 put(dir .. "/native/A.cpp", "// SPDX\n\n// baseline: gen/A.gen.cpp 0x0000000000000000\nint a;\n")
 check(baseline.run(dir) == 1, "a wrong hash fails")
@@ -39,7 +47,7 @@ put(dir .. "/gen/A.gen.cpp", "int a, b;\n")
 check(baseline.run(dir) == 1, "a changed baseline fails")
 os.remove(dir .. "/gen/A.gen.cpp")
 check(baseline.run(dir) == 1, "a missing baseline fails")
-os.execute('rm -r "' .. dir .. '"')
+os.execute(windows and ('rmdir /s /q "' .. dir .. '"') or ('rm -r "' .. dir .. '"'))
 
 print(("%d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
