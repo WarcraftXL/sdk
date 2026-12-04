@@ -156,6 +156,7 @@ namespace wxl::offsets::DayNight::DNInfo::fields
     inline constexpr size_t m_bands_m_waterDeepAlpha = 0x144;
     inline constexpr size_t m_bands_m_oceanShallowAlpha = 0x148;
     inline constexpr size_t m_bands_m_oceanDeepAlpha = 0x14C;
+    inline constexpr size_t m_light0_m_dir = 0x170;
 }
 
 namespace wxl::offsets::DayNight::DNMoonGlare

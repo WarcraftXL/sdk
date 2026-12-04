@@ -3148,7 +3148,7 @@ struct WXL_SceneFogApi size=12 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
   8 | uint32_t (*)(WXL_SceneFogState *) __attribute__((cdecl)) GetState
-struct WXL_SceneFogState size=76 align=4
+struct WXL_SceneFogState size=440 align=4
   0 | uint32_t structSize
   4 | uint32_t active
   8 | uint32_t frame
@@ -3163,6 +3163,16 @@ struct WXL_SceneFogState size=76 align=4
   44 | float[3] colour
   56 | uint32_t rampValid
   60 | float[4] rampRow
+  76 | uint32_t recordValid
+  80 | float[14][4] record
+  304 | uint32_t lightHeld
+  308 | float[3] ambient
+  320 | float[3] direct
+  332 | uint32_t viewValid
+  336 | float[3][4] toView
+  384 | float[3][4] toWorld
+  432 | uint32_t viewCut
+  436 | float clientFarClip
 struct WXL_SceneFrame size=96 align=4
   0 | uint32_t structSize
   4 | uint32_t status
