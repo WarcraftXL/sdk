@@ -45,18 +45,40 @@ local function load_atlas(dir)
   return model
 end
 
--- A Lua data file of this folder (aliases.lua, hookpoints.lua), run with no globals.
+-- A Lua data file of this folder (aliases.lua, hookpoints/*.lua), run with no globals; it returns a table.
 local function read_table(path)
   local chunk, why = loadfile(path)
   if not chunk then fail(2, "%s", why) end
   setfenv(chunk, {})
-  return chunk()
+  local ok, t = pcall(chunk)
+  if not ok then fail(2, "%s", t) end
+  if type(t) ~= "table" then fail(2, "%s returns no table", path) end
+  return t
+end
+
+-- The hook-point rows: the files hookpoints/init.lua lists, joined in its order. A file name is listed
+-- once, and a file opens with a { section = ... } row.
+local function read_hookpoints(dir)
+  local rows, listed = {}, {}
+  for _, name in ipairs(read_table(dir .. "/init.lua")) do
+    if type(name) ~= "string" or not name:match("^[%w_]+$") then
+      fail(2, "hookpoints/init.lua: '%s' is not a file name of the folder", tostring(name))
+    end
+    if listed[name] then fail(2, "hookpoints/init.lua: '%s' is listed twice", name) end
+    listed[name] = true
+    local part = read_table(dir .. "/" .. name .. ".lua")
+    if type(part[1]) ~= "table" then
+      fail(2, "hookpoints/%s.lua: the first row is not a { section = ... } row", name)
+    end
+    for _, row in ipairs(part) do rows[#rows + 1] = row end
+  end
+  return rows
 end
 
 local opts = parse_args()
 local model = load_atlas(opts.atlas)
 local aliases = read_table(here .. "/aliases.lua")
-local hookpoints = read_table(here .. "/hookpoints.lua")
+local hookpoints = read_hookpoints(here .. "/hookpoints")
 
 local entries = require("gen.entries")
 local header_files = require("gen.header_files")
