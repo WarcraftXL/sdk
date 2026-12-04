@@ -23,7 +23,9 @@ the list is `wxl/Overrides.def`. Override the ones you need:
 ```
 
 Only the events you override are connected, when the extension starts: the others cost nothing.
-`OnStart` runs then, and `OnStop` when the extension stops.
+`OnStart` runs then, and `OnStop` when the extension stops. A task still waiting then is no longer
+resumed, and ends with the member that holds it. A fault in the extension's destructor as its DLL
+unloads is logged (`unloading: the extension's destructor faulted ...`) and the unload goes on.
 
 ## Handlers
 

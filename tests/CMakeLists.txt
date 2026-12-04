@@ -35,6 +35,7 @@ function(wxl_add_check name source link)
 endfunction()
 
 wxl_add_check(extension-check ExtensionCheck.cpp wxl_game)
+wxl_add_check(export-fault-check ExportFaultCheck.cpp wxl_game)
 wxl_add_check(objects-check ObjectsCheck.cpp wxl_game)
 wxl_add_check(intercept-check InterceptCheck.cpp wxl_sdk)
 wxl_add_check(task-check TaskCheck.cpp wxl_game)
