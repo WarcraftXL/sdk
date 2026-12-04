@@ -43,11 +43,14 @@ namespace wxl
         /// Registers a callback for the x64 side's messages of one id, called on the terminal's receiver thread.
         bool OnMessage(uint16_t id, WXL_HostTerminalMessageFn fn, void* user) const { return m_api->OnMessage(id, fn, user) != 0; }
 
-        /// Has the x64 side load a companion x64 plugin; false with the reason in `error`.
-        bool LoadPlugin(const char* dllPathUtf8, std::string& error) const
+        /// Has the x64 side load a companion x64 plugin; false with the reason in `error`. `settingsUtf8` holds the
+        /// plugin's settings as "key=value" lines (empty for none); `expectedProtocol` is the protocol version this
+        /// extension was written for, and a plugin that declares another fails the load with both versions in `error`.
+        bool LoadPlugin(const char* dllPathUtf8, const std::string& settingsUtf8, uint32_t expectedProtocol, std::string& error) const
         {
             char buffer[256] = {};
-            if (m_api->LoadPlugin(dllPathUtf8, buffer, sizeof(buffer)) != 0)
+            if (m_api->LoadPlugin(dllPathUtf8, settingsUtf8.empty() ? nullptr : settingsUtf8.c_str(), expectedProtocol, buffer,
+                                  sizeof(buffer)) != 0)
             {
                 error.clear();
                 return true;
@@ -55,6 +58,24 @@ namespace wxl
             error = buffer[0] ? buffer : "the plugin did not load";
             return false;
         }
+
+        /// Replaces the settings of a loaded plugin, named as it declares itself; its OnSettings runs on the x64 side.
+        bool UpdatePluginSettings(const char* pluginName, const std::string& settingsUtf8) const
+        {
+            return m_api->UpdatePluginSettings(pluginName, settingsUtf8.c_str()) != 0;
+        }
+
+        /// Creates or opens the named section and event pair shared with the plugin's x64 side (see
+        /// WXL_HostSharedChannel). `out` needs no setup: structSize is filled here.
+        bool OpenSharedChannel(const char* pluginName, const char* channel, uint64_t bytes, WXL_HostSharedChannel& out) const
+        {
+            out            = {};
+            out.structSize = sizeof(out);
+            return m_api->OpenSharedChannel(pluginName, channel, bytes, &out) != 0;
+        }
+
+        /// Unmaps and closes a channel opened with OpenSharedChannel.
+        void CloseSharedChannel(WXL_HostSharedChannel& channel) const { m_api->CloseSharedChannel(&channel); }
 
     private:
         const WXL_HostTerminalApi* m_api = nullptr;

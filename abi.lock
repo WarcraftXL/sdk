@@ -125,7 +125,15 @@ struct WXL_GraphicsDeviceApi size=24 align=4
 struct WXL_Handle size=8 align=4
   0 | uint32_t index
   4 | uint32_t generation
-struct WXL_HostTerminalApi size=40 align=4
+struct WXL_HostSharedChannel size=32 align=8
+  0 | uint32_t structSize
+  4 | uint32_t created
+  8 | uint64_t bytes
+  16 | void * base
+  20 | void * eventForX64
+  24 | void * eventForX86
+  28 | void * internal
+struct WXL_HostTerminalApi size=52 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
   8 | int (*)(void) __attribute__((cdecl)) IsReady
@@ -135,7 +143,10 @@ struct WXL_HostTerminalApi size=40 align=4
   24 | int (*)(uint16_t, const void *, uint32_t) __attribute__((cdecl)) Post
   28 | uint32_t (*)(uint16_t, const void *, uint32_t, void *, uint32_t, uint32_t *, void *, uint32_t, uint32_t *, uint32_t) __attribute__((cdecl)) CallCopy
   32 | int (*)(uint16_t, WXL_HostTerminalMessageFn, void *) __attribute__((cdecl)) OnMessage
-  36 | int (*)(const char *, char *, uint32_t) __attribute__((cdecl)) LoadPlugin
+  36 | int (*)(const char *, const char *, uint32_t, char *, uint32_t) __attribute__((cdecl)) LoadPlugin
+  40 | int (*)(const char *, const char *) __attribute__((cdecl)) UpdatePluginSettings
+  44 | int (*)(const char *, const char *, uint64_t, WXL_HostSharedChannel *) __attribute__((cdecl)) OpenSharedChannel
+  48 | void (*)(WXL_HostSharedChannel *) __attribute__((cdecl)) CloseSharedChannel
 struct WXL_LuaApi size=72 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
