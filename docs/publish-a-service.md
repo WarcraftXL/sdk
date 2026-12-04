@@ -102,6 +102,8 @@ class TallyUser : public Extension
 The core's services have their wrappers in the SDK: `Service<Storage>` (`wxl/Storage.hpp`),
 `Service<Profiles>` (`wxl/Profiles.hpp`), `Service<AllSettings>` (`wxl/AllSettings.hpp`); the objects
 service is behind the object handles, and an extension's own settings behind `Settings<S>`.
+The `wxl.progress` service (`wxl/abi/Progress.h`), a native progress window for the "startup" and
+"before-archives" start stages, has no wrapper: `Service<WXL_ProgressApi>` hands out its table.
 
 The fake host of `wxl_add_load_test` lists what an extension publishes and asks for
 (`publishes: example.tally v1`, `asks: example.tally v1`).

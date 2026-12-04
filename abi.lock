@@ -46,6 +46,10 @@ define WXL_PRIORITY_FIRST -1000
 define WXL_PRIORITY_LAST 1000
 define WXL_PROFILES_API_NAME "wxl.profiles"
 define WXL_PROFILES_API_VERSION 1
+define WXL_PROGRESS_ALLOW_CANCEL 1
+define WXL_PROGRESS_API_NAME "wxl.progress"
+define WXL_PROGRESS_API_VERSION 1
+define WXL_PROGRESS_INDETERMINATE 2
 define WXL_SDK_VERSION_MAJOR 1
 define WXL_SDK_VERSION_MINOR 2
 define WXL_SETTINGS_API_NAME "wxl.settings"
@@ -167,6 +171,22 @@ struct WXL_ProfilesApi size=32 align=4
   20 | int (*)(const char *) __attribute__((cdecl)) Delete
   24 | int (*)(WXL_ProfileVisitFn, void *) __attribute__((cdecl)) List
   28 | const char *(*)(void) __attribute__((cdecl)) Current
+struct WXL_ProgressApi size=24 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | int (*)(const WXL_ProgressDesc *, WXL_ProgressHandle *) __attribute__((cdecl)) Open
+  12 | void (*)(WXL_ProgressHandle, uint32_t, uint32_t, const char *) __attribute__((cdecl)) Update
+  16 | int (*)(WXL_ProgressHandle) __attribute__((cdecl)) IsCancelled
+  20 | void (*)(WXL_ProgressHandle) __attribute__((cdecl)) Close
+struct WXL_ProgressDesc size=24 align=4
+  0 | uint32_t structSize
+  4 | uint32_t flags
+  8 | const char * titleUtf8
+  12 | const char * messageUtf8
+  16 | const char * cancelLabelUtf8
+  20 | uint32_t total
+struct WXL_ProgressHandle size=8 align=8
+  0 | uint64_t id
 struct WXL_SettingDecl size=56 align=8
   0 | uint32_t structSize
   4 | const char * section
