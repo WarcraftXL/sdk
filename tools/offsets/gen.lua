@@ -10,6 +10,18 @@ local fail = require("gen.fail")
 
 -- luajit tools/offsets/gen.lua [--atlas <dir, default ../atlas>] [--core <wxl-core, its HookPoints.def too>] [--check]:
 -- --check writes nothing and exits 1 when a file is not what the atlas gives, 2 on a bad input.
+-- A relative path is the caller's, from the working directory; the generated paths are this repository's.
+local function absolute(path)
+  if path:match("^/") or path:match("^%a:[/\\]") or path:match("^[/\\][/\\]") then return path end
+  local cwd = os.getenv("PWD")
+  if not cwd then
+    local pipe = io.popen("cd")
+    cwd = pipe:read("*l")
+    pipe:close()
+  end
+  return cwd .. "/" .. path
+end
+
 local function parse_args()
   local opts = { atlas = root .. "/../atlas" }
   local i = 1
@@ -19,6 +31,7 @@ local function parse_args()
     elseif a == "--check" then opts.check = true; i = i + 1
     else fail(2, "unknown argument '%s'; see the head of tools/offsets/gen.lua", a) end
   end
+  if opts.core then opts.core = absolute(opts.core) end
   return opts
 end
 

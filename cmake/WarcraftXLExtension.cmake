@@ -16,12 +16,26 @@ else()
     set(_WXL_ABI_TOOL "${CMAKE_CURRENT_LIST_DIR}/../tools/abi/abi_lock.lua" CACHE INTERNAL "")
 endif()
 
-# SSE2 floats for everything built on the SDK, whatever x87 precision the client sets for Direct3D.
-function(wxl_float_options out)
+# The options of everything built on the SDK: SSE2 floats, whatever x87 precision the client sets for
+# Direct3D; with clang for mingw-w64, the MSVC keywords (__declspec, conventions on pointers) and the
+# __asm blocks the headers use.
+function(wxl_compile_options out)
     if(MSVC)
         set(${out} /arch:SSE2 PARENT_SCOPE)
+    elseif(MINGW)
+        set(${out} -msse2 -mfpmath=sse -fms-extensions -fasm-blocks PARENT_SCOPE)
     else()
         set(${out} -msse2 -mfpmath=sse PARENT_SCOPE)
+    endif()
+endfunction()
+
+# The link options of everything built on the SDK: with mingw-w64, the C++ runtime linked in, since the
+# client ships none of its DLLs.
+function(wxl_link_options out)
+    if(MINGW)
+        set(${out} -static PARENT_SCOPE)
+    else()
+        set(${out} "" PARENT_SCOPE)
     endif()
 endfunction()
 
@@ -117,10 +131,6 @@ function(wxl_add_extension name)
     target_link_libraries(${name} PRIVATE WarcraftXL::sdk ${arg_LINK})
     if(arg_SETTINGS)
         wxl_target_settings(${name} ${arg_SETTINGS})
-    endif()
-    if(MINGW)
-        target_compile_options(${name} PRIVATE -fms-extensions)
-        target_link_options(${name} PRIVATE -static)
     endif()
 
     # The manifest the core reads before loading the DLL: extension.abi is the SDK it builds against.

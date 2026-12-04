@@ -39,7 +39,12 @@ function(wxl_add_stock_test name)
     set_target_properties(${name} PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON
         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     # Linked low and fixed: its .bss room then covers Wow.exe's own addresses.
-    target_link_options(${name} PRIVATE /BASE:0x10000 /DYNAMICBASE:NO /FIXED /ALIGN:65536)
+    if(MSVC)
+        target_link_options(${name} PRIVATE /BASE:0x10000 /DYNAMICBASE:NO /FIXED /ALIGN:65536)
+    else()
+        target_link_options(${name} PRIVATE -Wl,--image-base,0x10000 -Wl,--disable-dynamicbase
+                            -Wl,--disable-reloc-section -Wl,--section-alignment,65536)
+    endif()
     add_test(NAME ${name} COMMAND ${name} "${WXL_WOW_EXE}")
     set_tests_properties(${name} PROPERTIES SKIP_RETURN_CODE 77)
 endfunction()

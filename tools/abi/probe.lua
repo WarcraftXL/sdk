@@ -61,7 +61,8 @@ local function records_of(dump)
       current = { fields = {} }
       if name then records[name] = current end
     elseif current and decl then
-      local size, align = decl:match("%[sizeof=(%d+), align=(%d+)")
+      -- "[sizeof=8, align=4" for the MSVC ABI, "[sizeof=8, dsize=8, align=4" for the Itanium one.
+      local size, align = decl:match("%[sizeof=(%d+)"), decl:match("[%[ ,]align=(%d+)")
       if size then current.size, current.align = tonumber(size), tonumber(align)
       elseif offset ~= "" then current.fields[#current.fields + 1] = offset .. " | " .. (decl:gsub("^  ", "")) end
     end

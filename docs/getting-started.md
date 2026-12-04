@@ -13,7 +13,8 @@ cmake -S wxl-sdk -B build -A Win32
 cmake --install build --prefix C:/wxl-sdk
 ```
 
-From Linux, replace `-A Win32` with `-G Ninja -DCMAKE_TOOLCHAIN_FILE=<an x86 Windows toolchain file>`.
+From Linux, `./build.sh --install <prefix>` in `wxl-sdk` does the same with clang for mingw-w64 (the
+SDK's README lists what to install).
 
 ## 2. An extension's files
 
@@ -111,6 +112,9 @@ cmake -S examples/hello -B build-hello -A Win32 -DCMAKE_PREFIX_PATH=C:/wxl-sdk
 cmake --build build-hello --config Release
 ```
 
+From Linux, replace `-A Win32` with
+`-G Ninja -DCMAKE_TOOLCHAIN_FILE=<prefix>/lib/cmake/WarcraftXL/toolchain/mingw-i686.cmake`.
+
 The result is `build-hello/Extensions/wxl-hello/`: `wxl-hello.dll` and `wxl.json`.
 
 ## 4. Test without the client
@@ -136,8 +140,7 @@ log: wxl-hello: map 571 after 3 ticks
 
 `--expect-log "<line>"` fails the test when that log line is missing. A hook on an unknown point, a
 raw hook or patch without `low_level`, or a connection still live once the DLL is unloaded, fails it
-too. From Linux, set `CMAKE_CROSSCOMPILING_EMULATOR`
-to a wine wrapper before configuring so the test runs under wine.
+too. From Linux, the toolchain file runs the test under wine when wine is installed.
 
 ## 5. Put it in the client
 

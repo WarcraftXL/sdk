@@ -10,12 +10,15 @@ set_property(GLOBAL PROPERTY WXL_SDK_VERSION "${_wxl_major}.${_wxl_minor}")
 
 if(NOT TARGET WarcraftXL::sdk)
     add_library(WarcraftXL::sdk INTERFACE IMPORTED)
-    wxl_float_options(_wxl_float)
+    wxl_compile_options(_wxl_options)
+    wxl_link_options(_wxl_link)
     set_target_properties(WarcraftXL::sdk PROPERTIES
         INTERFACE_INCLUDE_DIRECTORIES "${_wxl_prefix}/include"
         INTERFACE_COMPILE_FEATURES cxx_std_20
-        INTERFACE_COMPILE_OPTIONS "${_wxl_float}")
-    unset(_wxl_float)
+        INTERFACE_COMPILE_OPTIONS "${_wxl_options}"
+        INTERFACE_LINK_OPTIONS "${_wxl_link}")
+    unset(_wxl_options)
+    unset(_wxl_link)
 
     add_library(WarcraftXL::offsets INTERFACE IMPORTED)
     set_target_properties(WarcraftXL::offsets PROPERTIES INTERFACE_LINK_LIBRARIES WarcraftXL::sdk)

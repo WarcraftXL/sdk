@@ -111,16 +111,21 @@ The API reference is generated offline from the headers' doc comments:
 ## 📦 Install the SDK
 
 CMake 3.20 or later and a C++20 compiler targeting Win32: Visual Studio 2022, clang-cl, or clang
-mingw-w64.
+for mingw-w64.
 
 ```sh
 cmake -S wxl-sdk -B build -A Win32
 cmake --install build --prefix C:/wxl-sdk
 ```
 
-From Linux, use `-G Ninja -DCMAKE_TOOLCHAIN_FILE=<an x86 Windows toolchain file>` instead of
-`-A Win32`. An extension then finds the SDK with `find_package(WarcraftXL 1.2)` and
-`-DCMAKE_PREFIX_PATH=<prefix>`.
+From Linux, `./build.sh --test --install <prefix>` builds the SDK with clang for mingw-w64, runs its
+tests under wine and installs it. It needs CMake, Ninja, wine, LuaJIT and
+[llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases): unpack the
+`ucrt-ubuntu-<version>-x86_64` archive into `~/.local/opt/llvm-mingw` (or point `WXL_MINGW_ROOT` at
+it); without it, `cmake/toolchain/mingw-i686.cmake` retargets the distribution's clang onto its i686
+mingw-w64 sysroot. The package carries that toolchain file in `lib/cmake/WarcraftXL/toolchain/`.
+
+An extension then finds the SDK with `find_package(WarcraftXL 1.2)` and `-DCMAKE_PREFIX_PATH=<prefix>`.
 
 ## 🧱 Layout and targets
 
@@ -216,8 +221,8 @@ ctest --test-dir build -C Release
 - the code the docs quote is checked against the examples, and `docs/events.md` against the event table (`docs-quotes`);
 - the C ABI is held to `abi.lock`.
 
-From Linux, set `CMAKE_CROSSCOMPILING_EMULATOR` to a wine wrapper before configuring so ctest runs
-the Windows executables under wine.
+From Linux, `./build.sh --test` runs them under wine. `--wow <Wow.exe>` adds the stock 3.3.5a client
+the `stock-image` test maps; without it that test is skipped.
 
 ## 🤝 Contributors
 
