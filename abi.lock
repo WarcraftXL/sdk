@@ -26,6 +26,10 @@ define WXL_GRAPHICS_DEVICE_API_NAME "wxl.graphics.device"
 define WXL_GRAPHICS_DEVICE_API_VERSION 2
 define WXL_HOOK_DEFAULT_PRIORITY 0
 define WXL_HOOK_RESIDENT 1
+define WXL_HOST_MESSAGE_FIRST 520
+define WXL_HOST_MESSAGE_LAST 1023
+define WXL_HOST_TERMINAL_API_NAME "wxl.host"
+define WXL_HOST_TERMINAL_API_VERSION 1
 define WXL_LOG_DEBUG 1
 define WXL_LOG_ERROR 4
 define WXL_LOG_INFO 2
@@ -121,6 +125,17 @@ struct WXL_GraphicsDeviceApi size=24 align=4
 struct WXL_Handle size=8 align=4
   0 | uint32_t index
   4 | uint32_t generation
+struct WXL_HostTerminalApi size=40 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | int (*)(void) __attribute__((cdecl)) IsReady
+  12 | int (*)(void) __attribute__((cdecl)) EnsureReady
+  16 | uint32_t (*)(void) __attribute__((cdecl)) GetEnginePid
+  20 | const char *(*)(void) __attribute__((cdecl)) GetHostDir
+  24 | int (*)(uint16_t, const void *, uint32_t) __attribute__((cdecl)) Post
+  28 | uint32_t (*)(uint16_t, const void *, uint32_t, void *, uint32_t, uint32_t *, void *, uint32_t, uint32_t *, uint32_t) __attribute__((cdecl)) CallCopy
+  32 | int (*)(uint16_t, WXL_HostTerminalMessageFn, void *) __attribute__((cdecl)) OnMessage
+  36 | int (*)(const char *, char *, uint32_t) __attribute__((cdecl)) LoadPlugin
 struct WXL_LuaApi size=72 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
