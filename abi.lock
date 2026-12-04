@@ -182,6 +182,7 @@ define WXL_NET_API_NAME "wxl.net"
 define WXL_NET_API_VERSION 1
 define WXL_OBJECTS_API_NAME "wxl.objects"
 define WXL_OBJECTS_API_VERSION 1
+define WXL_OCCLUSION_CHANNELS 4u
 define WXL_OK 0
 define WXL_PLATFORM_WINDOWS 1
 define WXL_PRIORITY_DEFAULT 0
@@ -193,6 +194,12 @@ define WXL_PROGRESS_ALLOW_CANCEL 1
 define WXL_PROGRESS_API_NAME "wxl.progress"
 define WXL_PROGRESS_API_VERSION 1
 define WXL_PROGRESS_INDETERMINATE 2
+define WXL_SCENE_API_NAME "wxl.scene"
+define WXL_SCENE_API_VERSION 1
+define WXL_SCENE_FOG_API_NAME "wxl.scene.fog"
+define WXL_SCENE_FOG_API_VERSION 1
+define WXL_SCENE_OCCLUSION_API_NAME "wxl.scene.occlusion"
+define WXL_SCENE_OCCLUSION_API_VERSION 1
 define WXL_SDK_VERSION_MAJOR 1
 define WXL_SDK_VERSION_MINOR 2
 define WXL_SETTINGS_API_NAME "wxl.settings"
@@ -2874,6 +2881,29 @@ struct WXL_ObjectsApi size=24 align=4
   12 | int (*)(void *, WXL_Handle *) __attribute__((cdecl)) FromPointer
   16 | int (*)(WXL_Handle, uint32_t, void **) __attribute__((cdecl)) Resolve
   20 | int (*)(WXL_Handle, uint64_t *) __attribute__((cdecl)) Guid
+struct WXL_OcclusionChannelStats size=16 align=4
+  0 | uint32_t tested
+  4 | uint32_t hidden
+  8 | uint32_t verified
+  12 | uint32_t missed
+struct WXL_OcclusionStats size=152 align=4
+  0 | uint32_t structSize
+  4 | uint32_t status
+  8 | uint32_t frame
+  12 | uint32_t snapshotAge
+  16 | uint32_t width
+  20 | uint32_t height
+  24 | uint32_t occludingTexels
+  28 | uint32_t pendingReadbacks
+  32 | uint32_t pendingQueries
+  36 | uint32_t snapshotsTaken
+  40 | uint32_t snapshotsDropped
+  44 | float buildMicroseconds
+  48 | float captureMicroseconds
+  52 | float readbackMicroseconds
+  56 | WXL_OcclusionChannelStats[4] channels
+  120 | float[4] gpuMilliseconds
+  136 | uint32_t[4] gpuReadings
 struct WXL_PluginInfo size=24 align=4
   0 | uint32_t structSize
   4 | uint32_t apiVersion
@@ -2931,6 +2961,67 @@ struct WXL_RuledChoice size=24 align=4
   12 |   uint32_t ofOption
   16 |   uint32_t requirementId
   20 |   uint32_t neededOptionId
+struct WXL_SceneApi size=32 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(WXL_SceneFrame *) __attribute__((cdecl)) GetFrame
+  12 | void *(*)(void) __attribute__((cdecl)) GetDepthTexture
+  16 | void *(*)(void) __attribute__((cdecl)) GetNormalTexture
+  20 | uint32_t (*)(void) __attribute__((cdecl)) CaptureNormals
+  24 | float (*)(float) __attribute__((cdecl)) LinearizeDepth
+  28 | uint32_t (*)(float, float, float, float *) __attribute__((cdecl)) ViewPosition
+struct WXL_SceneFogApi size=12 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(WXL_SceneFogState *) __attribute__((cdecl)) GetState
+struct WXL_SceneFogState size=76 align=4
+  0 | uint32_t structSize
+  4 | uint32_t active
+  8 | uint32_t frame
+  12 | uint32_t paramsId
+  16 | float opaqueDistance
+  20 | float density
+  24 | float farClip
+  28 | float viewDistance
+  32 | float viewFogStart
+  36 | float viewFogEnd
+  40 | uint32_t colourValid
+  44 | float[3] colour
+  56 | uint32_t rampValid
+  60 | float[4] rampRow
+struct WXL_SceneFrame size=96 align=4
+  0 | uint32_t structSize
+  4 | uint32_t status
+  8 | uint32_t valid
+  12 | uint32_t stage
+  16 | uint32_t frame
+  20 | uint32_t generation
+  24 | uint32_t width
+  28 | uint32_t height
+  32 | uint32_t normalWidth
+  36 | uint32_t normalHeight
+  40 | uint32_t normalsReady
+  44 | uint32_t reserved
+  48 | float xScale
+  52 | float yScale
+  56 | float projA
+  60 | float projB
+  64 | float zMin
+  68 | float zMax
+  72 | float nearZ
+  76 | float farZ
+  80 | float[4] viewport
+struct WXL_SceneOcclusionApi size=40 align=4
+  0 | uint32_t structSize
+  4 | uint32_t apiVersion
+  8 | uint32_t (*)(const float *, const float *) __attribute__((cdecl)) BeginFrame
+  12 | uint32_t (*)(const float *, const float *, uint32_t, uint32_t) __attribute__((cdecl)) TestBox
+  16 | uint32_t (*)(const float *, const float *, const float *, uint32_t) __attribute__((cdecl)) Capture
+  20 | uint32_t (*)(uint32_t, uint32_t *, uint32_t) __attribute__((cdecl)) TakeMissed
+  24 | uint32_t (*)(WXL_OcclusionStats *, uint32_t) __attribute__((cdecl)) GetStats
+  28 | void (*)(const float *, const float *, uint32_t) __attribute__((cdecl)) DebugBox
+  32 | void (*)(uint32_t) __attribute__((cdecl)) GpuTimerBegin
+  36 | void (*)(uint32_t) __attribute__((cdecl)) GpuTimerEnd
 struct WXL_SettingDecl size=56 align=8
   0 | uint32_t structSize
   4 | const char * section
