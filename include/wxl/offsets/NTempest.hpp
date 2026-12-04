@@ -10,6 +10,7 @@ namespace wxl::offsets::NTempest
     inline constexpr uintptr_t Distance = 0x0078F3E0;
     inline constexpr uintptr_t DistanceSquared = 0x007B4830;
     inline constexpr uintptr_t DistanceSquared_7B48C0 = 0x007B48C0;
+    using DistanceSquared_7B48C0Fn = float(__cdecl*)(const void* box, const void* point);
     inline constexpr uintptr_t HitBoundingBox = 0x00982A40;
     inline constexpr uintptr_t Intersect2dBoxSphere = 0x00982C10;
     inline constexpr uintptr_t Intersect = 0x00982F30;
@@ -19,6 +20,7 @@ namespace wxl::offsets::NTempest
     inline constexpr uintptr_t Intersect_9830D0 = 0x009830D0;
     using Intersect_9830D0Fn = bool(__cdecl*)(void* arg1, void* arg2, uint32_t arg3, uint32_t arg4);
     inline constexpr uintptr_t Intersect_983490 = 0x00983490;
+    using Intersect_983490Fn = bool(__cdecl*)(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, float arg6);
     inline constexpr uintptr_t Intersect_9836B0 = 0x009836B0;
     using Intersect_9836B0Fn = bool(__cdecl*)(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, float arg6);
     inline constexpr uintptr_t DistanceSquared_984CE0 = 0x00984CE0;

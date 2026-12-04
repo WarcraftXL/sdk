@@ -32,6 +32,7 @@ namespace wxl::offsets::CMapObj
     using UpdateMaterialsFn = void(__fastcall*)(void* root, void* edx);
     inline constexpr uintptr_t TransformAndClipVerts = 0x007A85E0;
     inline constexpr uintptr_t SetRenderModeLight = 0x007A8800;
+    using SetRenderModeLightFn = void(__cdecl*)();
     inline constexpr uintptr_t SetEmissiveColor = 0x007A8940;
     using SetEmissiveColorFn = void(__cdecl*)(uint32_t arg1);
     inline constexpr uintptr_t AddExteriorPortalView = 0x007A8F20;
@@ -47,9 +48,13 @@ namespace wxl::offsets::CMapObj
     inline constexpr uintptr_t RenderPortals = 0x007A9ED0;
     using RenderPortalsFn = void(__fastcall*)(void* self, void* edx, uint32_t arg1);
     inline constexpr uintptr_t RenderGroupCollisionFaces = 0x007AA2E0;
+    using RenderGroupCollisionFacesFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2);
     inline constexpr uintptr_t RenderGroupDetailFaces = 0x007AA690;
+    using RenderGroupDetailFacesFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2);
     inline constexpr uintptr_t RenderGroupRenderFaces = 0x007AAA40;
+    using RenderGroupRenderFacesFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2);
     inline constexpr uintptr_t RenderGroupTransFaces = 0x007AAE00;
+    using RenderGroupTransFacesFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2);
     inline constexpr uintptr_t RenderGroupCollidable = 0x007AB1E0;
     inline constexpr uintptr_t RenderNormals = 0x007AB4C0;
     inline constexpr uintptr_t RenderMapObjGroupsShadowMap = 0x007AB760;
@@ -163,6 +168,7 @@ namespace wxl::offsets::CMapObj
     inline constexpr uintptr_t Create = 0x007B0CC0;
     using CreateFn = uint32_t(__cdecl*)(uint32_t arg1);
     inline constexpr uintptr_t InitDefGroup = 0x007BDD70;
+    using InitDefGroupFn = void(__cdecl*)(void* map_obj, void* group, void* def, void* def_group);
     inline constexpr uintptr_t CreateRefs = 0x007BF740;
     using CreateRefsFn = void(__cdecl*)(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
     inline constexpr uintptr_t CreateMaterials = 0x007D72D0;

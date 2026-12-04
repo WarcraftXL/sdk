@@ -19,6 +19,7 @@ namespace wxl::offsets::CGxDevice
     using CapsFn = void*(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t XformPush = 0x0057C3A0;
     inline constexpr uintptr_t XformPushAndSet = 0x00616A30;
+    using XformPushAndSetFn = void(__fastcall*)(void* self, void* edx, uint32_t xform, const void* matrix);
     inline constexpr uintptr_t XformSetViewport = 0x00681890;
     inline constexpr uintptr_t AdapterFormats = 0x00682B00;
     inline constexpr uintptr_t InitLights = 0x00682C50;
@@ -46,6 +47,7 @@ namespace wxl::offsets::CGxDevice
     using ScenePresentFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t SetScissor = 0x00682E70;
     inline constexpr uintptr_t PrimVertexMask = 0x00682EB0;
+    using PrimVertexMaskFn = void(__fastcall*)(void* self, void* edx, uint32_t mask);
     inline constexpr uintptr_t PrimVertexPtr = 0x00682EE0;
     inline constexpr uintptr_t PrimIndexPtr = 0x00682F10;
     using PrimIndexPtrFn = void(__fastcall*)(void* device, void* edx, void* buffer);
@@ -128,6 +130,7 @@ namespace wxl::offsets::CGxDevice
     using NotifyOnStereoChangedFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t ClipPlaneSet = 0x00684440;
     inline constexpr uintptr_t PrimVertexFormat = 0x006844C0;
+    using PrimVertexFormatFn = void(__fastcall*)(void* self, void* edx, void* buf, const void* attribs, uint32_t count);
     inline constexpr uintptr_t PrimColor = 0x00684590;
     using PrimColorFn = void(__fastcall*)(void* self, void* edx, const void* a0);
     inline constexpr uintptr_t PrimDrawElements = 0x006845B0;

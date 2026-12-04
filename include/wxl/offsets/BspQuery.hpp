@@ -8,6 +8,7 @@
 namespace wxl::offsets::BspQuery
 {
     inline constexpr uintptr_t dtor = 0x007C7610;
+    using dtorFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t testFaces = 0x00D25BF8;
     inline constexpr uintptr_t hitFaces = 0x00D29BF8;
     inline constexpr uintptr_t testFaceSub = 0x00D2DBF8;

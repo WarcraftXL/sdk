@@ -8,7 +8,9 @@
 namespace wxl::offsets::BspQuery_Segment
 {
     inline constexpr uintptr_t operator_call = 0x007C6C30;
+    using operator_callFn = void(__fastcall*)(void* self, void* edx, uint16_t arg1);
     inline constexpr uintptr_t GetFaceIndicesUsingCache = 0x007C6D50;
+    using GetFaceIndicesUsingCacheFn = bool(__fastcall*)(void* self, void* edx, void* arg1, void* arg2);
     inline constexpr uintptr_t ctor = 0x007C78E0;
     using ctorFn = void*(__fastcall*)(void* self, void* edx, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, uint16_t arg6, void* arg7);
 }

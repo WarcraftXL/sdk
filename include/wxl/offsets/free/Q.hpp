@@ -61,5 +61,6 @@ namespace wxl::offsets
     inline constexpr uintptr_t QuestAcceptCallback = 0x006DF2B0;
     inline constexpr uintptr_t QueueCombatLogEntry = 0x0074FF20;
     inline constexpr uintptr_t QueryCull = 0x007C71E0;
+    using QueryCullFn = bool(__cdecl*)(void* arg1, void* arg2, void* arg3, void* arg4);
     inline constexpr uintptr_t QueryPushToTalkKey = 0x007DBA00;
 }

@@ -10,6 +10,7 @@ namespace wxl::offsets::VBBList
     inline constexpr uintptr_t AllocBlock = 0x007CB3B0;
     inline constexpr uintptr_t Destroy = 0x007CB870;
     inline constexpr uintptr_t FreeVBB = 0x007CB9F0;
+    using FreeVBBFn = void(__fastcall*)(void* self, void* edx, void* block);
     inline constexpr uintptr_t AssignBlock = 0x007CBB30;
     inline constexpr uintptr_t AllocVBB = 0x007CBBC0;
     using AllocVBBFn = void(__fastcall*)(void* self, void* edx, void* arg1, uint32_t arg2, uint32_t arg3);

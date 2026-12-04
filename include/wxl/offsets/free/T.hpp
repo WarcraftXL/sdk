@@ -183,6 +183,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t TryCreateDirectory = 0x00766320;
     inline constexpr uintptr_t ToBinaryAppend_77B910 = 0x0077B910;
     inline constexpr uintptr_t TriangleOutsideAaBox = 0x007C7A00;
+    using TriangleOutsideAaBoxFn = bool(__cdecl*)(void* arg1, void* arg2, void* arg3, void* arg4);
     inline constexpr uintptr_t ToUpper = 0x007E1130;
     inline constexpr uintptr_t ToLower = 0x007E1180;
     inline constexpr uintptr_t TruncateNewLines = 0x007E1640;

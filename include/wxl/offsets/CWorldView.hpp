@@ -10,6 +10,7 @@ namespace wxl::offsets::CWorldView
     inline constexpr uintptr_t GetFadeLevelForDistance = 0x0078FB60;
     using GetFadeLevelForDistanceFn = int16_t(__cdecl*)(float arg1);
     inline constexpr uintptr_t AddOccluder = 0x007927E0;
+    using AddOccluderFn = void(__cdecl*)(const void* start, const void* end);
     inline constexpr uintptr_t s_fadeSize = 0x00ADF378;
     inline constexpr uintptr_t s_fadeDistSqr = 0x00ADF3B4;
 }

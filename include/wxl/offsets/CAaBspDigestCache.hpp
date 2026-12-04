@@ -9,9 +9,11 @@ namespace wxl::offsets::CAaBspDigestCache
 {
     inline constexpr uintptr_t RemoveEntry = 0x0079AE10;
     inline constexpr uintptr_t GenerateDigest = 0x0079AE80;
+    using GenerateDigestFn = void(__fastcall*)(void* self, void* edx, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6);
     inline constexpr uintptr_t ctor = 0x0079B160;
     inline constexpr uintptr_t Reset = 0x0079B1C0;
     using ResetFn = uint32_t(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t GetDigest = 0x0079B1F0;
+    using GetDigestFn = void*(__fastcall*)(void* self, void* edx, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
     inline constexpr uintptr_t s_digestReplaceIndex = 0x00CDF7BC;
 }

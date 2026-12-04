@@ -35,6 +35,7 @@ namespace wxl::offsets::CWorldScene
     inline constexpr uintptr_t FrustumSet_791100 = 0x00791100;
     inline constexpr uintptr_t FrustumCull_791120 = 0x00791120;
     inline constexpr uintptr_t BuildHorizonProjection = 0x00791170;
+    using BuildHorizonProjectionFn = void(__cdecl*)(void* projection);
     inline constexpr uintptr_t CullModelRecursive = 0x007911D0;
     inline constexpr uintptr_t CullModelSplitBody = 0x00791240;
     inline constexpr uintptr_t FrustumPush = 0x00791950;
@@ -42,12 +43,15 @@ namespace wxl::offsets::CWorldScene
     using CullHorizonFn = void(__cdecl*)(uint32_t arg1);
     inline constexpr uintptr_t AddDoodadDefModelToModelScene = 0x00791CB0;
     inline constexpr uintptr_t AddMapObjDefGroup = 0x00792AD0;
+    using AddMapObjDefGroupFn = void(__cdecl*)(void* def, void* def_group);
     inline constexpr uintptr_t ComputeExteriorSortDistances = 0x00792BD0;
     inline constexpr uintptr_t AddMapChunkToRenderList = 0x00792D80;
     inline constexpr uintptr_t AddToDistanceBucket = 0x00792DF0;
     inline constexpr uintptr_t AddEntityToSortTable = 0x00792E60;
     inline constexpr uintptr_t AddHorizonChunk = 0x00792F60;
+    using AddHorizonChunkFn = void(__cdecl*)(void* area);
     inline constexpr uintptr_t AddHorizonMapObjDef = 0x00792F80;
+    using AddHorizonMapObjDefFn = void(__cdecl*)(void* def);
     inline constexpr uintptr_t AddChunkToSortList = 0x00792FA0;
     inline constexpr uintptr_t AddViewerGroup = 0x00792FC0;
     inline constexpr uintptr_t CullEntitys = 0x00793060;
@@ -71,6 +75,7 @@ namespace wxl::offsets::CWorldScene
     inline constexpr uintptr_t LocateViewer3 = 0x00795D40;
     using LocateViewer3Fn = void(__cdecl*)();
     inline constexpr uintptr_t RenderHorizon = 0x00795F80;
+    using RenderHorizonFn = void(__cdecl*)();
     inline constexpr uintptr_t RenderMapObjDefGroups = 0x007964A0;
     using RenderMapObjDefGroupsFn = void(__cdecl*)();
     inline constexpr uintptr_t CreateInversePortalList = 0x007968D0;

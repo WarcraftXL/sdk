@@ -12,7 +12,9 @@ namespace wxl::offsets::CBarrier
     inline constexpr uintptr_t AddBarrierConvexPoly = 0x00792360;
     inline constexpr uintptr_t AddAxisAlignedWall = 0x007944C0;
     inline constexpr uintptr_t AddBarrier = 0x007946D0;
+    using AddBarrierFn = void(__fastcall*)(void* self, void* edx, const void* box, float radius);
     inline constexpr uintptr_t AddBarrierMapObjDefGroup = 0x00794AD0;
+    using AddBarrierMapObjDefGroupFn = void(__fastcall*)(void* self, void* edx, void* def_group, float radius);
     inline constexpr uintptr_t Render = 0x00794B50;
     inline constexpr uintptr_t Initialize = 0x00799730;
     inline constexpr uintptr_t s_sparkles = 0x00CD85F8;

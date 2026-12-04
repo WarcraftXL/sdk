@@ -14,6 +14,7 @@ namespace wxl::offsets::CMapDoodadDef
     using CreateModelFn = void(__cdecl*)(const char* arg1, void* arg2, int32_t arg3, int32_t arg4);
     inline constexpr uintptr_t UpdateBounds = 0x007BDB10;
     inline constexpr uintptr_t SelectLights = 0x007C1150;
+    using SelectLightsFn = void(__fastcall*)(void* self, void* edx, void* lighting);
     inline constexpr uintptr_t UpdateMatrixOnly = 0x007C1380;
     inline constexpr uintptr_t QueryInteriorLighting = 0x007C1C40;
     inline constexpr uintptr_t ctor = 0x007C21E0;

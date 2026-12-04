@@ -8,7 +8,9 @@
 namespace wxl::offsets::BspQuery_Volume_CAaBox
 {
     inline constexpr uintptr_t GetFaceIndicesUsingCache = 0x007C7230;
+    using GetFaceIndicesUsingCacheFn = bool(__fastcall*)(void* self, void* edx, void* arg1, void* arg2);
     inline constexpr uintptr_t operator_call = 0x007C9B10;
+    using operator_callFn = void(__fastcall*)(void* self, void* edx, uint16_t arg1);
 }
 
 namespace wxl::offsets::BspQuery_Volume_CWFrustum

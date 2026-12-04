@@ -189,6 +189,7 @@ namespace wxl::offsets::CMap
     inline constexpr uintptr_t AllocDoodadDef = 0x007C01F0;
     using AllocDoodadDefFn = void*(__cdecl*)();
     inline constexpr uintptr_t FreeDoodadDef = 0x007C0240;
+    using FreeDoodadDefFn = void(__cdecl*)(void* doodad);
     inline constexpr uintptr_t FreeEntity = 0x007C02D0;
     inline constexpr uintptr_t FreeLight = 0x007C0340;
     inline constexpr uintptr_t FreeMapObjDefGroup = 0x007C0370;
@@ -215,6 +216,7 @@ namespace wxl::offsets::CMap
     inline constexpr uintptr_t AllocChunkLiquid = 0x007C0980;
     using AllocChunkLiquidFn = uint32_t(__cdecl*)();
     inline constexpr uintptr_t FreeBaseObjLink = 0x007C09F0;
+    using FreeBaseObjLinkFn = void(__cdecl*)(void* link);
     inline constexpr uintptr_t AllocAreaLow = 0x007C0A90;
     using AllocAreaLowFn = void*(__cdecl*)();
     inline constexpr uintptr_t FreeAreaLow = 0x007C0C60;
@@ -225,6 +227,7 @@ namespace wxl::offsets::CMap
     inline constexpr uintptr_t LinkIntersectMapObjDefGroup = 0x007C1DC0;
     using LinkIntersectMapObjDefGroupFn = void(__cdecl*)(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6);
     inline constexpr uintptr_t FreeBaseObjLinksInBounds = 0x007C1F20;
+    using FreeBaseObjLinksInBoundsFn = void(__cdecl*)(const void* box);
     inline constexpr uintptr_t LinkObjectToMapObjDefGroup = 0x007C1FF0;
     using LinkObjectToMapObjDefGroupFn = void(__cdecl*)(uint32_t arg1, uint32_t arg2);
     inline constexpr uintptr_t LinkObjectToMapExterior = 0x007C2040;
@@ -254,6 +257,7 @@ namespace wxl::offsets::CMap
     inline constexpr uintptr_t LocateViewerMapObjs = 0x007D59B0;
     using LocateViewerMapObjsFn = char(__cdecl*)(const float* cam_a, const float* cam_b, float radius, void** instance_out, void** group_out);
     inline constexpr uintptr_t RenderLowDetail = 0x007D5E70;
+    using RenderLowDetailFn = void(__cdecl*)(void* area);
     inline constexpr uintptr_t LoadTexture = 0x007D9990;
     using LoadTextureFn = void*(__cdecl*)(const char* filename);
     inline constexpr uintptr_t LoadArea = 0x007D9A20;

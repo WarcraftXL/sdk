@@ -277,6 +277,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t GxTexUpdate_681F20 = 0x00681F20;
     using GxTexUpdate_681F20Fn = void(__cdecl*)(void* device_tex, int x, int y, int x2, int y2, int flag);
     inline constexpr uintptr_t GxXformSetViewport = 0x00681F60;
+    using GxXformSetViewportFn = void(__cdecl*)(float minX, float maxX, float minY, float maxY, float minZ, float maxZ);
     inline constexpr uintptr_t GxXformViewProj = 0x00682130;
     inline constexpr uintptr_t GxLogCrashInfo = 0x00682200;
     inline constexpr uintptr_t GxDrawLockedElements_682340 = 0x00682340;
