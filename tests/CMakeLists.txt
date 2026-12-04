@@ -35,6 +35,7 @@ function(wxl_add_check name source link)
 endfunction()
 
 wxl_add_check(formats-check "FormatsCheck.cpp;FormatsCheckUnit.cpp" wxl_sdk)
+wxl_add_check(lod-blend-check LodBlendCheck.cpp wxl_sdk)
 wxl_add_check(extension-check ExtensionCheck.cpp wxl_game)
 wxl_add_check(export-fault-check ExportFaultCheck.cpp wxl_game)
 wxl_add_check(objects-check ObjectsCheck.cpp wxl_game)

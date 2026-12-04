@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// wxl-formats-check.exe: the chunk walk, the FileDataID index, the memory accounts and the corpus harness on made-up bytes.
+// wxl-formats-check.exe: the chunk walk, the map object format, the FileDataID index, the memory accounts and the corpus
+// harness on made-up bytes.
 
 #include "wxl/formats/Chunks.hpp"
 #include "wxl/corpus/Corpus.hpp"
 #include "wxl/formats/FileDataIds.hpp"
+#include "wxl/formats/WmoFormat.hpp"
 #include "wxl/mem/Accounts.hpp"
 
 #include <cstdio>
@@ -11,7 +13,9 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <set>
 #include <string>
+#include <tuple>
 #include <vector>
 
 // FormatsCheckUnit.cpp: a second translation unit that includes Accounts.hpp and registers an account of its own.
@@ -92,6 +96,154 @@ namespace
         fmt::Chunks(outer).Find(fmt::Tag("MCNK"), chunk);
         fmt::Chunk inner;
         CHECK(fmt::Inside(chunk, 0x80).Find(fmt::Tag("MCVT"), inner) && inner.Size() == 8);
+    }
+
+    namespace wmo = wxl::formats::wmo;
+
+    static_assert(wmo::kMogpHeaderSize == 0x44 && wmo::kVersion == 17);
+    static_assert(wmo::kBatchFlagWideMaterial == 0x2 && wmo::kPolySize == 2 && wmo::kWidePolySize == 4);
+    static_assert(wmo::kGroupFlags2SplitParent == 0x40 && wmo::kGroupFlags2SplitChild == 0x80);
+    static_assert(wmo::kWidePolyFlagQueryGroundType == 0x100 && wmo::kWidePolyNoMaterial == 0xFFFF);
+
+    void WmoTables()
+    {
+        CHECK(wmo::Table(wmo::FileKind::Root).size() == 35);
+        CHECK(wmo::Table(wmo::FileKind::Group).size() == 35 && wmo::Table(wmo::FileKind::Lod).size() == 35);
+        CHECK(wmo::Table(wmo::FileKind::Count).empty() && wmo::Table(wmo::FileKind::Root, 14).empty());
+
+        // One row per kind, scope, tag and version, each named, in the table of its own kind.
+        std::set<std::tuple<wmo::FileKind, wmo::Scope, uint32_t, uint32_t>> keys;
+        bool named = true, ownKind = true, sameAsGroup = true;
+        for (const wmo::FileKind kind : { wmo::FileKind::Root, wmo::FileKind::Group, wmo::FileKind::Lod })
+            for (const wmo::ChunkInfo& row : wmo::Table(kind))
+            {
+                keys.insert({ row.kind, row.scope, row.tag, row.version });
+                named = named && row.name && row.name[0];
+                ownKind = ownKind && row.kind == kind && row.version == wmo::kVersion;
+            }
+        for (size_t i = 0; i < wmo::kGroupChunks.size(); ++i)
+        {
+            const wmo::ChunkInfo& group = wmo::kGroupChunks[i];
+            const wmo::ChunkInfo& lod = wmo::kLodChunks[i];
+            sameAsGroup = sameAsGroup && group.scope == lod.scope && group.tag == lod.tag &&
+                          group.recordSize == lod.recordSize && group.fixedSize == lod.fixedSize;
+        }
+        CHECK(keys.size() == 105 && named && ownKind && sameAsGroup);
+
+        CHECK(wmo::Find(wmo::FileKind::Group, wmo::Scope::Mogp, fmt::Tag("MOVT")) != nullptr);
+        CHECK(wmo::Find(wmo::FileKind::Lod, wmo::Scope::Mogp, fmt::Tag("MOVT")) != nullptr);
+        CHECK(wmo::Find(wmo::FileKind::Root, wmo::Scope::Top, fmt::Tag("MOVT")) == nullptr);
+        CHECK(wmo::Find(wmo::FileKind::Group, wmo::Scope::Top, fmt::Tag("MOVT")) == nullptr);
+        CHECK(wmo::Find(wmo::FileKind::Group, wmo::Scope::Top, fmt::Tag("MOGP")) != nullptr);
+        CHECK(wmo::Find(wmo::FileKind::Root, wmo::Scope::Top, fmt::Tag("MOHD"), 14) == nullptr);
+
+        const wmo::ChunkInfo* moba = wmo::Find(wmo::FileKind::Group, wmo::Scope::Mogp, fmt::Tag("MOBA"));
+        CHECK(moba && moba->recordSize == 24 && !wmo::LayoutProblem(*moba, 48) && wmo::LayoutProblem(*moba, 50));
+        const wmo::ChunkInfo* mohd = wmo::Find(wmo::FileKind::Root, wmo::Scope::Top, fmt::Tag("MOHD"));
+        CHECK(mohd && mohd->fixedSize == 64 && !wmo::LayoutProblem(*mohd, 64) && wmo::LayoutProblem(*mohd, 60));
+        const wmo::ChunkInfo* motx = wmo::Find(wmo::FileKind::Root, wmo::Scope::Top, fmt::Tag("MOTX"));
+        CHECK(motx && !wmo::LayoutProblem(*motx, 0) && !wmo::LayoutProblem(*motx, 77)); // free-sized text
+        const wmo::ChunkInfo* mopy = wmo::Find(wmo::FileKind::Group, wmo::Scope::Mogp, fmt::Tag("MOPY"));
+        const wmo::ChunkInfo* mpy2 = wmo::Find(wmo::FileKind::Group, wmo::Scope::Mogp, fmt::Tag("MPY2"));
+        CHECK(mopy && mpy2 && mopy->recordSize == wmo::kPolySize && mpy2->recordSize == wmo::kWidePolySize);
+        CHECK(std::strcmp(wmo::KindName(wmo::FileKind::Lod), "lod") == 0 && std::strcmp(wmo::KindName(wmo::FileKind::Count), "?") == 0);
+    }
+
+    void WmoNames()
+    {
+        wmo::FileKind kind = wmo::FileKind::Group;
+        CHECK(wmo::KindOf("Stormwind.wmo", kind) && kind == wmo::FileKind::Root);
+        CHECK(wmo::KindOf("stormwind_012.wmo", kind) && kind == wmo::FileKind::Group);
+        CHECK(wmo::KindOf("stormwind_012_LOD1.WMO", kind) && kind == wmo::FileKind::Lod); // any letter case
+        CHECK(wmo::KindOf("8hu_lod1.wmo", kind) && kind == wmo::FileKind::Root);          // _lodN without a group number
+        CHECK(wmo::KindOf("a_12.wmo", kind) && kind == wmo::FileKind::Root);              // two digits are no group number
+        CHECK(wmo::KindOf("_012.wmo", kind) && kind == wmo::FileKind::Group);
+        CHECK(wmo::KindOf("x_001_lod3.wmo", kind) && kind == wmo::FileKind::Lod);
+        CHECK(!wmo::KindOf("stormwind.blp", kind) && !wmo::KindOf("wmo", kind) && !wmo::KindOf("", kind));
+        CHECK(wmo::KindOf(".wmo", kind) && kind == wmo::FileKind::Root);
+
+        CHECK(wmo::GroupFileName("world\\wmo\\Keep", 7) == "world\\wmo\\Keep_007.wmo");
+        CHECK(wmo::GroupFileName("keep.WMO", 12, 2) == "keep_012_lod2.wmo");
+        CHECK(wmo::GroupFileName("keep", 1234) == "keep_1234.wmo");
+        // The names it makes read back as the kind they stand for.
+        CHECK(wmo::KindOf(wmo::GroupFileName("keep", 5), kind) && kind == wmo::FileKind::Group);
+        CHECK(wmo::KindOf(wmo::GroupFileName("keep", 5, 1), kind) && kind == wmo::FileKind::Lod);
+    }
+
+    void WmoSniff()
+    {
+        std::vector<uint8_t> root;
+        Put(root, "MVER", { 17, 0, 0, 0 });
+        Put(root, "MOHD", std::vector<uint8_t>(64));
+        std::vector<uint8_t> group;
+        Put(group, "MVER", { 17, 0, 0, 0 });
+        Put(group, "MOGP", std::vector<uint8_t>(wmo::kMogpHeaderSize));
+
+        CHECK(wmo::Sniff(wmo::FileKind::Group, root) == wmo::FileKind::Root); // a root under a group's name
+        CHECK(wmo::Sniff(wmo::FileKind::Lod, root) == wmo::FileKind::Root);
+        CHECK(wmo::Sniff(wmo::FileKind::Root, group) == wmo::FileKind::Group);
+        CHECK(wmo::Sniff(wmo::FileKind::Lod, group) == wmo::FileKind::Lod);   // a named distance group stays one
+        CHECK(wmo::Sniff(wmo::FileKind::Root, {}) == wmo::FileKind::Root);    // nothing to read: the named kind
+        CHECK(wmo::Sniff(wmo::FileKind::Group, std::vector<uint8_t>{ 1, 2, 3 }) == wmo::FileKind::Group);
+
+        std::vector<uint8_t> versionOnly;
+        Put(versionOnly, "MVER", { 17, 0, 0, 0 });
+        CHECK(wmo::Sniff(wmo::FileKind::Lod, versionOnly) == wmo::FileKind::Lod);
+        std::vector<uint8_t> other;
+        Put(other, "MVER", { 17, 0, 0, 0 });
+        Put(other, "MZZZ", { 1 });
+        CHECK(wmo::Sniff(wmo::FileKind::Group, other) == wmo::FileKind::Group);
+        std::vector<uint8_t> cut = group;
+        cut.resize(cut.size() - 1); // MOGP cut short: its tag is still read
+        CHECK(wmo::Sniff(wmo::FileKind::Root, cut) == wmo::FileKind::Root);
+    }
+
+    void WmoGroupIndex()
+    {
+        std::vector<uint8_t> mogp(wmo::kMogpHeaderSize, 0xEE);
+        Put(mogp, "MOPY", { 1, 2, 3, 4 });
+        for (uint8_t i = 0; i < 5; ++i) // a fifth set is left out
+            Put(mogp, "MOTV", std::vector<uint8_t>(8, static_cast<uint8_t>(10 + i)));
+        Put(mogp, "MOVT", std::vector<uint8_t>(24, 5));
+        for (uint8_t i = 0; i < 3; ++i) // a third set is left out
+            Put(mogp, "MOCV", std::vector<uint8_t>(4, static_cast<uint8_t>(20 + i)));
+        Put(mogp, "MOBA", std::vector<uint8_t>(48, 6));
+        Put(mogp, "MOGX", std::vector<uint8_t>(256, 7));
+        Put(mogp, "MZZZ", { 9 });
+        Put(mogp, "MOVT", std::vector<uint8_t>(12, 8)); // a repeated single tag: the last one stays
+        std::vector<uint8_t> file;
+        Put(file, "MVER", { 17, 0, 0, 0 });
+        Put(file, "MOGP", mogp);
+
+        std::span<const uint8_t> body;
+        CHECK(wmo::MogpBody(file, body));
+        CHECK(body.size() == mogp.size() - wmo::kMogpHeaderSize);
+        CHECK(body.data() == file.data() + 12 + 8 + wmo::kMogpHeaderSize);
+        const wmo::GroupIndex index = wmo::IndexGroup(body);
+        CHECK(!index.cut && index.mopy && index.mopy.size == 4 && index.mopy.data[3] == 4);
+        CHECK(index.motvCount == 4 && index.motv[0].data[0] == 10 && index.motv[3].data[0] == 13 && index.motv[3].size == 8);
+        CHECK(index.mocvCount == 2 && index.mocv[0].data[0] == 20 && index.mocv[1].data[0] == 21);
+        CHECK(index.movt.size == 12 && index.movt.data[0] == 8);
+        CHECK(index.moba.size == 48 && index.mogx.size == 256);
+        CHECK(!index.mpy2 && !index.movi && !index.movx && !index.monr && !index.molr && !index.modr && !index.mobn);
+        CHECK(!index.mobr && !index.mliq && !index.mori && !index.morb && !index.moqg && !index.moc2);
+
+        // A sub-chunk that runs past the data: the ones before it stay.
+        std::vector<uint8_t> cutBody(body.begin(), body.end());
+        cutBody.resize(cutBody.size() - 6);
+        const wmo::GroupIndex cut = wmo::IndexGroup(cutBody);
+        CHECK(cut.cut && cut.mopy && cut.movt.size == 24 && cut.mogx.size == 256 && cut.motvCount == 4);
+
+        // No MOGP, or one shorter than its header.
+        std::vector<uint8_t> none;
+        Put(none, "MVER", { 17, 0, 0, 0 });
+        CHECK(!wmo::MogpBody(none, body));
+        std::vector<uint8_t> shortHeader = none;
+        Put(shortHeader, "MOGP", std::vector<uint8_t>(wmo::kMogpHeaderSize - 1));
+        CHECK(!wmo::MogpBody(shortHeader, body));
+        std::vector<uint8_t> headerOnly = none;
+        Put(headerOnly, "MOGP", std::vector<uint8_t>(wmo::kMogpHeaderSize));
+        CHECK(wmo::MogpBody(headerOnly, body) && body.empty() && !wmo::IndexGroup(body).mopy);
     }
 
     void FileDataIds()
@@ -226,6 +378,10 @@ int main()
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     ChunkWalk();
+    WmoTables();
+    WmoNames();
+    WmoSniff();
+    WmoGroupIndex();
     FileDataIds();
     Memory();
 
