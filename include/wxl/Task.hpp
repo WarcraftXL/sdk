@@ -37,13 +37,17 @@ namespace wxl
             uint64_t                since = 0; ///< the frame it began in: it is due at a later one
         };
 
-        /// Resumes this extension's waiting coroutines from the frame tick; connected once something waits.
+        /// Resumes this extension's waiting coroutines from the frame tick; connected once something waits, ended
+        /// when the extension stops.
         class Scheduler
         {
         public:
+            /// Built on first use and never destroyed. The first use comes after the extension's Export was built
+            /// (in its OnStart at the earliest), so a plain static would end before it, and before the awaiters
+            /// that the extension's members still hold. Its tick ends with the extension instead (Run(false)).
             static Scheduler& Get()
             {
-                static Scheduler scheduler;
+                static Scheduler& scheduler = *new Scheduler;
                 return scheduler;
             }
 
@@ -51,18 +55,38 @@ namespace wxl
             {
                 w->since = m_frames;
                 m_waiting.push_back(w);
-                if (!m_tick.Connected())
+                if (m_stopped)
                 {
-                    auto tick = SignalOf<::wxl::Update>().Priority(priority::First).Connect(
-                        [this](const events::UpdateArgs& a) { OnTick(a.dt); });
-                    if (tick) m_tick = std::move(*tick);
+                    if (!std::exchange(m_toldStopped, true))
+                        Log::Warn("a task waits after its extension stopped: it is not resumed");
+                    return;
                 }
+                Connect();
             }
 
             void Remove(Waiter* w) { m_waiting.erase(std::remove(m_waiting.begin(), m_waiting.end(), w), m_waiting.end()); }
             std::size_t Waiting() const { return m_waiting.size(); }
 
+            /// The extension stops (false): its waiters are no longer resumed and the tick ends, so nothing of
+            /// this DLL stays connected once it unloads. It starts (true): the tick is back if something waits.
+            void Run(bool runs)
+            {
+                m_stopped = !runs;
+                if (m_stopped) m_tick.Disconnect();
+                else if (!m_waiting.empty()) Connect();
+            }
+
         private:
+            Scheduler() { g_schedulerRuns = [](bool runs) { Get().Run(runs); }; }
+
+            void Connect()
+            {
+                if (m_tick.Connected()) return;
+                auto tick = SignalOf<::wxl::Update>().Priority(priority::First).Connect(
+                    [this](const events::UpdateArgs& a) { OnTick(a.dt); });
+                if (tick) m_tick = std::move(*tick);
+            }
+
             /// Waiters added while this runs wait for the next frame; one removed meanwhile is skipped.
             /// The due list keeps its capacity: no allocation per frame once it has grown.
             void OnTick(float delta)
@@ -73,6 +97,7 @@ namespace wxl
                     if (w->since < m_frames && w->Tick(delta)) m_due.push_back(w);
                 for (Waiter* w : m_due)
                 {
+                    if (m_stopped) break; // a resumed task stopped the extension: the others wait on
                     if (std::find(m_waiting.begin(), m_waiting.end(), w) == m_waiting.end()) continue;
                     Remove(w);
                     Resume(w);
@@ -88,7 +113,9 @@ namespace wxl
             std::vector<Waiter*> m_waiting;
             std::vector<Waiter*> m_due;
             Connection           m_tick;
-            uint64_t             m_frames = 0;
+            uint64_t             m_frames      = 0;
+            bool                 m_stopped     = false;
+            bool                 m_toldStopped = false;
         };
     }
 
