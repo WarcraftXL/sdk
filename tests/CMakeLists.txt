@@ -91,11 +91,16 @@ set_tests_properties(package-version PROPERTIES FIXTURES_REQUIRED sdk_package)
 add_test(NAME examples-load COMMAND ${CMAKE_CTEST_COMMAND} --test-dir "${hello}" -C $<CONFIG> --output-on-failure)
 set_tests_properties(examples-load PROPERTIES FIXTURES_REQUIRED hello_built)
 
-# --- the code the docs quote is the examples' code ----------------------------------------------
+# --- the code the docs quote is the examples' code; the docs are a separate folder, wxl_docs/sdk ---
+set(wxl_docs_default "")
+if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/../wxl_docs/sdk")
+    set(wxl_docs_default "${PROJECT_SOURCE_DIR}/../wxl_docs/sdk")
+endif()
+set(WXL_DOCS_DIR "${wxl_docs_default}" CACHE PATH "The SDK documentation folder (wxl_docs/sdk), for the docs-quotes test")
 find_package(Python3 COMPONENTS Interpreter)
-if(Python3_FOUND)
+if(Python3_FOUND AND NOT "${WXL_DOCS_DIR}" STREQUAL "" AND IS_DIRECTORY "${WXL_DOCS_DIR}")
     add_test(NAME docs-quotes COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_doc_quotes.py"
-                                       "${PROJECT_SOURCE_DIR}")
+                                       "${PROJECT_SOURCE_DIR}" "${WXL_DOCS_DIR}")
 endif()
 
 # --- the generated offsets: what the atlas gives, every address verified against Wow.exe ---------

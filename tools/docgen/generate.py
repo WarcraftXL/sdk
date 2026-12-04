@@ -23,8 +23,8 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Generates the API reference from the SDK's public headers.")
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "site",
                         help="the folder to write (emptied first); default docs/site")
-    parser.add_argument("--events-md", action="store_true",
-                        help="write docs/events.md from the event table instead of the site")
+    parser.add_argument("--events-md", type=Path, metavar="FILE",
+                        help="write the events page FILE from the event table instead of the site")
     return parser.parse_args()
 
 
@@ -49,8 +49,8 @@ def main():
     try:
         api = build_api(ROOT)
         if args.events_md:
-            (ROOT / "docs" / "events.md").write_text(render_events_md(api), encoding="utf-8", newline="\n")
-            print("wrote " + str(ROOT / "docs" / "events.md"))
+            args.events_md.write_text(render_events_md(api), encoding="utf-8", newline="\n")
+            print("wrote " + str(args.events_md))
             return
         index_txt, full_txt = render_index(api), render_full(api)
         write_site(args.out, api, HERE / "site", index_txt, full_txt)

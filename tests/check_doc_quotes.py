@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# check_doc_quotes.py <sdk dir>: docs/ quotes its examples exactly, its links resolve, events.md is rendered from Events.def.
+# check_doc_quotes.py <sdk dir> <docs dir>: the documentation folder quotes the examples exactly, its links resolve,
+# events.md is rendered from Events.def.
 
 import re
 import sys
 from pathlib import Path
 
-QUOTE = re.compile(r"<!-- quote: (\S+) -->")
+QUOTE = re.compile(r"<!-- quote: sdk: (\S+) -->")
 FENCE = re.compile(r"^\s*```")
 LINK = re.compile(r"\]\(([^)#:]+\.md)\)")
 EXAMPLE = re.compile(r"`(examples/[\w-]+)")
@@ -34,9 +35,9 @@ def contains(haystack, needle):
     return any(haystack[i:i + n] == needle for i in range(len(haystack) - n + 1))
 
 
-def check(root):
+def check(root, docs):
     errors = []
-    for doc in sorted((root / "docs").glob("*.md")):
+    for doc in sorted(docs.glob("*.md")):
         lines = lines_of(doc)
         for number, line in enumerate(lines, 1):
             for match in QUOTE.finditer(line):
@@ -57,21 +58,24 @@ def check(root):
     return errors
 
 
-def check_event_list(root):
-    """docs/events.md is what docgen renders from the event table."""
+def check_event_list(root, docs):
+    """events.md is what docgen renders from the event table."""
     sys.path.insert(0, str(root / "tools" / "docgen"))
     sys.dont_write_bytecode = True
     from api_model import build_api
     from events_md import render
     expected = render(build_api(root))
-    if (root / "docs/events.md").read_text(encoding="utf-8").replace("\r\n", "\n") == expected:
+    if (docs / "events.md").read_text(encoding="utf-8").replace("\r\n", "\n") == expected:
         return []
-    return ["events.md: not what the event table gives; run python3 tools/docgen/generate.py --events-md"]
+    return ["events.md: not what the event table gives; run python3 tools/docgen/generate.py --events-md <file>"]
 
 
 def main():
-    root = Path(sys.argv[1])
-    errors = check(root) + check_event_list(root)
+    if len(sys.argv) != 3:
+        print("usage: check_doc_quotes.py <sdk dir> <docs dir>")
+        return 2
+    root, docs = Path(sys.argv[1]), Path(sys.argv[2])
+    errors = check(root, docs) + check_event_list(root, docs)
     for error in errors:
         print(error)
     print(f"{len(errors)} error(s)")

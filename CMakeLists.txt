@@ -56,7 +56,7 @@ if(wxl_sdk_top_level)
     install(FILES cmake/WarcraftXLConfig.cmake cmake/WarcraftXLExtension.cmake cmake/WarcraftXLTests.cmake cmake/WarcraftXLNative.cmake
                   "${CMAKE_CURRENT_BINARY_DIR}/WarcraftXLConfigVersion.cmake"
             DESTINATION lib/cmake/WarcraftXL)
-    install(DIRECTORY docs/ examples DESTINATION share/doc/wxl-sdk)
+    install(DIRECTORY examples DESTINATION share/doc/wxl-sdk)
     install(FILES README.md LICENSE COPYING DESTINATION share/doc/wxl-sdk)
 endif()
 
