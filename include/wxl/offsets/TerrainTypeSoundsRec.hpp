@@ -10,3 +10,19 @@ namespace wxl::offsets::TerrainTypeSoundsRec
     inline constexpr uintptr_t Read = 0x008AFFD0;
     inline constexpr uintptr_t GetFilename = 0x008BA2B0;
 }
+
+namespace wxl::offsets::TerrainTypeSoundsRec::fields
+{
+    inline constexpr size_t kSize = 0x4;
+    inline constexpr size_t m_id = 0x0; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct TerrainTypeSoundsRec
+    {
+        int32_t m_id;
+    };
+    static_assert(sizeof(TerrainTypeSoundsRec) == 0x4);
+    static_assert(offsetof(TerrainTypeSoundsRec, m_id) == 0x0);
+}

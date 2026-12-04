@@ -9,3 +9,22 @@ namespace wxl::offsets::ItemVisualEffectsRec
 {
     inline constexpr uintptr_t GetFilename = 0x008B1930;
 }
+
+namespace wxl::offsets::ItemVisualEffectsRec::fields
+{
+    inline constexpr size_t kSize = 0x8;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_model = 0x4; // ptr
+}
+
+namespace wxl::offsets::layout
+{
+    struct ItemVisualEffectsRec
+    {
+        int32_t m_id;
+        void* m_model;
+    };
+    static_assert(sizeof(ItemVisualEffectsRec) == 0x8);
+    static_assert(offsetof(ItemVisualEffectsRec, m_id) == 0x0);
+    static_assert(offsetof(ItemVisualEffectsRec, m_model) == 0x4);
+}

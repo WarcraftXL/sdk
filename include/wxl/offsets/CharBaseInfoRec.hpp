@@ -10,3 +10,28 @@ namespace wxl::offsets::CharBaseInfoRec
     inline constexpr uintptr_t GetFilename = 0x008AADA0;
     inline constexpr uintptr_t Read = 0x008AADB0;
 }
+
+namespace wxl::offsets::CharBaseInfoRec::fields
+{
+    inline constexpr size_t kSize = 0x8;
+    inline constexpr size_t m_raceID = 0x0; // u8
+    inline constexpr size_t m_classID = 0x1; // u8
+    inline constexpr size_t m_unused = 0x2; // u8[2]
+    inline constexpr size_t m_generatedID = 0x4; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct CharBaseInfoRec
+    {
+        uint8_t m_raceID;
+        uint8_t m_classID;
+        uint8_t m_unused[2];
+        int32_t m_generatedID;
+    };
+    static_assert(sizeof(CharBaseInfoRec) == 0x8);
+    static_assert(offsetof(CharBaseInfoRec, m_raceID) == 0x0);
+    static_assert(offsetof(CharBaseInfoRec, m_classID) == 0x1);
+    static_assert(offsetof(CharBaseInfoRec, m_unused) == 0x2);
+    static_assert(offsetof(CharBaseInfoRec, m_generatedID) == 0x4);
+}

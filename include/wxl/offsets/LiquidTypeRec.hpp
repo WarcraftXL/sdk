@@ -16,9 +16,69 @@ namespace wxl::offsets::LiquidTypeRec
 namespace wxl::offsets::LiquidTypeRec::fields
 {
     inline constexpr size_t kSize = 0xB4;
-    inline constexpr size_t m_maxDarkenDepth = 0x18;
-    inline constexpr size_t m_fogDarkenIntensity = 0x1C;
-    inline constexpr size_t m_ambDarkenIntensity = 0x20;
-    inline constexpr size_t m_dirDarkenIntensity = 0x24;
-    inline constexpr size_t m_materialID = 0x38;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_name = 0x4; // ptr
+    inline constexpr size_t m_flags = 0x8; // i32
+    inline constexpr size_t m_basicType = 0xC; // i32
+    inline constexpr size_t m_soundID = 0x10; // i32
+    inline constexpr size_t m_spellID = 0x14; // i32
+    inline constexpr size_t m_maxDarkenDepth = 0x18; // f32
+    inline constexpr size_t m_fogDarkenIntensity = 0x1C; // f32
+    inline constexpr size_t m_ambDarkenIntensity = 0x20; // f32
+    inline constexpr size_t m_dirDarkenIntensity = 0x24; // f32
+    inline constexpr size_t m_lightID = 0x28; // i32
+    inline constexpr size_t m_particleScale = 0x2C; // f32
+    inline constexpr size_t m_particleMovement = 0x30; // i32
+    inline constexpr size_t m_particleTexSlots = 0x34; // i32
+    inline constexpr size_t m_materialID = 0x38; // i32
+    inline constexpr size_t m_texture = 0x3C; // ptr[6]
+    inline constexpr size_t m_color = 0x54; // u32[2]
+    inline constexpr size_t m_float = 0x5C; // f32[18]
+    inline constexpr size_t m_int = 0xA4; // i32[4]
+}
+
+namespace wxl::offsets::layout
+{
+    struct LiquidTypeRec
+    {
+        int32_t m_id;
+        void* m_name;
+        int32_t m_flags;
+        int32_t m_basicType;
+        int32_t m_soundID;
+        int32_t m_spellID;
+        float m_maxDarkenDepth;
+        float m_fogDarkenIntensity;
+        float m_ambDarkenIntensity;
+        float m_dirDarkenIntensity;
+        int32_t m_lightID;
+        float m_particleScale;
+        int32_t m_particleMovement;
+        int32_t m_particleTexSlots;
+        int32_t m_materialID;
+        void* m_texture[6];
+        uint32_t m_color[2];
+        float m_float[18];
+        int32_t m_int[4];
+    };
+    static_assert(sizeof(LiquidTypeRec) == 0xB4);
+    static_assert(offsetof(LiquidTypeRec, m_id) == 0x0);
+    static_assert(offsetof(LiquidTypeRec, m_name) == 0x4);
+    static_assert(offsetof(LiquidTypeRec, m_flags) == 0x8);
+    static_assert(offsetof(LiquidTypeRec, m_basicType) == 0xC);
+    static_assert(offsetof(LiquidTypeRec, m_soundID) == 0x10);
+    static_assert(offsetof(LiquidTypeRec, m_spellID) == 0x14);
+    static_assert(offsetof(LiquidTypeRec, m_maxDarkenDepth) == 0x18);
+    static_assert(offsetof(LiquidTypeRec, m_fogDarkenIntensity) == 0x1C);
+    static_assert(offsetof(LiquidTypeRec, m_ambDarkenIntensity) == 0x20);
+    static_assert(offsetof(LiquidTypeRec, m_dirDarkenIntensity) == 0x24);
+    static_assert(offsetof(LiquidTypeRec, m_lightID) == 0x28);
+    static_assert(offsetof(LiquidTypeRec, m_particleScale) == 0x2C);
+    static_assert(offsetof(LiquidTypeRec, m_particleMovement) == 0x30);
+    static_assert(offsetof(LiquidTypeRec, m_particleTexSlots) == 0x34);
+    static_assert(offsetof(LiquidTypeRec, m_materialID) == 0x38);
+    static_assert(offsetof(LiquidTypeRec, m_texture) == 0x3C);
+    static_assert(offsetof(LiquidTypeRec, m_color) == 0x54);
+    static_assert(offsetof(LiquidTypeRec, m_float) == 0x5C);
+    static_assert(offsetof(LiquidTypeRec, m_int) == 0xA4);
 }

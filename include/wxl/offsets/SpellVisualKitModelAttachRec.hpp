@@ -9,3 +9,40 @@ namespace wxl::offsets::SpellVisualKitModelAttachRec
 {
     inline constexpr uintptr_t GetFilename = 0x008B93D0;
 }
+
+namespace wxl::offsets::SpellVisualKitModelAttachRec::fields
+{
+    inline constexpr size_t kSize = 0x28;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_parentSpellVisualKitID = 0x4; // i32
+    inline constexpr size_t m_spellVisualEffectNameID = 0x8; // i32
+    inline constexpr size_t m_attachmentID = 0xC; // i32
+    inline constexpr size_t m_offset = 0x10; // f32[3]
+    inline constexpr size_t m_yaw = 0x1C; // f32
+    inline constexpr size_t m_pitch = 0x20; // f32
+    inline constexpr size_t m_roll = 0x24; // f32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellVisualKitModelAttachRec
+    {
+        int32_t m_id;
+        int32_t m_parentSpellVisualKitID;
+        int32_t m_spellVisualEffectNameID;
+        int32_t m_attachmentID;
+        float m_offset[3];
+        float m_yaw;
+        float m_pitch;
+        float m_roll;
+    };
+    static_assert(sizeof(SpellVisualKitModelAttachRec) == 0x28);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_id) == 0x0);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_parentSpellVisualKitID) == 0x4);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_spellVisualEffectNameID) == 0x8);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_attachmentID) == 0xC);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_offset) == 0x10);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_yaw) == 0x1C);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_pitch) == 0x20);
+    static_assert(offsetof(SpellVisualKitModelAttachRec, m_roll) == 0x24);
+}

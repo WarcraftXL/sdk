@@ -9,3 +9,25 @@ namespace wxl::offsets::LightSkyboxRec
 {
     inline constexpr uintptr_t GetFilename = 0x008BDFC0;
 }
+
+namespace wxl::offsets::LightSkyboxRec::fields
+{
+    inline constexpr size_t kSize = 0xC;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_name = 0x4; // ptr
+    inline constexpr size_t m_flags = 0x8; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct LightSkyboxRec
+    {
+        int32_t m_id;
+        void* m_name;
+        int32_t m_flags;
+    };
+    static_assert(sizeof(LightSkyboxRec) == 0xC);
+    static_assert(offsetof(LightSkyboxRec, m_id) == 0x0);
+    static_assert(offsetof(LightSkyboxRec, m_name) == 0x4);
+    static_assert(offsetof(LightSkyboxRec, m_flags) == 0x8);
+}

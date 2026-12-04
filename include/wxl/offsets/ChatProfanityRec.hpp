@@ -10,3 +10,13 @@ namespace wxl::offsets::ChatProfanityRec
     inline constexpr uintptr_t GetFilename = 0x008ABA90;
     inline constexpr uintptr_t Read = 0x008BCB60;
 }
+
+namespace wxl::offsets::GroundEffectDoodadRec
+{
+    inline constexpr uintptr_t Read = 0x008BCB60; // folded with ChatProfanityRec::Read
+}
+
+namespace wxl::offsets::LightSkyboxRec
+{
+    inline constexpr uintptr_t Read = 0x008BCB60; // folded with ChatProfanityRec::Read
+}

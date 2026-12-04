@@ -10,3 +10,8 @@ namespace wxl::offsets::AttackAnimKitsRec
     inline constexpr uintptr_t GetFilename = 0x008AA0F0;
     inline constexpr uintptr_t Read = 0x008B8BA0;
 }
+
+namespace wxl::offsets::FootstepTerrainLookupRec
+{
+    inline constexpr uintptr_t Read = 0x008B8BA0; // folded with AttackAnimKitsRec::Read
+}

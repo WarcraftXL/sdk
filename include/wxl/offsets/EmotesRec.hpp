@@ -9,3 +9,37 @@ namespace wxl::offsets::EmotesRec
 {
     inline constexpr uintptr_t GetFilename = 0x008AEDC0;
 }
+
+namespace wxl::offsets::EmotesRec::fields
+{
+    inline constexpr size_t kSize = 0x1C;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_emoteSlashCommand = 0x4; // ptr
+    inline constexpr size_t m_animID = 0x8; // i32
+    inline constexpr size_t m_emoteFlags = 0xC; // i32
+    inline constexpr size_t m_emoteSpecProc = 0x10; // i32
+    inline constexpr size_t m_emoteSpecProcParam = 0x14; // i32
+    inline constexpr size_t m_eventSoundID = 0x18; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct EmotesRec
+    {
+        int32_t m_id;
+        void* m_emoteSlashCommand;
+        int32_t m_animID;
+        int32_t m_emoteFlags;
+        int32_t m_emoteSpecProc;
+        int32_t m_emoteSpecProcParam;
+        int32_t m_eventSoundID;
+    };
+    static_assert(sizeof(EmotesRec) == 0x1C);
+    static_assert(offsetof(EmotesRec, m_id) == 0x0);
+    static_assert(offsetof(EmotesRec, m_emoteSlashCommand) == 0x4);
+    static_assert(offsetof(EmotesRec, m_animID) == 0x8);
+    static_assert(offsetof(EmotesRec, m_emoteFlags) == 0xC);
+    static_assert(offsetof(EmotesRec, m_emoteSpecProc) == 0x10);
+    static_assert(offsetof(EmotesRec, m_emoteSpecProcParam) == 0x14);
+    static_assert(offsetof(EmotesRec, m_eventSoundID) == 0x18);
+}

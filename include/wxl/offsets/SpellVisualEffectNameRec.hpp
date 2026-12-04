@@ -10,3 +10,37 @@ namespace wxl::offsets::SpellVisualEffectNameRec
     inline constexpr uintptr_t GetFilename = 0x008B8FD0;
     inline constexpr uintptr_t Read = 0x008B8FE0;
 }
+
+namespace wxl::offsets::SpellVisualEffectNameRec::fields
+{
+    inline constexpr size_t kSize = 0x1C;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_name = 0x4; // ptr
+    inline constexpr size_t m_fileName = 0x8; // ptr
+    inline constexpr size_t m_areaEffectSize = 0xC; // f32
+    inline constexpr size_t m_scale = 0x10; // f32
+    inline constexpr size_t m_minAllowedScale = 0x14; // f32
+    inline constexpr size_t m_maxAllowedScale = 0x18; // f32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellVisualEffectNameRec
+    {
+        int32_t m_id;
+        void* m_name;
+        void* m_fileName;
+        float m_areaEffectSize;
+        float m_scale;
+        float m_minAllowedScale;
+        float m_maxAllowedScale;
+    };
+    static_assert(sizeof(SpellVisualEffectNameRec) == 0x1C);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_id) == 0x0);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_name) == 0x4);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_fileName) == 0x8);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_areaEffectSize) == 0xC);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_scale) == 0x10);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_minAllowedScale) == 0x14);
+    static_assert(offsetof(SpellVisualEffectNameRec, m_maxAllowedScale) == 0x18);
+}

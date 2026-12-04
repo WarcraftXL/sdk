@@ -10,3 +10,52 @@ namespace wxl::offsets::SoundEntriesRec
     inline constexpr uintptr_t GetFilename = 0x008B69B0;
     inline constexpr uintptr_t Read = 0x008B69C0;
 }
+
+namespace wxl::offsets::SoundEntriesRec::fields
+{
+    inline constexpr size_t kSize = 0x78;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_soundType = 0x4; // i32
+    inline constexpr size_t m_name = 0x8; // ptr
+    inline constexpr size_t m_file = 0xC; // ptr[10]
+    inline constexpr size_t m_freq = 0x34; // i32[10]
+    inline constexpr size_t m_directoryBase = 0x5C; // ptr
+    inline constexpr size_t m_volumeFloat = 0x60; // f32
+    inline constexpr size_t m_flags = 0x64; // u32
+    inline constexpr size_t m_minDistance = 0x68; // f32
+    inline constexpr size_t m_distanceCutoff = 0x6C; // f32
+    inline constexpr size_t m_eaxdef = 0x70; // i32
+    inline constexpr size_t m_soundEntriesAdvancedID = 0x74; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SoundEntriesRec
+    {
+        int32_t m_id;
+        int32_t m_soundType;
+        void* m_name;
+        void* m_file[10];
+        int32_t m_freq[10];
+        void* m_directoryBase;
+        float m_volumeFloat;
+        uint32_t m_flags;
+        float m_minDistance;
+        float m_distanceCutoff;
+        int32_t m_eaxdef;
+        int32_t m_soundEntriesAdvancedID;
+    };
+    static_assert(sizeof(SoundEntriesRec) == 0x78);
+    static_assert(offsetof(SoundEntriesRec, m_id) == 0x0);
+    static_assert(offsetof(SoundEntriesRec, m_soundType) == 0x4);
+    static_assert(offsetof(SoundEntriesRec, m_name) == 0x8);
+    static_assert(offsetof(SoundEntriesRec, m_file) == 0xC);
+    static_assert(offsetof(SoundEntriesRec, m_freq) == 0x34);
+    static_assert(offsetof(SoundEntriesRec, m_directoryBase) == 0x5C);
+    static_assert(offsetof(SoundEntriesRec, m_volumeFloat) == 0x60);
+    static_assert(offsetof(SoundEntriesRec, m_flags) == 0x64);
+    static_assert(offsetof(SoundEntriesRec, m_minDistance) == 0x68);
+    static_assert(offsetof(SoundEntriesRec, m_distanceCutoff) == 0x6C);
+    static_assert(offsetof(SoundEntriesRec, m_eaxdef) == 0x70);
+    static_assert(offsetof(SoundEntriesRec, m_soundEntriesAdvancedID) == 0x74);
+}

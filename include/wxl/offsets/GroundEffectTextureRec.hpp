@@ -10,3 +10,31 @@ namespace wxl::offsets::GroundEffectTextureRec
     inline constexpr uintptr_t GetFilename = 0x008AFEC0;
     using GetFilenameFn = const char*(__cdecl*)();
 }
+
+namespace wxl::offsets::GroundEffectTextureRec::fields
+{
+    inline constexpr size_t kSize = 0x2C;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_doodadID = 0x4; // i32[4]
+    inline constexpr size_t m_doodadWeight = 0x14; // i32[4]
+    inline constexpr size_t m_density = 0x24; // i32
+    inline constexpr size_t m_sound = 0x28; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct GroundEffectTextureRec
+    {
+        int32_t m_id;
+        int32_t m_doodadID[4];
+        int32_t m_doodadWeight[4];
+        int32_t m_density;
+        int32_t m_sound;
+    };
+    static_assert(sizeof(GroundEffectTextureRec) == 0x2C);
+    static_assert(offsetof(GroundEffectTextureRec, m_id) == 0x0);
+    static_assert(offsetof(GroundEffectTextureRec, m_doodadID) == 0x4);
+    static_assert(offsetof(GroundEffectTextureRec, m_doodadWeight) == 0x14);
+    static_assert(offsetof(GroundEffectTextureRec, m_density) == 0x24);
+    static_assert(offsetof(GroundEffectTextureRec, m_sound) == 0x28);
+}

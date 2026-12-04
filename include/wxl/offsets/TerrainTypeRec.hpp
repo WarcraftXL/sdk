@@ -10,3 +10,37 @@ namespace wxl::offsets::TerrainTypeRec
     inline constexpr uintptr_t GetFilename = 0x008BA1A0;
     inline constexpr uintptr_t Read = 0x008BA1B0;
 }
+
+namespace wxl::offsets::TerrainTypeRec::fields
+{
+    inline constexpr size_t kSize = 0x1C;
+    inline constexpr size_t m_terrainID = 0x0; // i32
+    inline constexpr size_t m_terrainDesc = 0x4; // ptr
+    inline constexpr size_t m_footstepSprayRun = 0x8; // i32
+    inline constexpr size_t m_footstepSprayWalk = 0xC; // i32
+    inline constexpr size_t m_soundID = 0x10; // i32
+    inline constexpr size_t m_flags = 0x14; // i32
+    inline constexpr size_t m_generatedID = 0x18; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct TerrainTypeRec
+    {
+        int32_t m_terrainID;
+        void* m_terrainDesc;
+        int32_t m_footstepSprayRun;
+        int32_t m_footstepSprayWalk;
+        int32_t m_soundID;
+        int32_t m_flags;
+        int32_t m_generatedID;
+    };
+    static_assert(sizeof(TerrainTypeRec) == 0x1C);
+    static_assert(offsetof(TerrainTypeRec, m_terrainID) == 0x0);
+    static_assert(offsetof(TerrainTypeRec, m_terrainDesc) == 0x4);
+    static_assert(offsetof(TerrainTypeRec, m_footstepSprayRun) == 0x8);
+    static_assert(offsetof(TerrainTypeRec, m_footstepSprayWalk) == 0xC);
+    static_assert(offsetof(TerrainTypeRec, m_soundID) == 0x10);
+    static_assert(offsetof(TerrainTypeRec, m_flags) == 0x14);
+    static_assert(offsetof(TerrainTypeRec, m_generatedID) == 0x18);
+}

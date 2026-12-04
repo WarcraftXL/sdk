@@ -10,3 +10,100 @@ namespace wxl::offsets::SpellVisualRec
     inline constexpr uintptr_t GetFilename = 0x008B93E0;
     inline constexpr uintptr_t Read = 0x008B93F0;
 }
+
+namespace wxl::offsets::SpellVisualRec::fields
+{
+    inline constexpr size_t kSize = 0x80;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_precastKit = 0x4; // i32
+    inline constexpr size_t m_castKit = 0x8; // i32
+    inline constexpr size_t m_impactKit = 0xC; // i32
+    inline constexpr size_t m_stateKit = 0x10; // i32
+    inline constexpr size_t m_stateDoneKit = 0x14; // i32
+    inline constexpr size_t m_channelKit = 0x18; // i32
+    inline constexpr size_t m_hasMissile = 0x1C; // i32
+    inline constexpr size_t m_missileModel = 0x20; // i32
+    inline constexpr size_t m_missilePathType = 0x24; // i32
+    inline constexpr size_t m_missileDestinationAttachment = 0x28; // i32
+    inline constexpr size_t m_missileSound = 0x2C; // i32
+    inline constexpr size_t m_animEventSoundID = 0x30; // i32
+    inline constexpr size_t m_flags = 0x34; // i32
+    inline constexpr size_t m_casterImpactKit = 0x38; // i32
+    inline constexpr size_t m_targetImpactKit = 0x3C; // i32
+    inline constexpr size_t m_missileAttachment = 0x40; // i32
+    inline constexpr size_t m_missileFollowGroundHeight = 0x44; // i32
+    inline constexpr size_t m_missileFollowGroundDropSpeed = 0x48; // i32
+    inline constexpr size_t m_missileFollowGroundApproach = 0x4C; // i32
+    inline constexpr size_t m_missileFollowGroundFlags = 0x50; // i32
+    inline constexpr size_t m_missileMotion = 0x54; // i32
+    inline constexpr size_t m_missileTargetingKit = 0x58; // i32
+    inline constexpr size_t m_instantAreaKit = 0x5C; // i32
+    inline constexpr size_t m_impactAreaKit = 0x60; // i32
+    inline constexpr size_t m_persistentAreaKit = 0x64; // i32
+    inline constexpr size_t m_missileCastOffset = 0x68; // f32[3]
+    inline constexpr size_t m_missileImpactOffset = 0x74; // f32[3]
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellVisualRec
+    {
+        int32_t m_id;
+        int32_t m_precastKit;
+        int32_t m_castKit;
+        int32_t m_impactKit;
+        int32_t m_stateKit;
+        int32_t m_stateDoneKit;
+        int32_t m_channelKit;
+        int32_t m_hasMissile;
+        int32_t m_missileModel;
+        int32_t m_missilePathType;
+        int32_t m_missileDestinationAttachment;
+        int32_t m_missileSound;
+        int32_t m_animEventSoundID;
+        int32_t m_flags;
+        int32_t m_casterImpactKit;
+        int32_t m_targetImpactKit;
+        int32_t m_missileAttachment;
+        int32_t m_missileFollowGroundHeight;
+        int32_t m_missileFollowGroundDropSpeed;
+        int32_t m_missileFollowGroundApproach;
+        int32_t m_missileFollowGroundFlags;
+        int32_t m_missileMotion;
+        int32_t m_missileTargetingKit;
+        int32_t m_instantAreaKit;
+        int32_t m_impactAreaKit;
+        int32_t m_persistentAreaKit;
+        float m_missileCastOffset[3];
+        float m_missileImpactOffset[3];
+    };
+    static_assert(sizeof(SpellVisualRec) == 0x80);
+    static_assert(offsetof(SpellVisualRec, m_id) == 0x0);
+    static_assert(offsetof(SpellVisualRec, m_precastKit) == 0x4);
+    static_assert(offsetof(SpellVisualRec, m_castKit) == 0x8);
+    static_assert(offsetof(SpellVisualRec, m_impactKit) == 0xC);
+    static_assert(offsetof(SpellVisualRec, m_stateKit) == 0x10);
+    static_assert(offsetof(SpellVisualRec, m_stateDoneKit) == 0x14);
+    static_assert(offsetof(SpellVisualRec, m_channelKit) == 0x18);
+    static_assert(offsetof(SpellVisualRec, m_hasMissile) == 0x1C);
+    static_assert(offsetof(SpellVisualRec, m_missileModel) == 0x20);
+    static_assert(offsetof(SpellVisualRec, m_missilePathType) == 0x24);
+    static_assert(offsetof(SpellVisualRec, m_missileDestinationAttachment) == 0x28);
+    static_assert(offsetof(SpellVisualRec, m_missileSound) == 0x2C);
+    static_assert(offsetof(SpellVisualRec, m_animEventSoundID) == 0x30);
+    static_assert(offsetof(SpellVisualRec, m_flags) == 0x34);
+    static_assert(offsetof(SpellVisualRec, m_casterImpactKit) == 0x38);
+    static_assert(offsetof(SpellVisualRec, m_targetImpactKit) == 0x3C);
+    static_assert(offsetof(SpellVisualRec, m_missileAttachment) == 0x40);
+    static_assert(offsetof(SpellVisualRec, m_missileFollowGroundHeight) == 0x44);
+    static_assert(offsetof(SpellVisualRec, m_missileFollowGroundDropSpeed) == 0x48);
+    static_assert(offsetof(SpellVisualRec, m_missileFollowGroundApproach) == 0x4C);
+    static_assert(offsetof(SpellVisualRec, m_missileFollowGroundFlags) == 0x50);
+    static_assert(offsetof(SpellVisualRec, m_missileMotion) == 0x54);
+    static_assert(offsetof(SpellVisualRec, m_missileTargetingKit) == 0x58);
+    static_assert(offsetof(SpellVisualRec, m_instantAreaKit) == 0x5C);
+    static_assert(offsetof(SpellVisualRec, m_impactAreaKit) == 0x60);
+    static_assert(offsetof(SpellVisualRec, m_persistentAreaKit) == 0x64);
+    static_assert(offsetof(SpellVisualRec, m_missileCastOffset) == 0x68);
+    static_assert(offsetof(SpellVisualRec, m_missileImpactOffset) == 0x74);
+}

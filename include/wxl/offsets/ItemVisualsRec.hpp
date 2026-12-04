@@ -10,3 +10,22 @@ namespace wxl::offsets::ItemVisualsRec
     inline constexpr uintptr_t GetFilename = 0x008B1940;
     inline constexpr uintptr_t Read = 0x008B1950;
 }
+
+namespace wxl::offsets::ItemVisualsRec::fields
+{
+    inline constexpr size_t kSize = 0x18;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_slot = 0x4; // i32[5]
+}
+
+namespace wxl::offsets::layout
+{
+    struct ItemVisualsRec
+    {
+        int32_t m_id;
+        int32_t m_slot[5];
+    };
+    static_assert(sizeof(ItemVisualsRec) == 0x18);
+    static_assert(offsetof(ItemVisualsRec, m_id) == 0x0);
+    static_assert(offsetof(ItemVisualsRec, m_slot) == 0x4);
+}

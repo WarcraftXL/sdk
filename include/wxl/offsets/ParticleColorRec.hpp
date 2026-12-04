@@ -10,3 +10,28 @@ namespace wxl::offsets::ParticleColorRec
     inline constexpr uintptr_t GetFilename = 0x008B4D70;
     inline constexpr uintptr_t Read = 0x008B4D80;
 }
+
+namespace wxl::offsets::ParticleColorRec::fields
+{
+    inline constexpr size_t kSize = 0x28;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_start = 0x4; // u32[3]
+    inline constexpr size_t m_mid = 0x10; // u32[3]
+    inline constexpr size_t m_end = 0x1C; // u32[3]
+}
+
+namespace wxl::offsets::layout
+{
+    struct ParticleColorRec
+    {
+        int32_t m_id;
+        uint32_t m_start[3];
+        uint32_t m_mid[3];
+        uint32_t m_end[3];
+    };
+    static_assert(sizeof(ParticleColorRec) == 0x28);
+    static_assert(offsetof(ParticleColorRec, m_id) == 0x0);
+    static_assert(offsetof(ParticleColorRec, m_start) == 0x4);
+    static_assert(offsetof(ParticleColorRec, m_mid) == 0x10);
+    static_assert(offsetof(ParticleColorRec, m_end) == 0x1C);
+}

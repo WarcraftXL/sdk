@@ -14,5 +14,54 @@ namespace wxl::offsets::CreatureDisplayInfoRec
 namespace wxl::offsets::CreatureDisplayInfoRec::fields
 {
     inline constexpr size_t kSize = 0x40;
-    inline constexpr size_t m_modelID = 0x4;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_modelID = 0x4; // i32
+    inline constexpr size_t m_soundID = 0x8; // i32
+    inline constexpr size_t m_extendedDisplayInfoID = 0xC; // i32
+    inline constexpr size_t m_creatureModelScale = 0x10; // f32
+    inline constexpr size_t m_creatureModelAlpha = 0x14; // i32
+    inline constexpr size_t m_textureVariation = 0x18; // ptr[3]
+    inline constexpr size_t m_portraitTextureName = 0x24; // ptr
+    inline constexpr size_t m_sizeClass = 0x28; // i32
+    inline constexpr size_t m_bloodID = 0x2C; // i32
+    inline constexpr size_t m_npcsoundID = 0x30; // i32
+    inline constexpr size_t m_particleColorID = 0x34; // i32
+    inline constexpr size_t m_creatureGeosetData = 0x38; // i32
+    inline constexpr size_t m_objectEffectPackageID = 0x3C; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct CreatureDisplayInfoRec
+    {
+        int32_t m_id;
+        int32_t m_modelID;
+        int32_t m_soundID;
+        int32_t m_extendedDisplayInfoID;
+        float m_creatureModelScale;
+        int32_t m_creatureModelAlpha;
+        void* m_textureVariation[3];
+        void* m_portraitTextureName;
+        int32_t m_sizeClass;
+        int32_t m_bloodID;
+        int32_t m_npcsoundID;
+        int32_t m_particleColorID;
+        int32_t m_creatureGeosetData;
+        int32_t m_objectEffectPackageID;
+    };
+    static_assert(sizeof(CreatureDisplayInfoRec) == 0x40);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_id) == 0x0);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_modelID) == 0x4);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_soundID) == 0x8);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_extendedDisplayInfoID) == 0xC);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_creatureModelScale) == 0x10);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_creatureModelAlpha) == 0x14);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_textureVariation) == 0x18);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_portraitTextureName) == 0x24);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_sizeClass) == 0x28);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_bloodID) == 0x2C);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_npcsoundID) == 0x30);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_particleColorID) == 0x34);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_creatureGeosetData) == 0x38);
+    static_assert(offsetof(CreatureDisplayInfoRec, m_objectEffectPackageID) == 0x3C);
 }

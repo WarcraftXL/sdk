@@ -10,3 +10,25 @@ namespace wxl::offsets::LiquidMaterialRec
     inline constexpr uintptr_t GetFilename = 0x008B2A90;
     using GetFilenameFn = const char*(__cdecl*)();
 }
+
+namespace wxl::offsets::LiquidMaterialRec::fields
+{
+    inline constexpr size_t kSize = 0xC;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_lvf = 0x4; // i32
+    inline constexpr size_t m_flags = 0x8; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct LiquidMaterialRec
+    {
+        int32_t m_id;
+        int32_t m_lvf;
+        int32_t m_flags;
+    };
+    static_assert(sizeof(LiquidMaterialRec) == 0xC);
+    static_assert(offsetof(LiquidMaterialRec, m_id) == 0x0);
+    static_assert(offsetof(LiquidMaterialRec, m_lvf) == 0x4);
+    static_assert(offsetof(LiquidMaterialRec, m_flags) == 0x8);
+}

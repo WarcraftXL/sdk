@@ -10,3 +10,79 @@ namespace wxl::offsets::SpellVisualKitRec
     inline constexpr uintptr_t GetFilename = 0x008B9110;
     inline constexpr uintptr_t Read = 0x008B9120;
 }
+
+namespace wxl::offsets::SpellVisualKitRec::fields
+{
+    inline constexpr size_t kSize = 0x98;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_startAnimID = 0x4; // i32
+    inline constexpr size_t m_animID = 0x8; // i32
+    inline constexpr size_t m_headEffect = 0xC; // i32
+    inline constexpr size_t m_chestEffect = 0x10; // i32
+    inline constexpr size_t m_baseEffect = 0x14; // i32
+    inline constexpr size_t m_leftHandEffect = 0x18; // i32
+    inline constexpr size_t m_rightHandEffect = 0x1C; // i32
+    inline constexpr size_t m_breathEffect = 0x20; // i32
+    inline constexpr size_t m_leftWeaponEffect = 0x24; // i32
+    inline constexpr size_t m_rightWeaponEffect = 0x28; // i32
+    inline constexpr size_t m_specialEffect = 0x2C; // i32[3]
+    inline constexpr size_t m_worldEffect = 0x38; // i32
+    inline constexpr size_t m_soundID = 0x3C; // i32
+    inline constexpr size_t m_shakeID = 0x40; // i32
+    inline constexpr size_t m_charProc = 0x44; // i32[4]
+    inline constexpr size_t m_charParamZero = 0x54; // f32[4]
+    inline constexpr size_t m_charParamOne = 0x64; // f32[4]
+    inline constexpr size_t m_charParamTwo = 0x74; // f32[4]
+    inline constexpr size_t m_charParamThree = 0x84; // f32[4]
+    inline constexpr size_t m_flags = 0x94; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellVisualKitRec
+    {
+        int32_t m_id;
+        int32_t m_startAnimID;
+        int32_t m_animID;
+        int32_t m_headEffect;
+        int32_t m_chestEffect;
+        int32_t m_baseEffect;
+        int32_t m_leftHandEffect;
+        int32_t m_rightHandEffect;
+        int32_t m_breathEffect;
+        int32_t m_leftWeaponEffect;
+        int32_t m_rightWeaponEffect;
+        int32_t m_specialEffect[3];
+        int32_t m_worldEffect;
+        int32_t m_soundID;
+        int32_t m_shakeID;
+        int32_t m_charProc[4];
+        float m_charParamZero[4];
+        float m_charParamOne[4];
+        float m_charParamTwo[4];
+        float m_charParamThree[4];
+        int32_t m_flags;
+    };
+    static_assert(sizeof(SpellVisualKitRec) == 0x98);
+    static_assert(offsetof(SpellVisualKitRec, m_id) == 0x0);
+    static_assert(offsetof(SpellVisualKitRec, m_startAnimID) == 0x4);
+    static_assert(offsetof(SpellVisualKitRec, m_animID) == 0x8);
+    static_assert(offsetof(SpellVisualKitRec, m_headEffect) == 0xC);
+    static_assert(offsetof(SpellVisualKitRec, m_chestEffect) == 0x10);
+    static_assert(offsetof(SpellVisualKitRec, m_baseEffect) == 0x14);
+    static_assert(offsetof(SpellVisualKitRec, m_leftHandEffect) == 0x18);
+    static_assert(offsetof(SpellVisualKitRec, m_rightHandEffect) == 0x1C);
+    static_assert(offsetof(SpellVisualKitRec, m_breathEffect) == 0x20);
+    static_assert(offsetof(SpellVisualKitRec, m_leftWeaponEffect) == 0x24);
+    static_assert(offsetof(SpellVisualKitRec, m_rightWeaponEffect) == 0x28);
+    static_assert(offsetof(SpellVisualKitRec, m_specialEffect) == 0x2C);
+    static_assert(offsetof(SpellVisualKitRec, m_worldEffect) == 0x38);
+    static_assert(offsetof(SpellVisualKitRec, m_soundID) == 0x3C);
+    static_assert(offsetof(SpellVisualKitRec, m_shakeID) == 0x40);
+    static_assert(offsetof(SpellVisualKitRec, m_charProc) == 0x44);
+    static_assert(offsetof(SpellVisualKitRec, m_charParamZero) == 0x54);
+    static_assert(offsetof(SpellVisualKitRec, m_charParamOne) == 0x64);
+    static_assert(offsetof(SpellVisualKitRec, m_charParamTwo) == 0x74);
+    static_assert(offsetof(SpellVisualKitRec, m_charParamThree) == 0x84);
+    static_assert(offsetof(SpellVisualKitRec, m_flags) == 0x94);
+}

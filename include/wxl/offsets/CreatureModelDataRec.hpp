@@ -14,5 +14,96 @@ namespace wxl::offsets::CreatureModelDataRec
 namespace wxl::offsets::CreatureModelDataRec::fields
 {
     inline constexpr size_t kSize = 0x70;
-    inline constexpr size_t m_modelName = 0x8;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_flags = 0x4; // i32
+    inline constexpr size_t m_modelName = 0x8; // ptr
+    inline constexpr size_t m_sizeClass = 0xC; // i32
+    inline constexpr size_t m_modelScale = 0x10; // f32
+    inline constexpr size_t m_bloodID = 0x14; // i32
+    inline constexpr size_t m_footprintTextureID = 0x18; // i32
+    inline constexpr size_t m_footprintTextureLength = 0x1C; // f32
+    inline constexpr size_t m_footprintTextureWidth = 0x20; // f32
+    inline constexpr size_t m_footprintParticleScale = 0x24; // f32
+    inline constexpr size_t m_foleyMaterialID = 0x28; // i32
+    inline constexpr size_t m_footstepShakeSize = 0x2C; // i32
+    inline constexpr size_t m_deathThudShakeSize = 0x30; // i32
+    inline constexpr size_t m_soundID = 0x34; // i32
+    inline constexpr size_t m_collisionWidth = 0x38; // f32
+    inline constexpr size_t m_collisionHeight = 0x3C; // f32
+    inline constexpr size_t m_mountHeight = 0x40; // f32
+    inline constexpr size_t m_geoBoxMinX = 0x44; // f32
+    inline constexpr size_t m_geoBoxMinY = 0x48; // f32
+    inline constexpr size_t m_geoBoxMinZ = 0x4C; // f32
+    inline constexpr size_t m_geoBoxMaxX = 0x50; // f32
+    inline constexpr size_t m_geoBoxMaxY = 0x54; // f32
+    inline constexpr size_t m_geoBoxMaxZ = 0x58; // f32
+    inline constexpr size_t m_worldEffectScale = 0x5C; // f32
+    inline constexpr size_t m_attachedEffectScale = 0x60; // f32
+    inline constexpr size_t m_missileCollisionRadius = 0x64; // f32
+    inline constexpr size_t m_missileCollisionPush = 0x68; // f32
+    inline constexpr size_t m_missileCollisionRaise = 0x6C; // f32
+}
+
+namespace wxl::offsets::layout
+{
+    struct CreatureModelDataRec
+    {
+        int32_t m_id;
+        int32_t m_flags;
+        void* m_modelName;
+        int32_t m_sizeClass;
+        float m_modelScale;
+        int32_t m_bloodID;
+        int32_t m_footprintTextureID;
+        float m_footprintTextureLength;
+        float m_footprintTextureWidth;
+        float m_footprintParticleScale;
+        int32_t m_foleyMaterialID;
+        int32_t m_footstepShakeSize;
+        int32_t m_deathThudShakeSize;
+        int32_t m_soundID;
+        float m_collisionWidth;
+        float m_collisionHeight;
+        float m_mountHeight;
+        float m_geoBoxMinX;
+        float m_geoBoxMinY;
+        float m_geoBoxMinZ;
+        float m_geoBoxMaxX;
+        float m_geoBoxMaxY;
+        float m_geoBoxMaxZ;
+        float m_worldEffectScale;
+        float m_attachedEffectScale;
+        float m_missileCollisionRadius;
+        float m_missileCollisionPush;
+        float m_missileCollisionRaise;
+    };
+    static_assert(sizeof(CreatureModelDataRec) == 0x70);
+    static_assert(offsetof(CreatureModelDataRec, m_id) == 0x0);
+    static_assert(offsetof(CreatureModelDataRec, m_flags) == 0x4);
+    static_assert(offsetof(CreatureModelDataRec, m_modelName) == 0x8);
+    static_assert(offsetof(CreatureModelDataRec, m_sizeClass) == 0xC);
+    static_assert(offsetof(CreatureModelDataRec, m_modelScale) == 0x10);
+    static_assert(offsetof(CreatureModelDataRec, m_bloodID) == 0x14);
+    static_assert(offsetof(CreatureModelDataRec, m_footprintTextureID) == 0x18);
+    static_assert(offsetof(CreatureModelDataRec, m_footprintTextureLength) == 0x1C);
+    static_assert(offsetof(CreatureModelDataRec, m_footprintTextureWidth) == 0x20);
+    static_assert(offsetof(CreatureModelDataRec, m_footprintParticleScale) == 0x24);
+    static_assert(offsetof(CreatureModelDataRec, m_foleyMaterialID) == 0x28);
+    static_assert(offsetof(CreatureModelDataRec, m_footstepShakeSize) == 0x2C);
+    static_assert(offsetof(CreatureModelDataRec, m_deathThudShakeSize) == 0x30);
+    static_assert(offsetof(CreatureModelDataRec, m_soundID) == 0x34);
+    static_assert(offsetof(CreatureModelDataRec, m_collisionWidth) == 0x38);
+    static_assert(offsetof(CreatureModelDataRec, m_collisionHeight) == 0x3C);
+    static_assert(offsetof(CreatureModelDataRec, m_mountHeight) == 0x40);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMinX) == 0x44);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMinY) == 0x48);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMinZ) == 0x4C);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMaxX) == 0x50);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMaxY) == 0x54);
+    static_assert(offsetof(CreatureModelDataRec, m_geoBoxMaxZ) == 0x58);
+    static_assert(offsetof(CreatureModelDataRec, m_worldEffectScale) == 0x5C);
+    static_assert(offsetof(CreatureModelDataRec, m_attachedEffectScale) == 0x60);
+    static_assert(offsetof(CreatureModelDataRec, m_missileCollisionRadius) == 0x64);
+    static_assert(offsetof(CreatureModelDataRec, m_missileCollisionPush) == 0x68);
+    static_assert(offsetof(CreatureModelDataRec, m_missileCollisionRaise) == 0x6C);
 }

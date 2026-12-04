@@ -10,3 +10,22 @@ namespace wxl::offsets::SoundAmbienceRec
     inline constexpr uintptr_t GetFilename = 0x008B67C0;
     inline constexpr uintptr_t Read = 0x008B67D0;
 }
+
+namespace wxl::offsets::SoundAmbienceRec::fields
+{
+    inline constexpr size_t kSize = 0xC;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_ambienceID = 0x4; // i32[2]
+}
+
+namespace wxl::offsets::layout
+{
+    struct SoundAmbienceRec
+    {
+        int32_t m_id;
+        int32_t m_ambienceID[2];
+    };
+    static_assert(sizeof(SoundAmbienceRec) == 0xC);
+    static_assert(offsetof(SoundAmbienceRec, m_id) == 0x0);
+    static_assert(offsetof(SoundAmbienceRec, m_ambienceID) == 0x4);
+}

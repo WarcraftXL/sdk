@@ -10,3 +10,49 @@ namespace wxl::offsets::CreatureDisplayInfoExtraRec
     inline constexpr uintptr_t GetFilename = 0x008AD010;
     inline constexpr uintptr_t Read = 0x008AD020;
 }
+
+namespace wxl::offsets::CreatureDisplayInfoExtraRec::fields
+{
+    inline constexpr size_t kSize = 0x54;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_displayRaceID = 0x4; // i32
+    inline constexpr size_t m_displaySexID = 0x8; // i32
+    inline constexpr size_t m_skinID = 0xC; // i32
+    inline constexpr size_t m_faceID = 0x10; // i32
+    inline constexpr size_t m_hairStyleID = 0x14; // i32
+    inline constexpr size_t m_hairColorID = 0x18; // i32
+    inline constexpr size_t m_facialHairID = 0x1C; // i32
+    inline constexpr size_t m_npcitemDisplay = 0x20; // i32[11]
+    inline constexpr size_t m_flags = 0x4C; // i32
+    inline constexpr size_t m_bakeName = 0x50; // ptr
+}
+
+namespace wxl::offsets::layout
+{
+    struct CreatureDisplayInfoExtraRec
+    {
+        int32_t m_id;
+        int32_t m_displayRaceID;
+        int32_t m_displaySexID;
+        int32_t m_skinID;
+        int32_t m_faceID;
+        int32_t m_hairStyleID;
+        int32_t m_hairColorID;
+        int32_t m_facialHairID;
+        int32_t m_npcitemDisplay[11];
+        int32_t m_flags;
+        void* m_bakeName;
+    };
+    static_assert(sizeof(CreatureDisplayInfoExtraRec) == 0x54);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_id) == 0x0);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_displayRaceID) == 0x4);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_displaySexID) == 0x8);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_skinID) == 0xC);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_faceID) == 0x10);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_hairStyleID) == 0x14);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_hairColorID) == 0x18);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_facialHairID) == 0x1C);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_npcitemDisplay) == 0x20);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_flags) == 0x4C);
+    static_assert(offsetof(CreatureDisplayInfoExtraRec, m_bakeName) == 0x50);
+}

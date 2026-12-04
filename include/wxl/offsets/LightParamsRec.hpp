@@ -10,3 +10,43 @@ namespace wxl::offsets::LightParamsRec
     inline constexpr uintptr_t Read = 0x008BD0C0;
     inline constexpr uintptr_t GetFilename = 0x008BDFD0;
 }
+
+namespace wxl::offsets::LightParamsRec::fields
+{
+    inline constexpr size_t kSize = 0x24;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_highlightSky = 0x4; // i32
+    inline constexpr size_t m_lightSkyboxID = 0x8; // i32
+    inline constexpr size_t m_cloudTypeID = 0xC; // i32
+    inline constexpr size_t m_glow = 0x10; // f32
+    inline constexpr size_t m_waterShallowAlpha = 0x14; // f32
+    inline constexpr size_t m_waterDeepAlpha = 0x18; // f32
+    inline constexpr size_t m_oceanShallowAlpha = 0x1C; // f32
+    inline constexpr size_t m_oceanDeepAlpha = 0x20; // f32
+}
+
+namespace wxl::offsets::layout
+{
+    struct LightParamsRec
+    {
+        int32_t m_id;
+        int32_t m_highlightSky;
+        int32_t m_lightSkyboxID;
+        int32_t m_cloudTypeID;
+        float m_glow;
+        float m_waterShallowAlpha;
+        float m_waterDeepAlpha;
+        float m_oceanShallowAlpha;
+        float m_oceanDeepAlpha;
+    };
+    static_assert(sizeof(LightParamsRec) == 0x24);
+    static_assert(offsetof(LightParamsRec, m_id) == 0x0);
+    static_assert(offsetof(LightParamsRec, m_highlightSky) == 0x4);
+    static_assert(offsetof(LightParamsRec, m_lightSkyboxID) == 0x8);
+    static_assert(offsetof(LightParamsRec, m_cloudTypeID) == 0xC);
+    static_assert(offsetof(LightParamsRec, m_glow) == 0x10);
+    static_assert(offsetof(LightParamsRec, m_waterShallowAlpha) == 0x14);
+    static_assert(offsetof(LightParamsRec, m_waterDeepAlpha) == 0x18);
+    static_assert(offsetof(LightParamsRec, m_oceanShallowAlpha) == 0x1C);
+    static_assert(offsetof(LightParamsRec, m_oceanDeepAlpha) == 0x20);
+}

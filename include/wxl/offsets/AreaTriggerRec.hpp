@@ -10,3 +10,8 @@ namespace wxl::offsets::AreaTriggerRec
     inline constexpr uintptr_t GetFilename = 0x008AA0E0;
     inline constexpr uintptr_t Read = 0x008BBDA0;
 }
+
+namespace wxl::offsets::SpellVisualKitModelAttachRec
+{
+    inline constexpr uintptr_t Read = 0x008BBDA0; // folded with AreaTriggerRec::Read
+}

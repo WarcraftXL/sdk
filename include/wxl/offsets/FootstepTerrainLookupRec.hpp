@@ -9,3 +9,31 @@ namespace wxl::offsets::FootstepTerrainLookupRec
 {
     inline constexpr uintptr_t GetFilename = 0x008AF9F0;
 }
+
+namespace wxl::offsets::FootstepTerrainLookupRec::fields
+{
+    inline constexpr size_t kSize = 0x14;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_creatureFootstepID = 0x4; // i32
+    inline constexpr size_t m_terrainSoundID = 0x8; // i32
+    inline constexpr size_t m_soundID = 0xC; // i32
+    inline constexpr size_t m_soundIDSplash = 0x10; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct FootstepTerrainLookupRec
+    {
+        int32_t m_id;
+        int32_t m_creatureFootstepID;
+        int32_t m_terrainSoundID;
+        int32_t m_soundID;
+        int32_t m_soundIDSplash;
+    };
+    static_assert(sizeof(FootstepTerrainLookupRec) == 0x14);
+    static_assert(offsetof(FootstepTerrainLookupRec, m_id) == 0x0);
+    static_assert(offsetof(FootstepTerrainLookupRec, m_creatureFootstepID) == 0x4);
+    static_assert(offsetof(FootstepTerrainLookupRec, m_terrainSoundID) == 0x8);
+    static_assert(offsetof(FootstepTerrainLookupRec, m_soundID) == 0xC);
+    static_assert(offsetof(FootstepTerrainLookupRec, m_soundIDSplash) == 0x10);
+}

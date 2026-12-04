@@ -10,3 +10,8 @@ namespace wxl::offsets::CinematicCameraRec
     inline constexpr uintptr_t GetFilename = 0x008ACE60;
     inline constexpr uintptr_t Read = 0x008ACE70;
 }
+
+namespace wxl::offsets::EmotesRec
+{
+    inline constexpr uintptr_t Read = 0x008ACE70; // folded with CinematicCameraRec::Read
+}

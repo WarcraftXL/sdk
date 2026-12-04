@@ -10,3 +10,31 @@ namespace wxl::offsets::ZoneIntroMusicTableRec
     inline constexpr uintptr_t GetFilename = 0x008BCDB0;
     inline constexpr uintptr_t Read = 0x008BCDC0;
 }
+
+namespace wxl::offsets::ZoneIntroMusicTableRec::fields
+{
+    inline constexpr size_t kSize = 0x14;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_name = 0x4; // ptr
+    inline constexpr size_t m_soundID = 0x8; // i32
+    inline constexpr size_t m_priority = 0xC; // i32
+    inline constexpr size_t m_minDelayMinutes = 0x10; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct ZoneIntroMusicTableRec
+    {
+        int32_t m_id;
+        void* m_name;
+        int32_t m_soundID;
+        int32_t m_priority;
+        int32_t m_minDelayMinutes;
+    };
+    static_assert(sizeof(ZoneIntroMusicTableRec) == 0x14);
+    static_assert(offsetof(ZoneIntroMusicTableRec, m_id) == 0x0);
+    static_assert(offsetof(ZoneIntroMusicTableRec, m_name) == 0x4);
+    static_assert(offsetof(ZoneIntroMusicTableRec, m_soundID) == 0x8);
+    static_assert(offsetof(ZoneIntroMusicTableRec, m_priority) == 0xC);
+    static_assert(offsetof(ZoneIntroMusicTableRec, m_minDelayMinutes) == 0x10);
+}

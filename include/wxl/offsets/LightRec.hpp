@@ -10,3 +10,31 @@ namespace wxl::offsets::LightRec
     inline constexpr uintptr_t GetFilename = 0x008BDFE0;
     inline constexpr uintptr_t Read = 0x008BDFF0;
 }
+
+namespace wxl::offsets::LightRec::fields
+{
+    inline constexpr size_t kSize = 0x3C;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_continentID = 0x4; // i32
+    inline constexpr size_t m_gameCoords = 0x8; // f32[3]
+    inline constexpr size_t m_gameFalloff = 0x14; // f32[2]
+    inline constexpr size_t m_lightParamsID = 0x1C; // i32[8]
+}
+
+namespace wxl::offsets::layout
+{
+    struct LightRec
+    {
+        int32_t m_id;
+        int32_t m_continentID;
+        float m_gameCoords[3];
+        float m_gameFalloff[2];
+        int32_t m_lightParamsID[8];
+    };
+    static_assert(sizeof(LightRec) == 0x3C);
+    static_assert(offsetof(LightRec, m_id) == 0x0);
+    static_assert(offsetof(LightRec, m_continentID) == 0x4);
+    static_assert(offsetof(LightRec, m_gameCoords) == 0x8);
+    static_assert(offsetof(LightRec, m_gameFalloff) == 0x14);
+    static_assert(offsetof(LightRec, m_lightParamsID) == 0x1C);
+}

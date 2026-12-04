@@ -14,5 +14,30 @@ namespace wxl::offsets::GameObjectDisplayInfoRec
 namespace wxl::offsets::GameObjectDisplayInfoRec::fields
 {
     inline constexpr size_t kSize = 0x4C;
-    inline constexpr size_t m_modelName = 0x4;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_modelName = 0x4; // ptr
+    inline constexpr size_t m_sound = 0x8; // i32[10]
+    inline constexpr size_t m_geoBoxMin = 0x30; // f32[3]
+    inline constexpr size_t m_geoBoxMax = 0x3C; // f32[3]
+    inline constexpr size_t m_objectEffectPackageID = 0x48; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct GameObjectDisplayInfoRec
+    {
+        int32_t m_id;
+        void* m_modelName;
+        int32_t m_sound[10];
+        float m_geoBoxMin[3];
+        float m_geoBoxMax[3];
+        int32_t m_objectEffectPackageID;
+    };
+    static_assert(sizeof(GameObjectDisplayInfoRec) == 0x4C);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_id) == 0x0);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_modelName) == 0x4);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_sound) == 0x8);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_geoBoxMin) == 0x30);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_geoBoxMax) == 0x3C);
+    static_assert(offsetof(GameObjectDisplayInfoRec, m_objectEffectPackageID) == 0x48);
 }

@@ -10,3 +10,8 @@ namespace wxl::offsets::BannedAddOnsRec
     inline constexpr uintptr_t GetFilename = 0x008AA130;
     inline constexpr uintptr_t Read = 0x008AFED0;
 }
+
+namespace wxl::offsets::GroundEffectTextureRec
+{
+    inline constexpr uintptr_t Read = 0x008AFED0; // folded with BannedAddOnsRec::Read
+}

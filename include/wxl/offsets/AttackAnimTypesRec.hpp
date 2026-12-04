@@ -10,3 +10,8 @@ namespace wxl::offsets::AttackAnimTypesRec
     inline constexpr uintptr_t GetFilename = 0x008AA100;
     inline constexpr uintptr_t Read = 0x008B98D0;
 }
+
+namespace wxl::offsets::ItemVisualEffectsRec
+{
+    inline constexpr uintptr_t Read = 0x008B98D0; // folded with AttackAnimTypesRec::Read
+}

@@ -10,3 +10,58 @@ namespace wxl::offsets::SpellItemEnchantmentRec
     inline constexpr uintptr_t GetFilename = 0x008B7DD0;
     inline constexpr uintptr_t Read = 0x008B7DE0;
 }
+
+namespace wxl::offsets::SpellItemEnchantmentRec::fields
+{
+    inline constexpr size_t kSize = 0x58;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_charges = 0x4; // i32
+    inline constexpr size_t m_effect = 0x8; // i32[3]
+    inline constexpr size_t m_effectPointsMin = 0x14; // i32[3]
+    inline constexpr size_t m_effectPointsMax = 0x20; // i32[3]
+    inline constexpr size_t m_effectArg = 0x2C; // i32[3]
+    inline constexpr size_t m_name = 0x38; // ptr
+    inline constexpr size_t m_itemVisual = 0x3C; // i32
+    inline constexpr size_t m_flags = 0x40; // i32
+    inline constexpr size_t m_srcItemID = 0x44; // i32
+    inline constexpr size_t m_conditionID = 0x48; // i32
+    inline constexpr size_t m_requiredSkillID = 0x4C; // i32
+    inline constexpr size_t m_requiredSkillRank = 0x50; // i32
+    inline constexpr size_t m_minLevel = 0x54; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct SpellItemEnchantmentRec
+    {
+        int32_t m_id;
+        int32_t m_charges;
+        int32_t m_effect[3];
+        int32_t m_effectPointsMin[3];
+        int32_t m_effectPointsMax[3];
+        int32_t m_effectArg[3];
+        void* m_name;
+        int32_t m_itemVisual;
+        int32_t m_flags;
+        int32_t m_srcItemID;
+        int32_t m_conditionID;
+        int32_t m_requiredSkillID;
+        int32_t m_requiredSkillRank;
+        int32_t m_minLevel;
+    };
+    static_assert(sizeof(SpellItemEnchantmentRec) == 0x58);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_id) == 0x0);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_charges) == 0x4);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_effect) == 0x8);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_effectPointsMin) == 0x14);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_effectPointsMax) == 0x20);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_effectArg) == 0x2C);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_name) == 0x38);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_itemVisual) == 0x3C);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_flags) == 0x40);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_srcItemID) == 0x44);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_conditionID) == 0x48);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_requiredSkillID) == 0x4C);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_requiredSkillRank) == 0x50);
+    static_assert(offsetof(SpellItemEnchantmentRec, m_minLevel) == 0x54);
+}

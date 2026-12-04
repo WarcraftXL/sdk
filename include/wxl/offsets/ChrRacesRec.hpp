@@ -14,5 +14,72 @@ namespace wxl::offsets::ChrRacesRec
 namespace wxl::offsets::ChrRacesRec::fields
 {
     inline constexpr size_t kSize = 0x54;
-    inline constexpr size_t m_clientPrefix = 0x18;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_flags = 0x4; // i32
+    inline constexpr size_t m_factionID = 0x8; // i32
+    inline constexpr size_t m_explorationSoundID = 0xC; // i32
+    inline constexpr size_t m_maleDisplayID = 0x10; // i32
+    inline constexpr size_t m_femaleDisplayID = 0x14; // i32
+    inline constexpr size_t m_clientPrefix = 0x18; // ptr
+    inline constexpr size_t m_baseLanguage = 0x1C; // i32
+    inline constexpr size_t m_creatureType = 0x20; // i32
+    inline constexpr size_t m_resSicknessSpellID = 0x24; // i32
+    inline constexpr size_t m_splashSoundID = 0x28; // i32
+    inline constexpr size_t m_clientFileString = 0x2C; // ptr
+    inline constexpr size_t m_cinematicSequenceID = 0x30; // i32
+    inline constexpr size_t m_alliance = 0x34; // i32
+    inline constexpr size_t m_name = 0x38; // ptr
+    inline constexpr size_t m_nameFemale = 0x3C; // ptr
+    inline constexpr size_t m_nameMale = 0x40; // ptr
+    inline constexpr size_t m_facialHairCustomization = 0x44; // ptr[2]
+    inline constexpr size_t m_hairCustomization = 0x4C; // ptr
+    inline constexpr size_t m_requiredExpansion = 0x50; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct ChrRacesRec
+    {
+        int32_t m_id;
+        int32_t m_flags;
+        int32_t m_factionID;
+        int32_t m_explorationSoundID;
+        int32_t m_maleDisplayID;
+        int32_t m_femaleDisplayID;
+        void* m_clientPrefix;
+        int32_t m_baseLanguage;
+        int32_t m_creatureType;
+        int32_t m_resSicknessSpellID;
+        int32_t m_splashSoundID;
+        void* m_clientFileString;
+        int32_t m_cinematicSequenceID;
+        int32_t m_alliance;
+        void* m_name;
+        void* m_nameFemale;
+        void* m_nameMale;
+        void* m_facialHairCustomization[2];
+        void* m_hairCustomization;
+        int32_t m_requiredExpansion;
+    };
+    static_assert(sizeof(ChrRacesRec) == 0x54);
+    static_assert(offsetof(ChrRacesRec, m_id) == 0x0);
+    static_assert(offsetof(ChrRacesRec, m_flags) == 0x4);
+    static_assert(offsetof(ChrRacesRec, m_factionID) == 0x8);
+    static_assert(offsetof(ChrRacesRec, m_explorationSoundID) == 0xC);
+    static_assert(offsetof(ChrRacesRec, m_maleDisplayID) == 0x10);
+    static_assert(offsetof(ChrRacesRec, m_femaleDisplayID) == 0x14);
+    static_assert(offsetof(ChrRacesRec, m_clientPrefix) == 0x18);
+    static_assert(offsetof(ChrRacesRec, m_baseLanguage) == 0x1C);
+    static_assert(offsetof(ChrRacesRec, m_creatureType) == 0x20);
+    static_assert(offsetof(ChrRacesRec, m_resSicknessSpellID) == 0x24);
+    static_assert(offsetof(ChrRacesRec, m_splashSoundID) == 0x28);
+    static_assert(offsetof(ChrRacesRec, m_clientFileString) == 0x2C);
+    static_assert(offsetof(ChrRacesRec, m_cinematicSequenceID) == 0x30);
+    static_assert(offsetof(ChrRacesRec, m_alliance) == 0x34);
+    static_assert(offsetof(ChrRacesRec, m_name) == 0x38);
+    static_assert(offsetof(ChrRacesRec, m_nameFemale) == 0x3C);
+    static_assert(offsetof(ChrRacesRec, m_nameMale) == 0x40);
+    static_assert(offsetof(ChrRacesRec, m_facialHairCustomization) == 0x44);
+    static_assert(offsetof(ChrRacesRec, m_hairCustomization) == 0x4C);
+    static_assert(offsetof(ChrRacesRec, m_requiredExpansion) == 0x50);
 }

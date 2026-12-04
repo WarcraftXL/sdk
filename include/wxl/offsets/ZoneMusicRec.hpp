@@ -10,3 +10,31 @@ namespace wxl::offsets::ZoneMusicRec
     inline constexpr uintptr_t GetFilename = 0x008BCEA0;
     inline constexpr uintptr_t Read = 0x008BCEB0;
 }
+
+namespace wxl::offsets::ZoneMusicRec::fields
+{
+    inline constexpr size_t kSize = 0x20;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_setName = 0x4; // ptr
+    inline constexpr size_t m_silenceIntervalMin = 0x8; // i32[2]
+    inline constexpr size_t m_silenceIntervalMax = 0x10; // i32[2]
+    inline constexpr size_t m_sounds = 0x18; // i32[2]
+}
+
+namespace wxl::offsets::layout
+{
+    struct ZoneMusicRec
+    {
+        int32_t m_id;
+        void* m_setName;
+        int32_t m_silenceIntervalMin[2];
+        int32_t m_silenceIntervalMax[2];
+        int32_t m_sounds[2];
+    };
+    static_assert(sizeof(ZoneMusicRec) == 0x20);
+    static_assert(offsetof(ZoneMusicRec, m_id) == 0x0);
+    static_assert(offsetof(ZoneMusicRec, m_setName) == 0x4);
+    static_assert(offsetof(ZoneMusicRec, m_silenceIntervalMin) == 0x8);
+    static_assert(offsetof(ZoneMusicRec, m_silenceIntervalMax) == 0x10);
+    static_assert(offsetof(ZoneMusicRec, m_sounds) == 0x18);
+}

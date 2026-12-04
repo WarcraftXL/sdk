@@ -10,3 +10,25 @@ namespace wxl::offsets::GroundEffectDoodadRec
     inline constexpr uintptr_t GetFilename = 0x008AFEB0;
     using GetFilenameFn = const char*(__cdecl*)();
 }
+
+namespace wxl::offsets::GroundEffectDoodadRec::fields
+{
+    inline constexpr size_t kSize = 0xC;
+    inline constexpr size_t m_id = 0x0; // i32
+    inline constexpr size_t m_doodadpath = 0x4; // ptr
+    inline constexpr size_t m_flags = 0x8; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct GroundEffectDoodadRec
+    {
+        int32_t m_id;
+        void* m_doodadpath;
+        int32_t m_flags;
+    };
+    static_assert(sizeof(GroundEffectDoodadRec) == 0xC);
+    static_assert(offsetof(GroundEffectDoodadRec, m_id) == 0x0);
+    static_assert(offsetof(GroundEffectDoodadRec, m_doodadpath) == 0x4);
+    static_assert(offsetof(GroundEffectDoodadRec, m_flags) == 0x8);
+}
