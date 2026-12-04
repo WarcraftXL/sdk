@@ -21,3 +21,35 @@ namespace wxl::offsets::CTextureBlob
     inline constexpr uintptr_t RebuildHashTable = 0x004C1030;
     inline constexpr uintptr_t Unload = 0x004C10C0;
 }
+
+namespace wxl::offsets::CTextureBlob::fields
+{
+    inline constexpr size_t kSize = 0x120;
+    inline constexpr size_t m_filename = 0x0; // i8[260]
+    inline constexpr size_t m_fileData = 0x104; // ptr
+    inline constexpr size_t m_textures = 0x108; // ptr
+    inline constexpr size_t m_textureCount = 0x10C; // u32
+    inline constexpr size_t m_names = 0x110; // ptr
+    inline constexpr size_t m_levelData = 0x114; // ptr
+}
+
+namespace wxl::offsets::layout
+{
+    struct CTextureBlob
+    {
+        int8_t m_filename[260];
+        void* m_fileData;
+        void* m_textures;
+        uint32_t m_textureCount;
+        void* m_names;
+        void* m_levelData;
+        uint8_t _pad118[0x8];
+    };
+    static_assert(sizeof(CTextureBlob) == 0x120);
+    static_assert(offsetof(CTextureBlob, m_filename) == 0x0);
+    static_assert(offsetof(CTextureBlob, m_fileData) == 0x104);
+    static_assert(offsetof(CTextureBlob, m_textures) == 0x108);
+    static_assert(offsetof(CTextureBlob, m_textureCount) == 0x10C);
+    static_assert(offsetof(CTextureBlob, m_names) == 0x110);
+    static_assert(offsetof(CTextureBlob, m_levelData) == 0x114);
+}

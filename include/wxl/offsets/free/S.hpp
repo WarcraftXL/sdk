@@ -746,6 +746,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t s_restStateInfo = 0x00A32450;
     inline constexpr uintptr_t s_buyBankSlotErrors = 0x00A32618;
     inline constexpr uintptr_t s_specialUnitEffectAttachments = 0x00A32AF4;
+    inline constexpr uintptr_t str_Effect_CCpp = 0x00A32B38;
     inline constexpr uintptr_t s_oneShotAnims = 0x00A335E8;
     inline constexpr uintptr_t s_animTierFallback = 0x00A349B4;
     inline constexpr uintptr_t s_combatTextTypes = 0x00A34C20;
@@ -773,6 +774,7 @@ namespace wxl::offsets
     inline constexpr uintptr_t s_bitMask_A4000C = 0x00A4000C;
     inline constexpr uintptr_t s_bitShift_A4002C = 0x00A4002C;
     inline constexpr uintptr_t s_shadowAlpha = 0x00A4004C;
+    inline constexpr uintptr_t str_MapChunkCpp = 0x00A40378;
     inline constexpr uintptr_t s_subVertexTriangles = 0x00A405E8;
     inline constexpr uintptr_t s_subVertexIndexFlat = 0x00A40618;
     inline constexpr uintptr_t s_moduleNameCodes = 0x00A40661;

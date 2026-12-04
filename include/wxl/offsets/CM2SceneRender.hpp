@@ -18,8 +18,12 @@ namespace wxl::offsets::CM2SceneRender
     inline constexpr uintptr_t LightingColorsMatch = 0x0081F800;
     inline constexpr uintptr_t SetupLighting = 0x0081FB10;
     using SetupLightingFn = void(__fastcall*)(void* self, void* edx);
+    inline constexpr uintptr_t SetupLighting_fogModeRead = 0x0081FB7B; // in CM2SceneRender::SetupLighting: 8B 04 8D 90 53 A4 00
     inline constexpr uintptr_t SetupMaterial = 0x0081FE90;
     using SetupMaterialFn = void(__fastcall*)(void* render_ctx, void* edx);
+    inline constexpr uintptr_t SetupMaterial_blendModeRowStride = 0x0081FEF3; // in CM2SceneRender::SetupMaterial: 8D 14 CD 00 00 00 00 2B D1
+    inline constexpr uintptr_t SetupMaterial_blendModeTableRead = 0x0081FF08; // in CM2SceneRender::SetupMaterial: 8B 14 95 B0 53 A4 00
+    inline constexpr uintptr_t SetupMaterial_alphaRefModeSwitch = 0x0081FF7E; // in CM2SceneRender::SetupMaterial: 83 E8 00 74 1B 83 E8 01 74 08 D9 05 64 55 A4 00 EB 10
     inline constexpr uintptr_t DrawBatch = 0x008203B0;
     using DrawBatchFn = void(__fastcall*)(void* self, void* edx);
     inline constexpr uintptr_t DrawBatch_drawBatchStartIndexSites0 = 0x008205DD; // in CM2SceneRender::DrawBatch: 0F B7 76 08

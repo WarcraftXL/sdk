@@ -11,3 +11,25 @@ namespace wxl::offsets::CDetailDoodadData
     inline constexpr uintptr_t Load = 0x007B3050;
     using LoadFn = int32_t(__fastcall*)(void* self, void* edx);
 }
+
+namespace wxl::offsets::CDetailDoodadData::fields
+{
+    inline constexpr size_t kSize = 0xC;
+    inline constexpr size_t groundEffectDoodad = 0x0; // ptr
+    inline constexpr size_t model = 0x4; // ptr
+    inline constexpr size_t texture = 0x8; // ptr
+}
+
+namespace wxl::offsets::layout
+{
+    struct CDetailDoodadData
+    {
+        void* groundEffectDoodad;
+        void* model;
+        void* texture;
+    };
+    static_assert(sizeof(CDetailDoodadData) == 0xC);
+    static_assert(offsetof(CDetailDoodadData, groundEffectDoodad) == 0x0);
+    static_assert(offsetof(CDetailDoodadData, model) == 0x4);
+    static_assert(offsetof(CDetailDoodadData, texture) == 0x8);
+}

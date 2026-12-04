@@ -11,3 +11,9 @@ namespace wxl::offsets::CSortTable
     inline constexpr uintptr_t Clear = 0x00794250;
     inline constexpr uintptr_t ctor = 0x0079A320;
 }
+
+namespace wxl::offsets::CSortTable::fields
+{
+    inline constexpr size_t kSize = 0x208C;
+    inline constexpr size_t visLowDetailMapObjDefList = 0x2080; // tmpl:TSExplicitList<CMapObjDef,268>
+}

@@ -258,6 +258,10 @@ namespace wxl::offsets::CGxDevice
     inline constexpr uintptr_t s_pointScaleAttenuation = 0x00AD8BB4;
     inline constexpr uintptr_t s_uiVertexShader = 0x00C5DFD8;
     inline constexpr uintptr_t s_shadowConstants = 0x00C5DFE0;
+    inline constexpr uintptr_t s_pixelConstantsDirtyMax = 0x00C5EFE0;
+    inline constexpr uintptr_t s_pixelConstantsDirtyMin = 0x00C5EFE4;
+    inline constexpr uintptr_t s_vertexConstantsDirtyMax = 0x00C5FFE8;
+    inline constexpr uintptr_t s_vertexConstantsDirtyMin = 0x00C5FFEC;
     inline constexpr uintptr_t m_logBytes = 0x00C5FFF4;
     inline constexpr uintptr_t m_log = 0x00C5FFF8;
     inline constexpr uintptr_t s_uiPixelShader = 0x00C5FFFC;

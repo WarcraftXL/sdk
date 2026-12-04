@@ -54,3 +54,21 @@ namespace wxl::offsets::CEffect
     inline constexpr uintptr_t CleanUpStaticLists = 0x006FA450;
     inline constexpr uintptr_t AddLootEffect = 0x006FA5B0;
 }
+
+namespace wxl::offsets::CEffect::fields
+{
+    inline constexpr size_t kSize = 0x110;
+    inline constexpr size_t m_refCount = 0xF4; // i32
+}
+
+namespace wxl::offsets::layout
+{
+    struct CEffect
+    {
+        uint8_t _pad0[0xF4];
+        int32_t m_refCount;
+        uint8_t _padF8[0x18];
+    };
+    static_assert(sizeof(CEffect) == 0x110);
+    static_assert(offsetof(CEffect, m_refCount) == 0xF4);
+}

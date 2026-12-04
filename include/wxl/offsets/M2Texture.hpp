@@ -11,6 +11,8 @@ namespace wxl::offsets::M2Texture::fields
     inline constexpr size_t m_type = 0x0; // u32
     inline constexpr size_t m_flags = 0x4; // u32
     inline constexpr size_t m_filename = 0x8; // tmpl:M2Array<char>
+    inline constexpr size_t m_filename_m_count = 0x8;
+    inline constexpr size_t m_filename_m_offset = 0xC;
 }
 
 namespace wxl::offsets::layout

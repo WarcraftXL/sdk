@@ -264,6 +264,8 @@ namespace wxl::offsets::CM2Model
     inline constexpr uintptr_t s_collisionPositions = 0x00D411A0;
     inline constexpr uintptr_t s_collisionCodes = 0x00D411B0;
     inline constexpr uintptr_t s_sequenceCallbacks = 0x00D411C0;
+    inline constexpr uintptr_t s_textureTransformPivot = 0x00D411D0;
+    inline constexpr uintptr_t s_textureTransformPivotGuard = 0x00D411DC;
     inline constexpr uintptr_t s_emitterRotation = 0x00D411E0;
     inline constexpr uintptr_t s_emitterRotationBuilt = 0x00D41220;
     inline constexpr uintptr_t s_ribbonTextureTypes = 0x00D41224;

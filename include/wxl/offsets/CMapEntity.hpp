@@ -31,3 +31,25 @@ namespace wxl::offsets::CMapEntity
     inline constexpr uintptr_t QueryLiquidSounds = 0x007A1B10;
     inline constexpr uintptr_t Tick = 0x007A1E90;
 }
+
+namespace wxl::offsets::CMapEntity::fields
+{
+    inline constexpr size_t kSize = 0xD0;
+    inline constexpr size_t m_staticFlags = 0x7C; // u32
+    inline constexpr size_t m_liquidType = 0xBC; // u16
+}
+
+namespace wxl::offsets::layout
+{
+    struct CMapEntity
+    {
+        uint8_t _pad0[0x7C];
+        uint32_t m_staticFlags;
+        uint8_t _pad80[0x3C];
+        uint16_t m_liquidType;
+        uint8_t _padBE[0x12];
+    };
+    static_assert(sizeof(CMapEntity) == 0xD0);
+    static_assert(offsetof(CMapEntity, m_staticFlags) == 0x7C);
+    static_assert(offsetof(CMapEntity, m_liquidType) == 0xBC);
+}

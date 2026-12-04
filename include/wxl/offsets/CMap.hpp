@@ -362,5 +362,7 @@ namespace wxl::offsets::CMap
     inline constexpr uintptr_t mapObjDefHeap = 0x00D2542C;
     inline constexpr uintptr_t chunkLiquidHeap = 0x00D25430;
     inline constexpr uintptr_t mapObjDefHash = 0x00D25434;
+    inline constexpr uintptr_t mapObjDefFullListLinkOffset = 0x00D25438;
+    inline constexpr uintptr_t mapObjDefFullListHead = 0x00D25440;
     inline constexpr uintptr_t doodadDefHash = 0x00D2545C;
 }
