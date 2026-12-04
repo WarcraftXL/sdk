@@ -151,7 +151,13 @@ namespace wxl::offsets::CGxDeviceD3d::fields
     inline constexpr size_t m_d3dVertexStreamBuf = 0x3B64;
     inline constexpr size_t m_d3dVertexStreamOfs = 0x3B84;
     inline constexpr size_t m_d3dVertexStreamStride = 0x3BA4;
-    inline constexpr size_t m_deviceStates = 0x3BC4;
+    inline constexpr size_t m_deviceStates = 0x3BC4; // u32[182]
+    inline constexpr size_t m_deviceStates_Ds_TssMagFilter0 = 0x3BCC;
+    inline constexpr size_t m_deviceStates_Ds_TssMinFilter0 = 0x3C0C;
+    inline constexpr size_t m_deviceStates_Ds_TssMipFilter0 = 0x3C4C;
+    inline constexpr size_t m_deviceStates_Ds_TssWrapU0 = 0x3C8C;
+    inline constexpr size_t m_deviceStates_Ds_TssWrapV0 = 0x3CCC;
+    inline constexpr size_t m_deviceStates_Ds_TssMaxAnisotropy0 = 0x3D2C;
 }
 
 namespace wxl::offsets::CGxDeviceD3d::vftable_slot
@@ -240,4 +246,16 @@ namespace wxl::offsets::CGxDeviceD3d::vftable_slot
     inline constexpr unsigned DeviceUnk81 = 81;
     inline constexpr unsigned DeviceUnk82 = 82;
     inline constexpr unsigned DeviceUnk83 = 83;
+}
+
+namespace wxl::offsets::layout
+{
+    struct CGxDeviceD3d
+    {
+        uint8_t _pad0[0x3BC4];
+        uint32_t m_deviceStates[182];
+        uint8_t _pad3E9C[0x8];
+    };
+    static_assert(sizeof(CGxDeviceD3d) == 0x3EA4);
+    static_assert(offsetof(CGxDeviceD3d, m_deviceStates) == 0x3BC4);
 }

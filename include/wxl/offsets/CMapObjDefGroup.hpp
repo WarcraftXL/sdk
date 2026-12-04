@@ -27,5 +27,6 @@ namespace wxl::offsets::CMapObjDefGroup::fields
 {
     inline constexpr size_t kSize = 0xC0;
     inline constexpr size_t m_parentLinkList_m_terminator_m_next = 0x20;
+    inline constexpr size_t m_bbox = 0x24; // rec:CAaBox
     inline constexpr size_t m_groupNum = 0x50;
 }

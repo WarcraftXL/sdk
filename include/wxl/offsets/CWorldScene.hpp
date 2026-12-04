@@ -174,6 +174,8 @@ namespace wxl::offsets::CWorldScene
     inline constexpr uintptr_t viewPort = 0x00CD8FB0;
     inline constexpr uintptr_t s_viewProjW = 0x00CD8FC8;
     inline constexpr uintptr_t sortTable = 0x00CD9048;
+    inline constexpr uintptr_t s_exteriorMapObjDefGroups = 0x00CDAF48;
+    inline constexpr uintptr_t s_sortedMapObjDefGroups = 0x00CDB080;
     inline constexpr uintptr_t s_viewerMapObjGroups = 0x00CDB0D4;
     inline constexpr uintptr_t s_viewerMovedMapObjGroups = 0x00CDB0E4;
     inline constexpr uintptr_t s_frustumChunkRect = 0x00CDB0F4;

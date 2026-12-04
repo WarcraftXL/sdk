@@ -34,7 +34,7 @@ namespace wxl::offsets::CWorld
     inline constexpr uintptr_t Destroy = 0x007837F0;
     using DestroyFn = void(__cdecl*)();
     inline constexpr uintptr_t detailDoodadDist = 0x00ADEEB8;
-    inline constexpr uintptr_t s_unk_ADEEE4 = 0x00ADEEE4;
+    inline constexpr uintptr_t s_viewportMaxZ = 0x00ADEEE4;
     inline constexpr uintptr_t s_waterRipples = 0x00ADF7F0;
     inline constexpr uintptr_t bShowSimpleDoodads = 0x00CB753C;
     inline constexpr uintptr_t bLoadSimpleDoodads = 0x00CD7540;

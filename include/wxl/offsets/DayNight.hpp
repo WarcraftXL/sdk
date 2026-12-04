@@ -129,6 +129,21 @@ namespace wxl::offsets::DayNight::DNInfo
 namespace wxl::offsets::DayNight::DNInfo::fields
 {
     inline constexpr size_t kSize = 0x214;
+    inline constexpr size_t m_farClip = 0x40;
+    inline constexpr size_t m_fog_m_color = 0x8C;
+    inline constexpr size_t m_fog_m_start = 0x90;
+    inline constexpr size_t m_fog_m_end = 0x94;
+    inline constexpr size_t m_fog_m_density = 0x98;
+    inline constexpr size_t m_interiorFogBlend = 0x9C;
+    inline constexpr size_t m_fogInterior_m_color = 0xA0;
+    inline constexpr size_t m_fogInterior_m_start = 0xA4;
+    inline constexpr size_t m_fogInterior_m_end = 0xA8;
+    inline constexpr size_t m_fogInterior_m_density = 0xAC;
+    inline constexpr size_t m_fogGroup_m_color = 0xB0;
+    inline constexpr size_t m_fogGroup_m_start = 0xB4;
+    inline constexpr size_t m_fogGroup_m_end = 0xB8;
+    inline constexpr size_t m_fogGroup_m_density = 0xBC;
+    inline constexpr size_t m_interiorMapObjDef = 0xC0;
     inline constexpr size_t m_bands_m_waterColors_0 = 0x10C;
     inline constexpr size_t m_bands_m_waterColors_1 = 0x110;
     inline constexpr size_t m_bands_m_waterColors_2 = 0x114;

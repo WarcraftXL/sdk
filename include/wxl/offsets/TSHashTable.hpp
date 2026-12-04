@@ -204,6 +204,13 @@ namespace wxl::offsets::TSHashTable_CMapObjDef_HASHKEY_NONE
     inline constexpr uintptr_t Destroy = 0x007C1000;
 }
 
+namespace wxl::offsets::TSHashTable_CMapObjDef_HASHKEY_NONE::fields
+{
+    inline constexpr size_t kSize = 0x28;
+    inline constexpr size_t m_fulllist_m_linkoffset = 0x4;
+    inline constexpr size_t m_fulllist_m_terminator_m_next = 0xC;
+}
+
 namespace wxl::offsets::TSHashTable_CMapObj_HASHKEY_NONE
 {
     inline constexpr uintptr_t Unlink = 0x00685230;

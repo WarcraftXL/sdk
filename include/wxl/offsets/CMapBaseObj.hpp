@@ -12,3 +12,10 @@ namespace wxl::offsets::CMapBaseObj
     inline constexpr uintptr_t ctor = 0x007D7260;
     inline constexpr uintptr_t dtor_7D72A0 = 0x007D72A0;
 }
+
+namespace wxl::offsets::CMapBaseObj::fields
+{
+    inline constexpr size_t kSize = 0x24;
+    inline constexpr size_t m_flags = 0xC;
+    inline constexpr size_t m_parentLinkList = 0x18;
+}

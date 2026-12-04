@@ -34,6 +34,7 @@ namespace wxl::offsets::CMapDoodadDef::fields
     inline constexpr size_t m_sphere_c_x = 0x38;
     inline constexpr size_t m_sphere_c_y = 0x3C;
     inline constexpr size_t m_sphere_c_z = 0x40;
+    inline constexpr size_t m_sphere_r = 0x44;
     inline constexpr size_t m_bbox_b_x = 0x48;
     inline constexpr size_t m_bbox_b_y = 0x4C;
     inline constexpr size_t m_bbox_b_z = 0x50;

@@ -16,4 +16,5 @@ namespace wxl::offsets::CStatus
     inline constexpr uintptr_t Add_47C360 = 0x0047C360;
     inline constexpr uintptr_t dtor = 0x0047C500;
     inline constexpr uintptr_t dtor_55F830 = 0x0055F830;
+    inline constexpr uintptr_t vftable = 0x009E2F6C;
 }
