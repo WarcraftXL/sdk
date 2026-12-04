@@ -135,7 +135,8 @@ endif()
 
 # --- the C ABI: struct layouts, status codes, versions, enumerators and event rows, held to abi.lock ---
 file(GLOB abi_headers RELATIVE "${PROJECT_SOURCE_DIR}/include" CONFIGURE_DEPENDS
-     "${PROJECT_SOURCE_DIR}/include/wxl/abi/*.h" "${PROJECT_SOURCE_DIR}/include/wxl/events/*.hpp")
+     "${PROJECT_SOURCE_DIR}/include/wxl/abi/*.h" "${PROJECT_SOURCE_DIR}/include/wxl/db2/*.h"
+     "${PROJECT_SOURCE_DIR}/include/wxl/events/*.hpp")
 wxl_add_abi_lock(abi-lock
     LOCK "${PROJECT_SOURCE_DIR}/abi.lock"
     INCLUDE "${PROJECT_SOURCE_DIR}/include"
