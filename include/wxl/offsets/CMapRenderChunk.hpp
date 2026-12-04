@@ -151,6 +151,7 @@ namespace wxl::offsets::CMapRenderChunk::fields
     inline constexpr size_t m_mapChunks_0 = 0x10;
     inline constexpr size_t m_mapChunks_1 = 0x14;
     inline constexpr size_t m_vec1 = 0x18;
+    inline constexpr size_t m_sphere = 0x24;
     inline constexpr size_t m_layers = 0x34;
     inline constexpr size_t m_terrainBlendTexture = 0x84;
     inline constexpr size_t m_chunkBuf = 0x8C;
