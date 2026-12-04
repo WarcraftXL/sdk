@@ -24,7 +24,7 @@ An extension is a folder with a `CMakeLists.txt`, a manifest `wxl.json` and its 
 
 <!-- quote: examples/hello/CMakeLists.txt -->
 ```cmake
-find_package(WarcraftXL 1.3 CONFIG REQUIRED)
+find_package(WarcraftXL 1.2 CONFIG REQUIRED)
 
 wxl_add_extension(wxl-hello
     SOURCES Hello.cpp
@@ -47,7 +47,7 @@ wxl_add_load_test(wxl-hello ARGS --world 571 --expect-log "wxl-hello: wxl-hello 
   "extension": {
     "id": "wxl-hello",
     "version": "1.0.0",
-    "abi": "1.3",
+    "abi": "1.2",
     "entry": "wxl-hello.dll"
   },
   "license": "GPL-3.0-or-later"
@@ -151,4 +151,4 @@ what it loaded, or why it refused it, in `Logs/wxl-core.log`.
 - [add-a-hook.md](add-a-hook.md): change what a client function does.
 - [publish-a-service.md](publish-a-service.md): offer functions to other extensions.
 - [add-settings.md](add-settings.md): settings the player changes.
-- Every example: `examples/`; what changed since 1.2: [migrating-to-1.3.md](migrating-to-1.3.md).
+- Every example: `examples/`.

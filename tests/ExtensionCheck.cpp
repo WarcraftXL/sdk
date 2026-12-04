@@ -271,7 +271,7 @@ int main()
     // The manifest reader: extension.id and extension.version, whatever surrounds them.
     {
         const char* json = R"({ "manifest": 1, "id": "outer", "extension": { "requires": { "id": "x" },
-                               "id": "wxl-probe", "version": "2.5.1", "abi": "1.3" }, "version": "9" })";
+                               "id": "wxl-probe", "version": "2.5.1", "abi": "1.2" }, "version": "9" })";
         char id[32] = "", version[16] = "";
         CHECK(detail::ManifestText(json).Find("extension", "id", id, sizeof id) && std::strcmp(id, "wxl-probe") == 0);
         CHECK(detail::ManifestText(json).Find("extension", "version", version, sizeof version));

@@ -5,7 +5,7 @@
 #define WXL_VERSION_H
 
 #define WXL_SDK_VERSION_MAJOR 1
-#define WXL_SDK_VERSION_MINOR 3
+#define WXL_SDK_VERSION_MINOR 2
 
 /// Major and minor packed as 0xMMMMmmmm, as WXL_PluginInfo::sdkVersion carries them.
 #define WXL_SDK_VERSION_MAKE(major, minor) ((((unsigned)(major)) << 16) | ((unsigned)(minor) & 0xFFFFu))

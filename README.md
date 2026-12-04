@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-GPLv3-d49a45?style=flat-square&labelColor=0a0a0a)](LICENSE)
 [![Client](https://img.shields.io/badge/client-3.3.5a%20·%2012340-c9ccd1?style=flat-square&labelColor=0a0a0a)](#-install-the-sdk)
-[![SDK](https://img.shields.io/badge/SDK-1.3-d49a45?style=flat-square&labelColor=0a0a0a)](docs/migrating-to-1.3.md)
+[![SDK](https://img.shields.io/badge/SDK-1.2-d49a45?style=flat-square&labelColor=0a0a0a)](docs/getting-started.md)
 [![Platform](https://img.shields.io/badge/platform-Win32-c9ccd1?style=flat-square&labelColor=0a0a0a)](#-install-the-sdk)
 
 [First extension](#-write-your-first-extension) · [Guides](#-guides) · [Install](#-install-the-sdk) · [CMake](#-cmake-functions) · [Tests](#-tests)
@@ -91,7 +91,6 @@ client are in [docs/getting-started.md](docs/getting-started.md).
 | [Add a hook](docs/add-a-hook.md) | interceptors, raw hooks with `low_level` |
 | [Publish a service](docs/publish-a-service.md) | publish and use a service, its traits, `OnReady`, versions |
 | [Add settings](docs/add-settings.md) | annotated settings, the settings tool, the ini, `/wxl` |
-| [Migrating to 1.3](docs/migrating-to-1.3.md) | what breaks from 1.2, and the steps |
 
 `examples/` holds one small extension per pattern, each built against the installed SDK and loaded in
 the fake host:
@@ -120,7 +119,7 @@ cmake --install build --prefix C:/wxl-sdk
 ```
 
 From Linux, use `-G Ninja -DCMAKE_TOOLCHAIN_FILE=<an x86 Windows toolchain file>` instead of
-`-A Win32`. An extension then finds the SDK with `find_package(WarcraftXL 1.3)` and
+`-A Win32`. An extension then finds the SDK with `find_package(WarcraftXL 1.2)` and
 `-DCMAKE_PREFIX_PATH=<prefix>`.
 
 ## 🧱 Layout and targets

@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(wxl-watch LANGUAGES CXX)
 
-find_package(WarcraftXL 1.3 CONFIG REQUIRED)
+find_package(WarcraftXL 1.2 CONFIG REQUIRED)
 
 wxl_add_extension(wxl-watch
     SOURCES src/Watch.cpp

@@ -94,7 +94,7 @@ function(wxl_add_extension name)
     endif()
     if(NOT TARGET WarcraftXL::sdk)
         message(FATAL_ERROR "wxl_add_extension(${name}): WarcraftXL::sdk is missing; call "
-                            "find_package(WarcraftXL 1.3 CONFIG REQUIRED) first")
+                            "find_package(WarcraftXL 1.2 CONFIG REQUIRED) first")
     endif()
 
     get_property(sdk_version GLOBAL PROPERTY WXL_SDK_VERSION)

@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(wxl-events LANGUAGES CXX)
 
-find_package(WarcraftXL 1.3 CONFIG REQUIRED)
+find_package(WarcraftXL 1.2 CONFIG REQUIRED)
 
 wxl_add_extension(wxl-events SOURCES src/Events.cpp)
 wxl_add_load_test(wxl-events ARGS --world 571
