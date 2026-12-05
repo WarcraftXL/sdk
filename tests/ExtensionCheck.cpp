@@ -49,6 +49,17 @@ namespace
         return 1;
     }
 
+    constexpr uintptr_t kProbeAddress = 0x1234;
+
+    int __cdecl FakeHookAttach(const char*, uintptr_t target, void*, void** original, int)
+    {
+        if (target != kProbeAddress) return 0;
+        *original = reinterpret_cast<void*>(&ChainEnd);
+        return 1;
+    }
+
+    int __cdecl Unhooked(int v) { return v - 1; }
+
     struct FakeService { uint32_t structSize; int value; };
 
     /// A wrapper over FakeService, one per version asked for.
@@ -132,6 +143,7 @@ int main()
     static const WXL_Api api = [] {
         WXL_Api a          = fake::MakeApi();
         a.HookAttachByName = &FakeHookAttachByName;
+        a.HookAttach       = &FakeHookAttach;
         return a;
     }();
     CHECK(Bind(&api, "check", "1.2.3"));
@@ -351,6 +363,13 @@ int main()
     CHECK(aliased(41) == 42);
     static_assert(std::is_same_v<Hook<ProbeFnPtr>::Function, Hook<ProbeFn>::Function>,
                   "Hook must accept a function type and a pointer to it alike");
+
+    // AttachLink: the core writes the chain's next link into the caller's own variable; a refused attach leaves it.
+    ProbeFn* link = &Unhooked;
+    CHECK(!AttachLink("Probe.Elsewhere", 0x5678, &ChainEnd, link));
+    CHECK(link == &Unhooked);
+    CHECK(AttachLink("Probe.Address", kProbeAddress, &ChainEnd, link));
+    CHECK(link == &ChainEnd && link(41) == 42);
 
     std::printf("%d failure(s)\n", g_failures);
     ExitProcess(g_failures ? 1 : 0); // the SDK's statics still reach the fake core at exit

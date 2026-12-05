@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// wxl::Hook<Fn>: a raw detour and the next link of its chain (low_level, unguarded).
+// wxl::Hook<Fn>: a raw detour and the next link of its chain; wxl::AttachLink: one that keeps the link in a variable of
+// the caller (low_level, unguarded).
 
 #pragma once
 
@@ -62,4 +63,16 @@ namespace wxl
     private:
         Function* m_original = nullptr;
     };
+
+    /// A raw detour on an address whose way on is `link` itself: the core writes the next link of the chain there
+    /// (the function's own code when the detour is the last) and rewrites it whenever the chain changes, so a wrapper
+    /// calls through `link` and never through a copy of it. `link` keeps its value when the attach fails, the
+    /// function's address for instance. Needs "low_level" in wxl.json, like Hook.
+    template <class F>
+    bool AttachLink(const char* label, uintptr_t target, F* detour, F*& link, int priority = WXL_HOOK_DEFAULT_PRIORITY)
+    {
+        const WXL_Api* api = Api();
+        return api && api->HookAttach(label, target, reinterpret_cast<void*>(detour), reinterpret_cast<void**>(&link),
+                                      priority) != 0;
+    }
 }
