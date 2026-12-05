@@ -144,7 +144,7 @@ namespace wxl::game::world
             static int __cdecl Visit(uint32_t low, uint32_t high, void* user)
             { return (*static_cast<Fn*>(user))((static_cast<unsigned long long>(high) << 32) | low) ? 1 : 0; }
         };
-        Native<off::ClntObjMgrEnumVisibleObjectsFn>(off::ClntObjMgrEnumVisibleObjects)(&Step::Visit, &fn);
+        Native<off::ClntObjMgrEnumVisibleObjectsFn>(off::ClntObjMgrEnumVisibleObjects)(reinterpret_cast<void*>(&Step::Visit), &fn);
     }
 
     /// Calls fn(guid, object) per resident object in typeMask; returning false stops. Main thread only.
