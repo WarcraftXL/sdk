@@ -239,8 +239,6 @@ define WXL_SETTING_KIND_TEXT 3
 define WXL_SOUND_API_NAME "wxl.sound"
 define WXL_SOUND_API_VERSION 1
 define WXL_STORAGE_API_VERSION 1
-define WXL_STREAM_SCRATCH_API_NAME "wxl.stream-scratch"
-define WXL_STREAM_SCRATCH_API_VERSION 1
 event 0 OnFrame FrameArgs
 event 1 OnEndScene EndSceneArgs
 event 2 OnDeviceLost DeviceResetArgs
@@ -3264,10 +3262,6 @@ struct WXL_StorageApi size=20 align=4
   8 | void (*)(WXL_ProvideFn) __attribute__((cdecl)) RegisterClientProvider
   12 | void (*)(const char *, WXL_TransformFn) __attribute__((cdecl)) RegisterClientTransform
   16 | void (*)(WXL_RedirectFn) __attribute__((cdecl)) RegisterClientRedirect
-struct WXL_StreamScratchApi size=12 align=4
-  0 | uint32_t structSize
-  4 | uint32_t apiVersion
-  8 | uint32_t (*)(const char *, WXL_StreamParticlesTest) __attribute__((cdecl)) ClaimParticleLocks
 struct WXL_TextureLayer size=20 align=4
   0 | uint32_t textureType
   4 | uint32_t layer
