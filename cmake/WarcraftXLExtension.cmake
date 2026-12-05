@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # wxl_add_extension(): build an extension DLL with its manifest; wxl_embed_text(): a text file as a constant of the
-# program; the test helpers are in WarcraftXLTests.cmake.
+# program; the test helpers are in WarcraftXLTests.cmake, the native programs in WarcraftXLNativePrograms.cmake.
 
 include_guard(GLOBAL)
 
@@ -345,3 +345,4 @@ function(wxl_add_extension name)
 endfunction()
 
 include("${CMAKE_CURRENT_LIST_DIR}/WarcraftXLTests.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/WarcraftXLNativePrograms.cmake")

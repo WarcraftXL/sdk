@@ -53,6 +53,7 @@ if(wxl_sdk_top_level)
     install(DIRECTORY tools/settings tools/fake-host tools/abi tools/stock DESTINATION lib/cmake/WarcraftXL)
     install(DIRECTORY cmake/toolchain DESTINATION lib/cmake/WarcraftXL)
     install(FILES cmake/WarcraftXLConfig.cmake cmake/WarcraftXLExtension.cmake cmake/WarcraftXLTests.cmake cmake/WarcraftXLNative.cmake
+                  cmake/WarcraftXLNativePrograms.cmake
                   "${CMAKE_CURRENT_BINARY_DIR}/WarcraftXLConfigVersion.cmake"
             DESTINATION lib/cmake/WarcraftXL)
     install(DIRECTORY examples DESTINATION share/doc/wxl-sdk)
